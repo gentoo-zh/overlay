@@ -2382,6 +2382,16 @@ github_account = "gouwazi"
 # live package only
 #["net-libs/jzmq"]
 
+["net-mail/vandelay"]
+source = "github"
+github = "stalwartlabs/vandelay"
+use_latest_release = true
+prefix = "v"
+github_account = "zakkaus"
+bundle = [
+  { id = "crates", repo = "gentoo-zh-drafts/vandelay", workflow = "crates.yml", tag = "v{PV}" },
+]
+
 ["net-misc/aliyundrive-webdav"]
 source = "github"
 github = "messense/aliyundrive-webdav"
