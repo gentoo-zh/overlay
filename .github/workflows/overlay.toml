@@ -2594,6 +2594,12 @@ prefix = "v"
 github_account = "locez"
 autobump = true
 
+["net-misc/uuyc"]
+source = "httpheader"
+url = "https://api.nrd.nie.163.com/api/v1/release/dl/8?channel=gwqd"
+regex = 'nrd-uuyc_([\d.]+)-\d+_amd64\.deb'
+github_account = "zakkaus"
+
 ["net-misc/yaak-bin"]
 source = "github"
 github = "mountain-loop/yaak"
