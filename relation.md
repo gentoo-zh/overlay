@@ -1,6 +1,6 @@
 - Reponame: **`gentoo-zh`**
 
-(The last generation time: 2026-11-29 16:34:36 CST)
+(The last generation time: 2026-11-29 16:37:57 CST)
 
 ### Packages
 
@@ -607,6 +607,8 @@
  media-fonts/shanggu                                   | 1.028              |            | https://github.com/GuiWonder/Shanggu                                       | A Noto-based font for traditional Chinese characters
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  media-fonts/source-han-mono                           | 1.002              |            | https://github.com/adobe-fonts/source-han-mono                             | Adobe Source Han Mono: a Pan-CJK monospaced typeface
+-------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
+ media-fonts/source-han-serif                          | 2.003              |            | https://github.com/adobe-fonts/source-han-serif                            | Pan-CJK OpenType/CFF serif font family
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  media-fonts/taipei-sans-tc                            | 1.0                |            | https://sites.google.com/view/jtfoundry/                                   | JT Foundry - Taipei Sans TC Beta font
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
