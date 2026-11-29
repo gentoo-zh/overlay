@@ -1990,6 +1990,14 @@ use_latest_release = true
 github_account = "zakkaus"
 autobump = true
 
+["media-fonts/source-han-serif"]
+source = "github"
+github = "adobe-fonts/source-han-serif"
+use_latest_release = true
+from_pattern = '^(.+)R$'
+to_pattern = '\1'
+github_account = "zakkaus"
+
 # TODO: version not found: https://sites.google.com/view/jtfoundry/zh-tw/downloads
 #["media-fonts/taipei-sans-tc"]
 
