@@ -1,6 +1,6 @@
 - Reponame: **`gentoo-zh`**
 
-(The last generation time: 2026-11-29 16:28:22 CST)
+(The last generation time: 2026-11-29 16:34:36 CST)
 
 ### Packages
 
@@ -563,6 +563,8 @@
  media-fonts/Plangothic                                | 2.9.5795           |            | https://github.com/Fitzgerald-Porthmouth-Koenigsegg/Plangothic_Project     | 遍黑体项目（Plangothic Project）
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  media-fonts/chocolate-classical                       | 1.005              |            | https://github.com/MoonlitOwen/ChocolateSans                               | Traditional Chinese font based on Source Han Sans with classical glyphs
+-------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
+ media-fonts/fusion-pixel-font                         | 2026.11.10         |            | https://github.com/TakWolf/fusion-pixel-font                               | Pixel font for Latin and CJK, stitched from Ark Pixel and other fonts
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  media-fonts/harmonyos-sans                            | 5.0.1              |            | https://developer.huawei.com/consumer/cn/design/resource/                  | HarmonyOS Sans: Huawei's sans-serif typeface with CJK support
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
