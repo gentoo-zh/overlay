@@ -1833,6 +1833,12 @@ github_account = "liuyujielol"
 # packaged from a pinned commit, no tag to compare
 #["media-fonts/chocolate-classical"]
 
+["media-fonts/fusion-pixel-font"]
+source = "github"
+github = "TakWolf/fusion-pixel-font"
+use_latest_release = true
+github_account = "zakkaus"
+
 # upstream is a Huawei CDN download with no version feed
 #["media-fonts/harmonyos-sans"]
 
