@@ -1921,6 +1921,13 @@ prefix = "v"
 github_account = "zakkaus"
 autobump = true
 
+["media-fonts/lxgw-zhenkai"]
+source = "github"
+github = "lxgw/LxgwZhenKai"
+use_latest_release = true
+prefix = "v"
+github_account = "zakkaus"
+
 ["media-fonts/maple-mono"]
 source = "github"
 github = "subframe7536/maple-font"
