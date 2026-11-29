@@ -1,6 +1,6 @@
 - Reponame: **`gentoo-zh`**
 
-(The last generation time: 2026-11-29 16:37:57 CST)
+(The last generation time: 2026-11-29 16:53:25 CST)
 
 ### Packages
 
@@ -383,7 +383,7 @@
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  dev-python/pypinyin                                   | 0.55.0             |            | https://github.com/mozillazg/python-pinyin                                 | Tool for converting Chinese characters to pinyin
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
- dev-python/pyqt6-charts                               | 6.11.0             |            | https://www.riverbankcomputing.com/software/pyqtchart/                     | Python bindings for QtChart
+ dev-python/pyqt6-charts                               | 6.12.1             |            | https://www.riverbankcomputing.com/software/pyqtchart/                     | Python bindings for QtChart
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  dev-python/pyrime                                     | 0.2.4-r1           |            | https://github.com/rimeinn/pyrime                                          | rime for python
    app-i18n/librime                                    | 9999               |  D, RD     | https://rime.im/                                                           | RIME (Rime Input Method Engine) core library
