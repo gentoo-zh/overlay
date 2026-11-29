@@ -5,7 +5,7 @@ EAPI=8
 
 inherit cmake optfeature xdg
 
-MUPDF_PV="1.28.5"
+MUPDF_PV="1.28.6"
 SYNCTEX_COMMIT="917617707955cde0c2fae127130d9d3129303cbc"
 
 DESCRIPTION="High-performance PDF reader that prioritizes screen space and control"
@@ -40,8 +40,7 @@ BDEPEND="
 "
 
 PATCHES=(
-	"${FILESDIR}/${P}-build-fixes.patch"
-	"${FILESDIR}/${P}-empty-document.patch"
+	"${FILESDIR}/${PN}-0.8.0-build-fixes.patch"
 )
 
 src_prepare() {
@@ -75,6 +74,7 @@ src_configure() {
 		-DWITH_LIBARCHIVE=OFF
 		-DWITH_LLD=OFF
 		-DWITH_LUA=OFF
+		-DWITH_MICROTEX=OFF
 		-DWITH_LLM_SUPPORT=OFF
 	)
 	cmake_src_configure
