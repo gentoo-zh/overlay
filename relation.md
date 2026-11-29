@@ -1,6 +1,6 @@
 - Reponame: **`gentoo-zh`**
 
-(The last generation time: 2026-11-29 16:14:48 CST)
+(The last generation time: 2026-11-29 16:28:22 CST)
 
 ### Packages
 
@@ -588,6 +588,8 @@
  media-fonts/lxgw-wenkai-screen                        | 1.530              |            | https://github.com/lxgw/LxgwWenKai-Screen                                  | Screen-reading optimized variant of LXGW WenKai
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  media-fonts/lxgw-wenkai-tc                            | 1.530              |            | https://github.com/lxgw/LxgwWenkaiTC                                       | Traditional Chinese variant of LXGW WenKai
+-------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
+ media-fonts/lxgw-zhenkai                              | 0.827              |            | https://github.com/lxgw/LxgwZhenKai                                        | LXGW ZhenKai, a bold Kai font derived from LXGW WenKai (Slab GB edition)
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  media-fonts/maple-mono                                | 7.9                |            | https://github.com/subframe7536/maple-font                                 | Maple Mono: an open-source monospace font with ligatures and CJK support
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
