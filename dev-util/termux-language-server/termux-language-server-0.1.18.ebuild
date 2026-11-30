@@ -19,8 +19,10 @@ SLOT="0"
 KEYWORDS="~amd64 ~arm64"
 
 RDEPEND="
-	dev-libs/tree-sitter-bash[python,${PYTHON_USEDEP}]
-	dev-python/lsp-tree-sitter[${PYTHON_USEDEP}]
+	>=dev-libs/tree-sitter-bash-0.25.1[python,${PYTHON_USEDEP}]
+	>=dev-python/fqdn-1.5.1[${PYTHON_USEDEP}]
+	>=dev-python/lsp-tree-sitter-0.2.18[${PYTHON_USEDEP}]
+	>=dev-python/rfc3987-1.3.8[${PYTHON_USEDEP}]
 	dev-python/platformdirs[${PYTHON_USEDEP}]
 	dev-python/jinja2[${PYTHON_USEDEP}]
 "
