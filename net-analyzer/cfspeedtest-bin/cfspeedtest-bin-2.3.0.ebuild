@@ -19,7 +19,7 @@ KEYWORDS="-* ~amd64 ~arm64"
 
 RESTRICT="strip"
 
-RDEPEND="sys-fs/fuse:0"
+RDEPEND="sys-libs/glibc"
 
 QA_PREBUILT="/usr/bin/cfspeedtest"
 
