@@ -1,6 +1,6 @@
 - Reponame: **`gentoo-zh`**
 
-(The last generation time: 2026-11-30 18:26:03 CST)
+(The last generation time: 2026-11-30 19:50:27 CST)
 
 ### Packages
 
@@ -557,7 +557,7 @@
  kde-misc/plasma-applet-netspeed-widget                | 3.1                |            | https://store.kde.org/p/998895/                                            | Plasma 5 widget that displays the currently used network bandwidth
                                                        | 9999               |            |                                                                            |
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
- kde-misc/plasma-ions-china                            | 0.1.2-r1           |            | https://github.com/arenekosreal/plasma-ions-china                          | A collection of plasma weather ions for Chinese users
+ kde-misc/plasma-ions-china                            | 0.1.3              |            | https://github.com/arenekosreal/plasma-ions-china                          | A collection of plasma weather ions for Chinese users
                                                        | 9999               |            |                                                                            |
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  media-fonts/Plangothic                                | 2.9.5795           |            | https://github.com/Fitzgerald-Porthmouth-Koenigsegg/Plangothic_Project     | 遍黑体项目（Plangothic Project）
