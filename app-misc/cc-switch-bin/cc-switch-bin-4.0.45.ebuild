@@ -47,7 +47,7 @@ QA_PREBUILT="usr/bin/${MY_PN}"
 src_install() {
 	dobin usr/bin/${MY_PN}
 
-	domenu "usr/share/applications/CC Switch.desktop"
+	domenu usr/share/applications/${MY_PN}.desktop
 
 	for size in 32 128; do
 		doicon -s ${size} "usr/share/icons/hicolor/${size}x${size}/apps/${MY_PN}.png"
