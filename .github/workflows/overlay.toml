@@ -1827,8 +1827,12 @@ use_latest_tag = true
 prefix = "v"
 github_account = "liuyujielol"
 
-# no tracking entry yet
-#["kde-misc/plasma-ions-china"]
+["kde-misc/plasma-ions-china"]
+source = "github"
+github = "arenekosreal/plasma-ions-china"
+use_latest_tag = true
+prefix = "v"
+github_account = "Puqns67"
 
 # packaged from a pinned commit, no tag to compare
 #["media-fonts/chocolate-classical"]
