@@ -1,6 +1,6 @@
 - Reponame: **`gentoo-zh`**
 
-(The last generation time: 2026-12-02 04:32:27 CST)
+(The last generation time: 2026-12-02 04:33:27 CST)
 
 ### Packages
 
@@ -1009,8 +1009,11 @@
                                                        | 7.3.6              |            |                                                                            |
                                                        | 7.3.7              |            |                                                                            |
    sys-kernel/gentoo-cjk-kernel-bin                    | 6.12.119           | RD         | https://github.com/gentoo-zh/cjktty-patches                                | Pre-built distribution kernel with the cjktty patch for CJK on the console
+                                                       | 6.12.120           |            |                                                                            |
                                                        | 6.18.65            |            |                                                                            |
+                                                       | 6.18.66            |            |                                                                            |
                                                        | 7.3.6              |            |                                                                            |
+                                                       | 7.3.7              |            |                                                                            |
    sys-kernel/gentoo-cjk-sources                       | 6.12.118-r1        | RD         | https://github.com/gentoo-zh/cjktty-patches                                | Gentoo kernel sources with the cjktty patch for CJK text on the console
                                                        | 6.12.119           |            |                                                                            |
                                                        | 6.12.120           |            |                                                                            |
