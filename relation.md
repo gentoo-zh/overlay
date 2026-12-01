@@ -1,6 +1,6 @@
 - Reponame: **`gentoo-zh`**
 
-(The last generation time: 2026-12-01 17:56:37 CST)
+(The last generation time: 2026-12-01 17:57:30 CST)
 
 ### Packages
 
@@ -486,13 +486,13 @@
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  dev-util/termux-language-server                       | 0.1.18             |            | https://github.com/termux/termux-language-server                           | A language server for some specific Bash scripts
    dev-python/lsp-tree-sitter                          | 0.2.20             | RD         | https://github.com/neomutt/lsp-tree-sitter                                 | A library to create language servers
-     dev-python/pygls                                  | 2.1.1              | RD         | https://github.com/openlawlibrary/pygls                                    | A pythonic generic language server
+     dev-python/pygls                                  | 3.0.0              | RD         | https://github.com/openlawlibrary/pygls                                    | A pythonic generic language server
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  dev-util/trae-ide                                     | 2.3.102387         |            | https://www.trae.cn/                                                       | Trae IDE (binary package)
                                                        | 2.3.106768         |            |                                                                            |
                                                        | 2.3.108162         |            |                                                                            |
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
- dev-util/vcpkg-tool                                   | 2026.10.29         |            | https://github.com/microsoft/vcpkg-tool                                    | Library manager for C/C++ (tool only)
+ dev-util/vcpkg-tool                                   | 2026.11.30         |            | https://github.com/microsoft/vcpkg-tool                                    | Library manager for C/C++ (tool only)
    dev-util/cmakerc                                    | 2.0.1_p20230725    | BD         | https://github.com/vector-of-bool/cmrc                                     | A Resource Compiler in a Single CMake Script
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  dev-util/vfox                                         | 1.1.0              |            | https://vfox.dev                                                           | A cross-platform version manager, extendable via plugins
