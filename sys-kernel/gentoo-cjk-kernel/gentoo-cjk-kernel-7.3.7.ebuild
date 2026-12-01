@@ -10,15 +10,15 @@ inherit kernel-build toolchain-funcs verify-sig cjktty
 
 BASE_P=linux-${PV%.*}
 PATCH_PV=${PV%_p*}
-PATCHSET=linux-gentoo-patches-7.3.1
+PATCHSET=linux-gentoo-patches-7.3.7
 # https://koji.fedoraproject.org/koji/packageinfo?packageID=8
 # forked to git.gentoo.org:fork/fedora/kernel
-CONFIG_VER=7.3.1-gentoo
+CONFIG_VER=7.3.5-gentoo
 GENTOO_CONFIG_P=gentoo-kernel-config-g19
-SHA256SUM_DATE=20261117
+SHA256SUM_DATE=20261130
 # Debian kconfig commit from:
 # https://salsa.debian.org/kernel-team/linux/-/tree/debian/latest/debian/
-DEBIAN_COMMIT=f85abf19e508fdc5e544fe34b08810c8ff064474
+DEBIAN_COMMIT=d9d0c4f7eab1b424d98882928f7bf655b355234d
 DESCRIPTION="Distribution kernel with the cjktty patch for CJK text on the console"
 HOMEPAGE="
 	https://github.com/gentoo-zh/cjktty-patches
