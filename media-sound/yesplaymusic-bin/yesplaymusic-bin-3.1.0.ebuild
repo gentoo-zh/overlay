@@ -26,6 +26,8 @@ RDEPEND="
 	media-libs/harfbuzz
 	media-libs/libepoxy
 	media-video/mpv:0[libmpv]
+	net-libs/libsoup:3.0
+	net-libs/webkit-gtk:4.1
 	x11-libs/cairo
 	x11-libs/gdk-pixbuf:2
 	x11-libs/gtk+:3
@@ -34,6 +36,7 @@ RDEPEND="
 
 QA_PREBUILT="
 	opt/YesPlayMusic/yesplaymusic
+	opt/YesPlayMusic/yesplaymusic-web-sign-in
 	opt/YesPlayMusic/lib/*.so
 "
 
@@ -41,7 +44,7 @@ src_install() {
 	insinto /opt/YesPlayMusic
 	doins -r data lib
 	exeinto /opt/YesPlayMusic
-	doexe yesplaymusic
+	doexe yesplaymusic yesplaymusic-web-sign-in
 	dosym -r /opt/YesPlayMusic/yesplaymusic /usr/bin/yesplaymusic
 
 	domenu yesplaymusic.desktop
