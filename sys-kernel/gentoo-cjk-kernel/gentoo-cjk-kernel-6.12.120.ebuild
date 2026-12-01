@@ -10,12 +10,12 @@ inherit kernel-build toolchain-funcs verify-sig cjktty
 
 BASE_P=linux-${PV%.*}
 PATCH_PV=${PV%_p*}
-PATCHSET=linux-gentoo-patches-6.12.97
+PATCHSET=linux-gentoo-patches-6.12.118_p1
 # https://koji.fedoraproject.org/koji/packageinfo?packageID=8
 # forked to git.gentoo.org:fork/fedora/kernel
 CONFIG_VER=6.12.41-gentoo
 GENTOO_CONFIG_P=gentoo-kernel-config-g19
-SHA256SUM_DATE=20261117
+SHA256SUM_DATE=20261130
 DESCRIPTION="Distribution kernel with the cjktty patch for CJK text on the console"
 HOMEPAGE="
 	https://github.com/gentoo-zh/cjktty-patches
