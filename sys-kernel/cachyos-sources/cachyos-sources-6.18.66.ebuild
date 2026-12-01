@@ -8,13 +8,13 @@ EXTRAVERSION="-cachyos"
 K_NOSETEXTRAVERSION="1"
 
 # Pin patch and config inputs so Manifest checks cover exact upstream bytes.
-CACHYOS_PATCHES_COMMIT="4360bfe17b51d3cb47c45848244ca989522df0cf"
-CACHYOS_CONFIGS_COMMIT="d16eb41f38a434414c4c8e9bfdc5a1c3d7c81ed5"
+CACHYOS_PATCHES_COMMIT="0551280ade71e606d7df08ca56e4af83c0daf9e5"
+CACHYOS_CONFIGS_COMMIT="a40c5eaf93b2477a2b252f0d66d0e02f2df8a47b"
 CACHYOS_PR="$(( ${PR#r} + 1 ))"
 
 # Genpatches support - apply base and extras patches on top of CachyOS tarball
 K_WANT_GENPATCHES="base extras"
-K_GENPATCHES_VER="74"
+K_GENPATCHES_VER="75"
 
 # Exclude kernel version upgrade patches (10xx_linux-*.patch)
 # CachyOS tarball already includes the latest point release
@@ -118,9 +118,7 @@ IUSE+="
 
 # The release tarball contains neither BORE nor PRJC; config symbols alone
 # do not install a scheduler. Rebase the pinned scheduler patches onto the
-# stable kernel's PID lifetime and fair-scheduler backports. PRJC also follows
-# the 6.18.55 blk_plug_invalidate_ts() backport, and hardened needs a
-# check_set_canary_bulk() stub because the LTS config leaves SLAB_CANARY off.
+# stable kernel's PID lifetime and fair-scheduler backports.
 # LTS keeps EEVDF as its default; optional patches never affect that path.
 REQUIRED_USE+="
 	^^ ( bore bmq pds bmq-lfbmq cachyos-hardened rt rt-bore eevdf )
@@ -138,7 +136,7 @@ REQUIRED_USE+="
 "
 
 RDEPEND+="
-	dev-util/pahole
+	dev-util/pahole-cachyos
 	autofdo? ( dev-util/perf[libpfm] )
 	!llvm-lto-none? (
 		llvm-core/clang
@@ -213,6 +211,10 @@ src_prepare() {
 	# https://github.com/Szowisz/CachyOS-kernels/issues/35
 	eapply "${FILESDIR}/6.19.0/misc/0002-fix-autofdo-propeller-lto-thin-dist.patch"
 
+	# Point the kernel build at dev-util/pahole-cachyos (merged-CU
+	# --lang_exclude fixes for Rust + LTO + BTF).
+	eapply "${FILESDIR}/cachyos-sources-pahole-cachyos.patch"
+
 	if use bore || use rt-bore || use cachyos-hardened; then
 		cp "${patches_prefix}-bore.patch" "${T}/bore.patch" || die
 		eapply --fuzz=0 -d "${T}" -- "${FILESDIR}/cachyos-sources-6.18.55-bore-rebase.patch"
@@ -223,7 +225,13 @@ src_prepare() {
 		cp "${patches_prefix}-${prjc}.patch" "${T}/${prjc}.patch" || die
 		eapply --fuzz=0 -d "${T}" -- "${FILESDIR}/cachyos-sources-6.18.55-${prjc}-rebase.patch"
 		eapply --fuzz=0 -d "${T}" -- "${FILESDIR}/cachyos-sources-6.18.65-${prjc}-rebase.patch"
+		if use bmq-lfbmq; then
+			eapply --fuzz=0 -d "${T}" -- "${FILESDIR}/cachyos-sources-6.18.66-prjc-lfbmq-rebase.patch"
+		fi
 		eapply --fuzz=0 -- "${T}/${prjc}.patch"
+		if ! use bmq-lfbmq; then
+			eapply --fuzz=0 -- "${FILESDIR}/cachyos-sources-6.18.66-prjc-idle-rq.patch"
+		fi
 		eapply --fuzz=0 -- "${FILESDIR}/cachyos-sources-6.18.55-prjc-blk-plug.patch"
 		eapply --fuzz=0 -- "${FILESDIR}/cachyos-sources-prjc-futex-schedule.patch"
 		eapply --fuzz=0 -- "${FILESDIR}/cachyos-sources-6.18.55-prjc-mm-cid.patch"
@@ -234,6 +242,7 @@ src_prepare() {
 		eapply --fuzz=0 -d "${T}" -- "${FILESDIR}/cachyos-sources-6.18.55-hardened-rebase.patch"
 		eapply --fuzz=0 -d "${T}" -- "${FILESDIR}/cachyos-sources-6.18.64-hardened-rebase.patch"
 		eapply --fuzz=0 -d "${T}" -- "${FILESDIR}/cachyos-sources-6.18.65-hardened-rebase.patch"
+		eapply --fuzz=0 -d "${T}" -- "${FILESDIR}/cachyos-sources-6.18.66-hardened-rebase.patch"
 		eapply --fuzz=0 -- "${T}/hardened.patch"
 		eapply --fuzz=0 -- "${FILESDIR}/cachyos-sources-6.18.55-hardened-canary-stub.patch"
 	fi
@@ -436,8 +445,9 @@ pkg_pretend() {
 pkg_setup() {
 	ewarn ""
 	ewarn "${PN} is *not* supported by the Gentoo Kernel Project in any way."
-	ewarn "Do *not* open bugs in Gentoo's bugzilla. Report problems to"
-	ewarn "https://github.com/gentoo-zh/overlay. Thank you."
+	ewarn "Report ebuild issues to https://github.com/gentoo-zh/overlay."
+	ewarn "Report confirmed upstream kernel issues to the CachyOS project."
+	ewarn "Do *not* open bugs in Gentoo's bugzilla. Thank you."
 	ewarn ""
 
 	kernel-2_pkg_setup
@@ -447,13 +457,6 @@ pkg_postinst() {
 	kernel-2_pkg_postinst
 
 	elog "For more information about CachyOS kernels, see https://wiki.cachyos.org/features/kernel/."
-
-	if use mnative; then
-		ewarn "USE=mnative builds the kernel with -march=native, which optimizes for your"
-		ewarn "specific CPU. Binary packages built this way are NOT portable to other machines."
-		ewarn "Use USE=mgeneric-v3 or similar for portable builds."
-	fi
-
 	optfeature "userspace KSM helper" sys-process/uksmd
 	optfeature "NVIDIA open-source module" "x11-drivers/nvidia-drivers[kernel-open]"
 	optfeature "NVIDIA module" x11-drivers/nvidia-drivers

@@ -1,0 +1,34 @@
+From: Gentoo CachyOS overlay
+Subject: [PATCH] rebase hardened patchset on Linux 6.18.66
+
+Linux 6.18.66 replaces overlayfs kill_anon_super with ovl_kill_sb and adds
+the refill_sheaf_from_barn() fast path to kmem_cache_prefill_sheaf(), so
+update the context of the overlayfs fs_flags guard and the sheaf canary
+conversion to match. The hardened patch intent is unchanged.
+Upstream: kernel-patches@0551280ade71e606d7df08ca56e4af83c0daf9e5/6.18/misc/0001-hardened.patch
+Apply after cachyos-sources-6.18.65-hardened-rebase.patch to a copy of the pinned
+upstream patch, not the kernel tree.
+
+--- a/hardened.patch
++++ b/hardened.patch
+@@ -769,7 +769,7 @@
+ +#ifdef CONFIG_OVERLAY_FS_UNPRIVILEGED
+  	.fs_flags		= FS_USERNS_MOUNT,
+ +#endif
+- 	.kill_sb		= kill_anon_super,
++ 	.kill_sb		= ovl_kill_sb,
+  };
+  MODULE_ALIAS_FS("overlay");
+ diff --git a/fs/proc/Kconfig b/fs/proc/Kconfig
+@@ -2338,9 +2338,9 @@
+  out:
+  	/*
+ @@ -5455,7 +5619,7 @@ kmem_cache_prefill_sheaf(struct kmem_cache *s, gfp_t gfp, unsigned int size)
+- 
+  	if (sheaf && sheaf->size < size) {
+- 		if (refill_sheaf(s, sheaf, gfp)) {
++ 		if (!refill_sheaf_from_barn(s, sheaf) &&
++ 		    refill_sheaf(s, sheaf, gfp)) {
+ -			sheaf_flush_unused(s, sheaf);
+ +			sheaf_flush_unused(s, sheaf, true);
+  			free_empty_sheaf(s, sheaf);
