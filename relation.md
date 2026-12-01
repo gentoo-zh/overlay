@@ -1,6 +1,6 @@
 - Reponame: **`gentoo-zh`**
 
-(The last generation time: 2026-12-01 18:00:08 CST)
+(The last generation time: 2026-12-01 18:25:39 CST)
 
 ### Packages
 
@@ -1023,8 +1023,8 @@
                                                        | 7.3.5-r1           |            |                                                                            |
                                                        | 7.3.6              |            |                                                                            |
                                                        | 7.3.7              |            |                                                                            |
-   sys-kernel/liquorix-sources                         | 7.3.5              | RD         | https://liquorix.net/                                                      | Liquorix kernel is best one for desktop, multimedia and gaming workloads
-                                                       | 7.3.6              |            |                                                                            |
+   sys-kernel/liquorix-sources                         | 7.3.6              | RD         | https://liquorix.net/                                                      | Liquorix kernel is best one for desktop, multimedia and gaming workloads
+                                                       | 7.3.7              |            |                                                                            |
    sys-kernel/xanmod-kernel                            | 7.2.13             | RD         | https://www.kernel.org/                                                    | XanMod kernel built with Gentoo patches and cjktty
                                                        | 7.2.14             |            |                                                                            |
                                                        | 7.3.1              |            |                                                                            |
