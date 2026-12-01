@@ -1,0 +1,47 @@
+From: Gentoo CachyOS overlay
+Subject: [PATCH] preserve the LFBMQ idle check on Linux 6.18.66
+
+idle_cpu() now calls idle_rq(). Move LFBMQ's existing check into its own
+alt_sched.h and drop the old hunk: LFBMQ has no rq->nr_running field.
+Apply to the pinned LFBMQ patch after the 6.18.65 rebase.
+
+--- a/prjc-lfbmq.patch
++++ b/prjc-lfbmq.patch
+@@ -8431,7 +8431,7 @@
+ index 000000000..ea4f0e1e9
+ --- /dev/null
+ +++ b/kernel/sched/alt_sched.h
+-@@ -0,0 +1,975 @@
++@@ -0,0 +1,980 @@
+ +#ifndef _KERNEL_SCHED_ALT_SCHED_H
+ +#define _KERNEL_SCHED_ALT_SCHED_H
+ +
+@@ -8691,6 +8691,11 @@
+ +#define cpu_curr(cpu)		(cpu_rq(cpu)->curr)
+ +#define raw_rq()		raw_cpu_ptr(&runqueues)
+ +
+++static inline bool idle_rq(struct rq *rq)
+++{
+++	return rq->curr == rq->idle && !rq->ttwu_pending;
+++}
+++
+ +#ifdef CONFIG_SYSCTL
+ +void register_sched_domain_sysctl(void);
+ +void unregister_sched_domain_sysctl(void);
+@@ -10933,16 +10938,6 @@
+  }
+  
+  /**
+-@@ -206,9 +263,6 @@ int idle_cpu(int cpu)
+- 	if (rq->curr != rq->idle)
+- 		return 0;
+- 
+--	if (rq->nr_running)
+--		return 0;
+--
+- 	if (rq->ttwu_pending)
+- 		return 0;
+- 
+ @@ -297,11 +351,16 @@ static void __setscheduler_params(struct task_struct *p,
+  
+  	p->policy = policy;

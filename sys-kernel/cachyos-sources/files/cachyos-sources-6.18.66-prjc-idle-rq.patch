@@ -1,0 +1,20 @@
+From: Gentoo CachyOS overlay
+Subject: [PATCH] provide idle_rq for BMQ and PDS on Linux 6.18.66
+
+idle_cpu() now calls idle_rq(), which is only defined in the non-ALT
+scheduler header. Reuse the same helper as the 7.3 Project C patch.
+
+--- a/kernel/sched/alt_sched.h
++++ b/kernel/sched/alt_sched.h
+@@ -265,6 +265,11 @@ DECLARE_PER_CPU_SHARED_ALIGNED(struct rq, runqueues);
+ #define cpu_curr(cpu)		(cpu_rq(cpu)->curr)
+ #define raw_rq()		raw_cpu_ptr(&runqueues)
+ 
++static inline bool idle_rq(struct rq *rq)
++{
++	return rq->curr == rq->idle && !rq->nr_running && !rq->ttwu_pending;
++}
++
+ #ifdef CONFIG_SYSCTL
+ void register_sched_domain_sysctl(void);
+ void unregister_sched_domain_sysctl(void);

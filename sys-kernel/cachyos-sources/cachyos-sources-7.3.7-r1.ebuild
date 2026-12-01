@@ -9,12 +9,12 @@ K_NOSETEXTRAVERSION="1"
 
 # Pin patch and config inputs so Manifest checks cover exact upstream bytes.
 CACHYOS_PATCHES_COMMIT="0551280ade71e606d7df08ca56e4af83c0daf9e5"
-CACHYOS_CONFIGS_COMMIT="25259ced6c7c8c68796d2a47d98cafb96ccdd603"
+CACHYOS_CONFIGS_COMMIT="a40c5eaf93b2477a2b252f0d66d0e02f2df8a47b"
 CACHYOS_PR="$(( ${PR#r} + 1 ))"
 
 # Genpatches support - apply base and extras patches on top of CachyOS tarball
 K_WANT_GENPATCHES="base extras"
-K_GENPATCHES_VER="8"
+K_GENPATCHES_VER="9"
 
 # Exclude kernel version upgrade patches (10xx_linux-*.patch)
 # CachyOS tarball already includes the latest point release
@@ -230,7 +230,9 @@ src_prepare() {
 		eapply --fuzz=0 -d "${T}" -- "${FILESDIR}/cachyos-sources-7.3.0-muqss-rebase.patch"
 		eapply --fuzz=0 -- "${T}/scheduler.patch"
 	elif use bmq || use pds; then
-		eapply --fuzz=0 -- "${patches_prefix}-prjc.patch"
+		cp "${patches_prefix}-prjc.patch" "${T}/prjc.patch" || die
+		eapply --fuzz=0 -d "${T}" -- "${FILESDIR}/cachyos-sources-7.3.7-prjc-rebase.patch"
+		eapply --fuzz=0 -- "${T}/prjc.patch"
 	fi
 
 	if use rt || use rt-bore; then
@@ -239,7 +241,9 @@ src_prepare() {
 
 	if use deckify; then
 		eapply "${patches_prefix}-acpi-call.patch"
-		eapply --fuzz=0 -- "${patches_prefix}-handheld.patch"
+		cp "${patches_prefix}-handheld.patch" "${T}/handheld.patch" || die
+		eapply --fuzz=0 -d "${T}" -- "${FILESDIR}/cachyos-sources-7.3.7-handheld-rebase.patch"
+		eapply --fuzz=0 -- "${T}/handheld.patch"
 	fi
 
 	if use aufs; then
@@ -489,8 +493,8 @@ pkg_setup() {
 
 	ewarn ""
 	ewarn "${PN} is *not* supported by the Gentoo Kernel Project in any way."
-	ewarn "Report ebuild and kernel problems to https://github.com/Szowisz/CachyOS-kernels."
-	ewarn "Report kernel problems to the CachyOS project, if you sure it's due to upstream."
+	ewarn "Report ebuild issues to https://github.com/gentoo-zh/overlay."
+	ewarn "Report confirmed upstream kernel issues to the CachyOS project."
 	ewarn "Do *not* open bugs in Gentoo's bugzilla. Thank you."
 	ewarn ""
 
