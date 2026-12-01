@@ -1,6 +1,6 @@
 - Reponame: **`gentoo-zh`**
 
-(The last generation time: 2026-12-01 10:22:28 CST)
+(The last generation time: 2026-12-01 11:11:44 CST)
 
 ### Packages
 
@@ -1039,6 +1039,7 @@
                                                        | 7.3.4              |            |                                                                            |
                                                        | 7.3.5              |            |                                                                            |
                                                        | 7.3.6              |            |                                                                            |
+                                                       | 7.3.7              |            |                                                                            |
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  virtual/v2ray-domain-list-community                   | 0                  |            |                                                                            | Virtual for v2ray-domain-list-community
    dev-libs/v2ray-domain-list-community                | 20261130013709     | RD         | https://github.com/v2fly/domain-list-community                             | Community managed domain list for V2Ray
