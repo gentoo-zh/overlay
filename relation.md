@@ -1,6 +1,6 @@
 - Reponame: **`gentoo-zh`**
 
-(The last generation time: 2026-12-01 10:16:51 CST)
+(The last generation time: 2026-12-01 10:22:28 CST)
 
 ### Packages
 
@@ -1016,10 +1016,13 @@
                                                        | 7.3.6              |            |                                                                            |
    sys-kernel/gentoo-cjk-sources                       | 6.12.118-r1        | RD         | https://github.com/gentoo-zh/cjktty-patches                                | Gentoo kernel sources with the cjktty patch for CJK text on the console
                                                        | 6.12.119           |            |                                                                            |
+                                                       | 6.12.120           |            |                                                                            |
                                                        | 6.18.64-r1         |            |                                                                            |
                                                        | 6.18.65            |            |                                                                            |
+                                                       | 6.18.66            |            |                                                                            |
                                                        | 7.3.5-r1           |            |                                                                            |
                                                        | 7.3.6              |            |                                                                            |
+                                                       | 7.3.7              |            |                                                                            |
    sys-kernel/liquorix-sources                         | 7.3.5              | RD         | https://liquorix.net/                                                      | Liquorix kernel is best one for desktop, multimedia and gaming workloads
                                                        | 7.3.6              |            |                                                                            |
    sys-kernel/xanmod-kernel                            | 7.2.13             | RD         | https://www.kernel.org/                                                    | XanMod kernel built with Gentoo patches and cjktty
