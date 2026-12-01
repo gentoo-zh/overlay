@@ -1,6 +1,6 @@
 - Reponame: **`gentoo-zh`**
 
-(The last generation time: 2026-12-01 20:20:53 CST)
+(The last generation time: 2026-12-01 21:36:39 CST)
 
 ### Packages
 
@@ -490,7 +490,7 @@
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  dev-util/trae-ide                                     | 2.3.102387         |            | https://www.trae.cn/                                                       | Trae IDE (binary package)
                                                        | 2.3.106768         |            |                                                                            |
-                                                       | 2.3.108162         |            |                                                                            |
+                                                       | 2.3.110868         |            |                                                                            |
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  dev-util/vcpkg-tool                                   | 2026.11.30         |            | https://github.com/microsoft/vcpkg-tool                                    | Library manager for C/C++ (tool only)
    dev-util/cmakerc                                    | 2.0.1_p20230725    | BD         | https://github.com/vector-of-bool/cmrc                                     | A Resource Compiler in a Single CMake Script
