@@ -26,7 +26,7 @@ KEYWORDS="~amd64 ~arm64"
 RDEPEND="
 	app-accessibility/at-spi2-core:2
 	dev-libs/expat
-	dev-libs/glib
+	dev-libs/glib:2
 	app-crypt/libsecret
 	dev-libs/nspr
 	dev-libs/nss
@@ -53,17 +53,14 @@ RDEPEND="
 "
 
 QA_PREBUILT="
+	opt/MarkText/chrome-sandbox
 	opt/MarkText/chrome_crashpad_handler
-	opt/MarkText/libEGL.so
 	opt/MarkText/libffmpeg.so
-	opt/MarkText/libGLESv2.so
 	opt/MarkText/libvk_swiftshader.so
 	opt/MarkText/libvulkan.so.1
 	opt/MarkText/marktext
 	opt/MarkText/resources/app.asar.unpacked/node_modules/*
 "
-
-QA_PRESTRIPPED="opt/MarkText/chrome-sandbox"
 
 src_prepare(){
 	default
