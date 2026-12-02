@@ -38,6 +38,7 @@ RDEPEND="
 "
 DEPEND="
 	${RDEPEND}
+	sys-kernel/linux-headers
 "
 BDEPEND="virtual/pkgconfig"
 
