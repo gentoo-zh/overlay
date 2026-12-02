@@ -1,6 +1,6 @@
 - Reponame: **`gentoo-zh`**
 
-(The last generation time: 2026-12-02 16:31:29 CST)
+(The last generation time: 2026-12-02 16:32:57 CST)
 
 ### Packages
 
@@ -950,7 +950,7 @@
    acct-group/aptly                                    | 0                  | RD         |                                                                            | A swiss army knife for Debian repository management
    acct-user/aptly                                     | 0                  | RD         |                                                                            | A swiss army knife for Debian repository management
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
- sys-apps/bootvine                                     | 0.1.6              |            | https://codeberg.org/wvhulle/bootvine                                      | Boot and shutdown progress for systemd or OpenRC, as a dependency tree
+ sys-apps/bootvine                                     | 0.1.7              |            | https://codeberg.org/wvhulle/bootvine                                      | Boot and shutdown progress for systemd or OpenRC, as a dependency tree
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  sys-apps/isd                                          | 0.6.3              |            | https://github.com/kainctl/isd                                             | Interactive TUI for systemd units
    dev-python/pfzy                                     | 0.3.4              | RD         | https://github.com/kazhala/pfzy                                            | Python port of the fzy fuzzy string matching algorithm
