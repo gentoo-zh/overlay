@@ -1539,6 +1539,13 @@ url = "https://opencode.ai/update/api/latest/desktop"
 filter = '.artifacts[] | select(.distribution == "opencode") | .version'
 autobump = true
 
+["dev-util/orca-ide-bin"]
+source = "github"
+github = "stablyai/orca"
+use_latest_release = true
+prefix = "v"
+autobump = true
+
 ["dev-util/osc"]
 source = "github"
 github = "openSUSE/osc"
