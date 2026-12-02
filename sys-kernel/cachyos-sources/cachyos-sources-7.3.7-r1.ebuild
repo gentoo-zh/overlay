@@ -8,7 +8,7 @@ EXTRAVERSION="-cachyos"
 K_NOSETEXTRAVERSION="1"
 
 # Pin patch and config inputs so Manifest checks cover exact upstream bytes.
-CACHYOS_PATCHES_COMMIT="0551280ade71e606d7df08ca56e4af83c0daf9e5"
+CACHYOS_PATCHES_COMMIT="7e7057cfa334c88b408afd848dee55e10f67895f"
 CACHYOS_CONFIGS_COMMIT="a40c5eaf93b2477a2b252f0d66d0e02f2df8a47b"
 CACHYOS_PR="$(( ${PR#r} + 1 ))"
 
@@ -230,9 +230,7 @@ src_prepare() {
 		eapply --fuzz=0 -d "${T}" -- "${FILESDIR}/cachyos-sources-7.3.0-muqss-rebase.patch"
 		eapply --fuzz=0 -- "${T}/scheduler.patch"
 	elif use bmq || use pds; then
-		cp "${patches_prefix}-prjc.patch" "${T}/prjc.patch" || die
-		eapply --fuzz=0 -d "${T}" -- "${FILESDIR}/cachyos-sources-7.3.7-prjc-rebase.patch"
-		eapply --fuzz=0 -- "${T}/prjc.patch"
+		eapply --fuzz=0 -- "${patches_prefix}-prjc.patch"
 	fi
 
 	if use rt || use rt-bore; then
@@ -241,9 +239,7 @@ src_prepare() {
 
 	if use deckify; then
 		eapply "${patches_prefix}-acpi-call.patch"
-		cp "${patches_prefix}-handheld.patch" "${T}/handheld.patch" || die
-		eapply --fuzz=0 -d "${T}" -- "${FILESDIR}/cachyos-sources-7.3.7-handheld-rebase.patch"
-		eapply --fuzz=0 -- "${T}/handheld.patch"
+		eapply --fuzz=0 -- "${patches_prefix}-handheld.patch"
 	fi
 
 	if use aufs; then
