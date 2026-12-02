@@ -102,10 +102,8 @@ regex = '"Version": "([\d.]+)"'
 github_account = "xz-dev"
 
 ["app-admin/qm"]
-source = "github"
-github = "yc-software/qm"
-use_latest_release = true
-prefix = "v"
+source = "npm"
+npm = "@yc-software/qm"
 autobump = true
 github_account = "gouwazi"
 
