@@ -1,6 +1,6 @@
 - Reponame: **`gentoo-zh`**
 
-(The last generation time: 2026-12-02 16:17:34 CST)
+(The last generation time: 2026-12-02 16:18:19 CST)
 
 ### Packages
 
@@ -23,7 +23,7 @@
    acct-group/onepassword                              | 0-r1               | BD, RD     |                                                                            | Password manager and secure wallet
    acct-group/onepassword-mcp                          | 0-r1               | BD, RD     |                                                                            | Password manager and secure wallet
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
- app-admin/1password-cli                               | 2.42.0             |            | https://www.1password.dev/cli                                              | Command line interface for the 1Password password manager
+ app-admin/1password-cli                               | 2.43.0             |            | https://www.1password.dev/cli                                              | Command line interface for the 1Password password manager
    acct-group/onepassword-cli                          | 0-r1               | BD, RD     |                                                                            | Command line interface for the 1Password password manager
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  app-admin/chezmoi                                     | 2.74.2             |            | https://www.chezmoi.io                                                     | Manage your dotfiles across multiple diverse machines, securely
@@ -808,7 +808,7 @@
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  net-misc/rayburst-bin                                 | 4.1.3              |            | https://github.com/AnInsomniacy/rayburst                                   | A full-featured download manager
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
- net-misc/reframe                                      | 1.21.0-r1          |            | https://reframe.alynx.one/                                                 | DRM/KMS based remote desktop for Linux
+ net-misc/reframe                                      | 1.21.1             |            | https://reframe.alynx.one/                                                 | DRM/KMS based remote desktop for Linux
    acct-group/reframe                                  | 0                  |  D, RD     |                                                                            | group for reframe
    acct-user/reframe                                   | 0                  |  D, RD     |                                                                            | user for reframe
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
