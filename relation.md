@@ -1,6 +1,6 @@
 - Reponame: **`gentoo-zh`**
 
-(The last generation time: 2026-12-03 09:33:56 CST)
+(The last generation time: 2026-12-03 09:50:52 CST)
 
 ### Packages
 
@@ -197,7 +197,7 @@
  app-misc/cherry-studio-bin                            | 1.9.13             |            | https://github.com/CherryHQ/cherry-studio                                  | Cherry Studio is a desktop client that supports for multiple LLM providers
                                                        | 2.2.6              |            |                                                                            |
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
- app-misc/claude-desktop                               | 6.28899.6          |            | https://claude.com/download                                                | Desktop application for Claude.ai
+ app-misc/claude-desktop                               | 18.19841.1         |            | https://claude.com/download                                                | Desktop application for Claude.ai
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  app-misc/codex-auth                                   | 0.4.0              |            | https://github.com/Loongphy/codex-auth                                     | Command-line tool for switching Codex accounts
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
@@ -454,7 +454,7 @@
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  dev-util/opencode-desktop-bin                         | 2.4.3              |            | https://opencode.ai                                                        | Desktop application for the OpenCode AI coding agent
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
- dev-util/orca-ide-bin                                 | 1.4.286            |            | https://orca.dev                                                           | AI agent IDE for orchestrating coding agents in parallel worktrees
+ dev-util/orca-ide-bin                                 | 1.4.287            |            | https://orca.dev                                                           | AI agent IDE for orchestrating coding agents in parallel worktrees
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  dev-util/osc                                          | 1.28.0             |            | https://github.com/openSUSE/osc                                            | The Command Line Interface to work with an Open Build Service
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
@@ -952,7 +952,7 @@
    acct-group/aptly                                    | 0                  | RD         |                                                                            | A swiss army knife for Debian repository management
    acct-user/aptly                                     | 0                  | RD         |                                                                            | A swiss army knife for Debian repository management
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
- sys-apps/bootvine                                     | 0.1.7              |            | https://codeberg.org/wvhulle/bootvine                                      | Boot and shutdown progress for systemd or OpenRC, as a dependency tree
+ sys-apps/bootvine                                     | 0.2.0              |            | https://codeberg.org/wvhulle/bootvine                                      | Boot and shutdown progress for systemd or OpenRC, as a dependency tree
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  sys-apps/isd                                          | 0.6.3              |            | https://github.com/kainctl/isd                                             | Interactive TUI for systemd units
    dev-python/pfzy                                     | 0.3.4              | RD         | https://github.com/kazhala/pfzy                                            | Python port of the fzy fuzzy string matching algorithm
