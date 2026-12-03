@@ -10,13 +10,12 @@ inherit cargo systemd
 DESCRIPTION="Boot and shutdown progress for systemd or OpenRC, as a dependency tree"
 HOMEPAGE="https://codeberg.org/wvhulle/bootvine"
 SRC_URI="
-	https://github.com/gentoo-zh-drafts/bootvine/archive/refs/tags/v${PV}.tar.gz -> ${P}.tar.gz
+	https://codeberg.org/wvhulle/bootvine/archive/v${PV}.tar.gz -> ${P}.tar.gz
 	https://github.com/gentoo-zh-drafts/bootvine/releases/download/v${PV}/${P}-crates.tar.xz
 "
 
-# The mirror's tag carries the upstream tree plus its injected dist workflow; build
-# in the bootvine workspace member so the scripted-demos member is not built.
-S="${WORKDIR}/${P}/bootvine"
+# Build in the bootvine workspace member so the scripted-demos member is not built.
+S="${WORKDIR}/${PN}/bootvine"
 
 LICENSE="GPL-3+"
 # Dependent crate licenses
