@@ -1,6 +1,6 @@
 - Reponame: **`gentoo-zh`**
 
-(The last generation time: 2026-12-03 11:01:03 CST)
+(The last generation time: 2026-12-03 17:48:03 CST)
 
 ### Packages
 
@@ -625,6 +625,8 @@
  media-fonts/zhudou                                    | 2.000              |            | https://github.com/Buernia/Zhudou-Sans                                     | A font family for CJK symbols and punctuation, derived from Noto Sans
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  media-gfx/bambustudio-bin                             | 02.09.02.62        |            | https://bambulab.com                                                       | Bambu Studio is a cutting-edge, feature-rich slicing software
+-------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
+ media-gfx/opencadstudio-bin                           | 2026.48            |            | https://www.opencadstudio.com/                                             | 2D drafting and 3D CAD editor with native DWG and DXF support
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  media-gfx/scangearmp                                  | 2.4.10-r2          |            | https://www.canon.com                                                      | Driver and utility package for Canon scanners
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
