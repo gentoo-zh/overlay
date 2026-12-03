@@ -61,6 +61,7 @@ QA_PREBUILT="
 	opt/${PN}/resources/bin/journal-file-lock
 	opt/${PN}/resources/bin/orca-provider-exec
 	opt/${PN}/resources/bin/orca-sidecar
+	opt/${PN}/resources/bin/orca-terminal-host
 	opt/${PN}/resources/bin/orca-wayland-clipboard
 	opt/${PN}/resources/node_modules/@koromix/koffi-linux-*/linux_*/koffi.node
 	opt/${PN}/resources/node_modules/@parcel/watcher-linux-*/watcher.node
