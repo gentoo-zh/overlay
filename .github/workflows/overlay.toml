@@ -2611,6 +2611,13 @@ use_max_tag = true
 prefix = "release/"
 github_account = "gouwazi"
 
+["net-misc/proton-drive-cli-bin"]
+source = "jq"
+url = "https://proton.me/download/drive/cli/version.json"
+filter = '[.Releases[] | select(.CategoryName == "Stable")][0].Version'
+github_account = "zakkaus"
+autobump = true
+
 ["net-misc/rayburst-bin"]
 source = "github"
 github = "AnInsomniacy/rayburst"
