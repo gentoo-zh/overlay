@@ -1853,6 +1853,13 @@ use_latest_tag = true
 prefix = "v"
 github_account = "Puqns67"
 
+["mail-client/proton-mail-bin"]
+source = "jq"
+url = "https://proton.me/download/mail/linux/version.json"
+filter = ".Releases[0].Version"
+github_account = "zakkaus"
+autobump = true
+
 # packaged from a pinned commit, no tag to compare
 #["media-fonts/chocolate-classical"]
 
