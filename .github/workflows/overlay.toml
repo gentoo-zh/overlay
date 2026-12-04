@@ -665,6 +665,13 @@ use_latest_tag = true
 prefix = "v"
 github_account = "st0nie"
 
+["app-misc/lumo-bin"]
+source = "jq"
+url = "https://lumo.protondownload.com/desktop/linux/latest.json"
+filter = ".version"
+github_account = "zakkaus"
+autobump = true
+
 ["app-misc/magpie-bin"]
 source = "github"
 github = "yetone/magpie"
