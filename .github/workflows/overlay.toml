@@ -101,6 +101,13 @@ url = "https://proton.me/download/authenticator/linux/version.json"
 regex = '"Version": "([\d.]+)"'
 github_account = "xz-dev"
 
+["app-admin/proton-pass-bin"]
+source = "jq"
+url = "https://proton.me/download/PassDesktop/linux/x64/version.json"
+filter = ".Releases[0].Version"
+github_account = "zakkaus"
+autobump = true
+
 ["app-admin/qm"]
 source = "npm"
 npm = "@yc-software/qm"
