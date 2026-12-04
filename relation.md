@@ -1,6 +1,6 @@
 - Reponame: **`gentoo-zh`**
 
-(The last generation time: 2026-12-05 03:17:14 CST)
+(The last generation time: 2026-12-05 03:18:22 CST)
 
 ### Packages
 
@@ -566,6 +566,8 @@
  kde-misc/plasma-ions-china                            | 0.1.3              |            | https://github.com/arenekosreal/plasma-ions-china                          | A collection of plasma weather ions for Chinese users
                                                        | 9999               |            |                                                                            |
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
+ mail-client/proton-mail-bin                           | 1.16.1             |            | https://proton.me/mail                                                     | Proton official desktop application for Proton Mail and Proton Calendar
+-------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  media-fonts/Plangothic                                | 2.9.5795           |            | https://github.com/Fitzgerald-Porthmouth-Koenigsegg/Plangothic_Project     | 遍黑体项目（Plangothic Project）
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  media-fonts/chocolate-classical                       | 1.005              |            | https://github.com/MoonlitOwen/ChocolateSans                               | Traditional Chinese font based on Source Han Sans with classical glyphs
@@ -744,6 +746,8 @@
    acct-user/luoxu                                     | 0                  | RD         |                                                                            | User for net-im/luoxu
    dev-python/asyncpg                                  | 0.32.0             | RD         | https://pypi.org/project/asyncpg/                                          | An asyncio PostgreSQL driver
    dev-python/telethon                                 | 1.46.0             | RD         | https://codeberg.org/Lonami/Telethon                                       | Full-featured Telegram client library for Python
+-------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
+ net-im/proton-meet-bin                                | 1.0.15             |            | https://proton.me/meet                                                     | Proton's official desktop application for Proton Meet
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  net-im/telegram-desktop                               | 7.4.7              |            | https://desktop.telegram.org                                               | Official desktop client for Telegram
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
