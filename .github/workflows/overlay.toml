@@ -108,6 +108,13 @@ filter = ".Releases[0].Version"
 github_account = "zakkaus"
 autobump = true
 
+["app-admin/proton-pass-cli-bin"]
+source = "jq"
+url = "https://proton.me/download/pass-cli/versions.json"
+filter = ".passCliVersions.version"
+github_account = "zakkaus"
+autobump = true
+
 ["app-admin/qm"]
 source = "npm"
 npm = "@yc-software/qm"
