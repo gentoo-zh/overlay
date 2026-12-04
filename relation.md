@@ -1,6 +1,6 @@
 - Reponame: **`gentoo-zh`**
 
-(The last generation time: 2026-12-05 03:18:22 CST)
+(The last generation time: 2026-12-05 03:26:05 CST)
 
 ### Packages
 
@@ -35,6 +35,8 @@
  app-admin/proton-authenticator-bin                    | 1.1.6-r1           |            | https://proton.me/authenticator                                            | Official open-source two-factor authentication app by Proton
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  app-admin/proton-pass-bin                             | 1.45.0             |            | https://proton.me/pass                                                     | Desktop client for Proton Pass, Proton's end-to-end encrypted password manager
+-------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
+ app-admin/proton-pass-cli-bin                         | 2.8.1              |            | https://proton.me/pass                                                     | Command-line client for Proton Pass
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  app-admin/qm                                          | 0.1.18             |            | https://qm.ycombinator.com                                                 | Control-plane CLI for portable QM deployments
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
