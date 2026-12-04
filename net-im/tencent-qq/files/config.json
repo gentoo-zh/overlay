@@ -4,5 +4,7 @@
   "prevVersion": "",
   "onErrorVersions": [],
   "buildId": "__BUILD_VER__",
-  "unzipRetryCount": 0
+  "unzipRetryCount": 0,
+  "readyVersion": "",
+  "readyInstaller": ""
 }
