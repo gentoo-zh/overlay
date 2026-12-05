@@ -9,7 +9,7 @@ CHROMIUM_LANGS="af am ar bg bn ca cs da de el en-GB es es-419 et fa fi fil fr gu
 
 inherit chromium-2 desktop optfeature pax-utils shell-completion unpacker xdg
 
-MY_COMMIT="d3b7354f6e7809088c6623719f50cfbdf33a048f"
+MY_COMMIT="2e11a4762cfadb754c867325465bb36973a214ed"
 
 DESCRIPTION="Cursor App - AI-first coding environment"
 HOMEPAGE="https://cursor.com/"
@@ -97,7 +97,7 @@ src_install() {
 	cp -ar "${CURSOR_HOME}/." "${ED}/opt/cursor/" || die
 
 	fperms 4711 /opt/cursor/chrome-sandbox
-	pax-mark m /opt/cursor/cursor
+	pax-mark m "${ED}"/opt/cursor/grokbuild
 	dosym ../cursor/bin/cursor /opt/bin/cursor
 
 	local exec_extra_flags=()
@@ -110,12 +110,12 @@ src_install() {
 	fi
 	use egl && exec_extra_flags+=( "--use-gl=egl" )
 
-	sed -e "s|^Exec=/.*/cursor|Exec=cursor ${exec_extra_flags[*]}|" \
+	sed -e "s|^Exec=/usr/share/cursor/grokbuild|Exec=cursor ${exec_extra_flags[*]}|" \
 		-e "s|^Icon=.*|Icon=cursor|" \
 		usr/share/applications/cursor.desktop > "${T}/cursor.desktop" || die
 	domenu "${T}/cursor.desktop"
 
-	sed -e "s|^Exec=/.*/cursor|Exec=cursor ${exec_extra_flags[*]}|" \
+	sed -e "s|^Exec=/usr/share/cursor/grokbuild|Exec=cursor ${exec_extra_flags[*]}|" \
 		-e "s|^Icon=.*|Icon=cursor|" \
 		usr/share/applications/cursor-url-handler.desktop \
 		> "${T}/cursor-url-handler.desktop" || die
