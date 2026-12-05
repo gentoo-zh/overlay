@@ -1,6 +1,6 @@
 - Reponame: **`gentoo-zh`**
 
-(The last generation time: 2026-12-05 14:59:35 CST)
+(The last generation time: 2026-12-05 18:44:30 CST)
 
 ### Packages
 
@@ -957,7 +957,7 @@
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  sci-mathematics/rstudio-desktop-bin                   | 2026.11.0_p203     |            | https://posit.co/products/open-source/rstudio/                             | RStudio IDE for R (open-source desktop edition, prebuilt)
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
- sci-ml/llama-cpp                                      | 1.1.0              |            | https://github.com/ggml-org/llama.cpp                                      | LLM inference in C/C++
+ sci-ml/llama-cpp                                      | 1.1.1              |            | https://github.com/ggml-org/llama.cpp                                      | LLM inference in C/C++
                                                        | 9999               |            |                                                                            |
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  sec-keys/openpgp-keys-gentoozh                        | 20260726           |            | https://distfiles.gentoozh.org/                                            | OpenPGP keys used to sign gentoo-zh binary packages
@@ -1063,7 +1063,7 @@
    dev-libs/v2ray-domain-list-community-bin            | 20261203122625     | RD         | https://github.com/v2fly/domain-list-community                             | Community managed domain list for V2Ray
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  virtual/v2ray-geoip                                   | 0                  |            |                                                                            | Virtual for v2ray-geoip
-   dev-libs/v2ray-geoip                                | 202611080027       | RD         | https://github.com/v2fly/geoip                                             | GeoIP for V2Ray
+   dev-libs/v2ray-geoip                                | 202612050636       | RD         | https://github.com/v2fly/geoip                                             | GeoIP for V2Ray
    dev-libs/v2ray-geoip-bin                            | 202611080027       | RD         | https://github.com/v2fly/geoip                                             | GeoIP for V2Ray
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  www-apps/sillytavern                                  | 1.19.1             |            | https://docs.sillytavern.app/                                              | LLM frontend for power users: text generation, image generation and TTS
