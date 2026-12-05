@@ -2075,6 +2075,12 @@ use_latest_release = true
 prefix = "v"
 github_account = ["vowstar", "gouwazi"]
 
+["media-gfx/opencadstudio"]
+source = "github"
+github = "HakanSeven12/OpenCADStudio"
+use_latest_release = true
+prefix = "v"
+
 ["media-gfx/opencadstudio-bin"]
 source = "github"
 github = "HakanSeven12/OpenCADStudio"
