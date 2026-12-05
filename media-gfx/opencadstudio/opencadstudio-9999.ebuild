@@ -20,9 +20,9 @@ LICENSE+="
 	Unicode-3.0 ZLIB
 "
 SLOT="0"
-IUSE="cups spell"
+IUSE="cups spell test"
 # The embedded LFF fonts include files with unresolved redistribution terms.
-RESTRICT="bindist mirror"
+RESTRICT="bindist mirror !test? ( test )"
 
 DEPEND="
 	dev-libs/wayland
@@ -46,7 +46,13 @@ RDEPEND="
 	cups? ( net-print/cups )
 	spell? ( app-text/hunspell )
 "
-BDEPEND="virtual/pkgconfig"
+BDEPEND="
+	virtual/pkgconfig
+	test? (
+		app-dicts/myspell-en[l10n_en-US(+)]
+		app-text/hunspell
+	)
+"
 
 QA_FLAGS_IGNORED="usr/bin/OpenCADStudio"
 
