@@ -1,0 +1,13 @@
+Gentoo builds the git dependencies from local sources. Read the saved
+upstream lockfile so the plugin ABI records the original acadrust revision.
+
+--- a/crates/ocs_plugin_api/build.rs
++++ b/crates/ocs_plugin_api/build.rs
+@@ -1331,6 +1331,6 @@ fn workspace_cargo_lock_path() -> PathBuf {
+     manifest_dir
+         .parent()
+         .and_then(|p| p.parent())
+-        .map(|p| p.join("Cargo.lock"))
++        .map(|p| p.join("Cargo.lock.upstream"))
+         .expect("Cargo.lock in workspace root")
+ }

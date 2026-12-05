@@ -47,9 +47,9 @@ LICENSE+="
 "
 SLOT="0"
 KEYWORDS="~amd64 ~arm64"
-IUSE="cups spell"
+IUSE="cups spell test"
 # The embedded LFF fonts include files with unresolved redistribution terms.
-RESTRICT="bindist mirror"
+RESTRICT="bindist mirror !test? ( test )"
 
 DEPEND="
 	dev-libs/wayland
@@ -73,9 +73,21 @@ RDEPEND="
 	cups? ( net-print/cups )
 	spell? ( app-text/hunspell )
 "
-BDEPEND="virtual/pkgconfig"
+BDEPEND="
+	virtual/pkgconfig
+	test? (
+		app-dicts/myspell-en[l10n_en-US(+)]
+		app-text/hunspell
+		media-fonts/liberation-fonts
+	)
+"
 
 QA_FLAGS_IGNORED="usr/bin/OpenCADStudio"
+
+PATCHES=(
+	"${FILESDIR}/${P}-plugin-abi-lockfile.patch"
+	"${FILESDIR}/${P}-rotate-action-class.patch"
+)
 
 src_prepare() {
 	default
@@ -87,8 +99,8 @@ src_prepare() {
 		-e "s@^iced_([a-z_]+) = .*${ICED_COMMIT}.*@iced_\\1 = { path = \"${iced}/\\1\" }@" \
 		Cargo.toml || die
 
-	# The pinned Git crates are now path dependencies in the lockfile.
-	sed -i '/^source = "git+/d' Cargo.lock || die
+	# Cargo uses local paths, but the plugin ABI fingerprint needs the upstream Git source.
+	sed -i.upstream '/^source = "git+/d' Cargo.lock || die
 }
 
 src_configure() {
@@ -97,6 +109,18 @@ src_configure() {
 
 src_compile() {
 	cargo_src_compile --bin OpenCADStudio
+}
+
+src_test() {
+	# The PDF embedding test uses the first available family and expects TrueType outlines.
+	local -x FONTCONFIG_FILE="${T}/fonts.conf"
+	cat > "${FONTCONFIG_FILE}" <<-EOF || die
+		<fontconfig>
+			<dir>${BROOT}/usr/share/fonts/liberation-fonts</dir>
+			<cachedir>${T}/fontconfig</cachedir>
+		</fontconfig>
+	EOF
+	cargo_src_test
 }
 
 src_install() {

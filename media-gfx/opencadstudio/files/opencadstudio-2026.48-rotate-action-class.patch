@@ -1,0 +1,16 @@
+Backport the rotate action class name fix for 2026.48 so that a saved
+action has the same class when acadrust reads it back.
+
+Upstream: https://github.com/HakanSeven12/OpenCADStudio/commit/a36e897820b1fe6c26637d89c54aee97c46b6bc9
+
+--- a/src/scene/block_actions.rs
++++ b/src/scene/block_actions.rs
+@@ -736,7 +736,7 @@ pub(crate) fn create_with_frame_points(
+     let (dxf, cpp) = match kind {
+         Kind::Move => ("BLOCKMOVEACTION", "AcDbBlockMoveAction"),
+         Kind::Scale => ("BLOCKSCALEACTION", "AcDbBlockScaleAction"),
+-        Kind::Rotate => ("BLOCKROTATEACTION", "AcDbBlockRotationAction"),
++        Kind::Rotate => ("BLOCKROTATEACTION", "AcDbBlockRotateAction"),
+         Kind::Flip => ("BLOCKFLIPACTION", "AcDbBlockFlipAction"),
+         Kind::Stretch => ("BLOCKSTRETCHACTION", "AcDbBlockStretchAction"),
+         Kind::PolarStretch => ("BLOCKPOLARSTRETCHACTION", "AcDbBlockPolarStretchAction"),
