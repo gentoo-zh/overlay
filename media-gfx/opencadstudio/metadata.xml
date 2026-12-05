@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<!-- maintainer-needed -->
+	<longdescription lang="en">
+		Open CAD Studio reads and writes DWG and DXF drawings. It provides
+		object snapping, layers and dimensions for 2D drafting, and extrusion,
+		revolution and Boolean operations for 3D solid modeling.
+	</longdescription>
+	<upstream>
+		<bugs-to>https://github.com/HakanSeven12/OpenCADStudio/issues</bugs-to>
+		<remote-id type="github">HakanSeven12/OpenCADStudio</remote-id>
+	</upstream>
+</pkgmetadata>
