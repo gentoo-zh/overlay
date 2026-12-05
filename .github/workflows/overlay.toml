@@ -3023,9 +3023,6 @@ github = "ggml-org/llama.cpp"
 use_latest_release = true
 prefix = "v"
 github_account = "Puqns67"
-autobump = true
-autobump_build_url = "https://github.com/ggml-org/llama.cpp/releases/download/v${PV}/nightly-tag.txt"
-autobump_build_regex = '(b[0-9]+)'
 
 # key issued by this project, no upstream version to track
 #["sec-keys/openpgp-keys-gentoozh"]
