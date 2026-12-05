@@ -35,6 +35,7 @@ RDEPEND="
 		dev-libs/openssl-compat:3
 		dev-libs/openssl:0/3
 	)
+	dev-libs/wayland
 	net-libs/libsoup:3.0
 	net-libs/webkit-gtk:4.1[X?,wayland?]
 	x11-libs/cairo
