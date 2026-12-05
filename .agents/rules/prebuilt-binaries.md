@@ -8,7 +8,7 @@ Read with: `version-bumps.md` or `new-packages.md` for the change; `dependencies
 - Audit each installed object's ELF class/machine, interpreter, `NEEDED`, SONAME, RPATH, installed path, libc/libstdc++ floors, and CPU ISA baseline. Inspect every arch's archive layout and linkage separately; same-release builds may differ, including OpenSSL linkage.
 - Smoke-test amd64. Add untested `~arm64` when upstream ships that release's arm64 artifact; report it unverified and fix arch-specific problems on report.
 - Apply `dependencies.md` for evidence-backed dependencies and immutable-byte ABI constraints.
-- Set per-arch `RDEPEND` glibc floors as `>=sys-libs/glibc-X` from the highest binary `GLIBC_` symbol version. Static-PIE has no such symbols and needs no floor. Express glibc needs through dependencies, leaving `elibc_glibc` out of `REQUIRED_USE`: musl profiles otherwise produce error-level `RequiredUseUnsatisfiableInDev` and fail new-package CI.
+- Add `>=sys-libs/glibc-X` from the highest `GLIBC_` symbol only above the ::gentoo mask (`profiles/package.mask`, now `<sys-libs/glibc-2.41-r10`). Express glibc needs through dependencies, leaving `elibc_glibc` out of `REQUIRED_USE`: musl profiles otherwise produce error-level `RequiredUseUnsatisfiableInDev` and fail new-package CI.
 - Resolve every `NEEDED` through verified bundled layout or genuine system `RDEPEND`, including QA-suppressed objects. An unresolved entry is a runtime defect.
 - Private modules may lack SONAME; justify unusual RPATH per object. A retained private blob may use verified literal `'$ORIGIN/...'`.
 - For source-built objects, fix build/link/install behavior first. Use evidence-backed `patchelf` only as fallback, with `BDEPEND`.
