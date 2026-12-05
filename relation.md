@@ -1,6 +1,6 @@
 - Reponame: **`gentoo-zh`**
 
-(The last generation time: 2026-12-05 19:02:20 CST)
+(The last generation time: 2026-12-05 19:22:32 CST)
 
 ### Packages
 
@@ -981,7 +981,7 @@
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  sys-apps/wait-online                                  | 9999               |            | https://github.com/lilydjwg/wait-online                                    | Wait until we're connected to the Internet
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
- sys-boot/ventoy-bin                                   | 1.1.18-r1          |            | https://www.ventoy.net/                                                    | A new multiboot USB solution
+ sys-boot/ventoy-bin                                   | 1.1.19             |            | https://www.ventoy.net/                                                    | A new multiboot USB solution
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  sys-boot/zfsbootmenu                                  | 3.1.0              |            | https://zfsbootmenu.org                                                    | ZFS bootloader for root-on-ZFS systems
                                                        | 9999               |            |                                                                            |
