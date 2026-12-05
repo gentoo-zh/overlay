@@ -1,6 +1,6 @@
 - Reponame: **`gentoo-zh`**
 
-(The last generation time: 2026-12-05 19:33:32 CST)
+(The last generation time: 2026-12-05 20:00:01 CST)
 
 ### Packages
 
@@ -646,7 +646,7 @@
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  media-gfx/zwcad                                       | 2026.26.1.3.4      |            | https://www.zwsoft.cn/product/zwcad                                        | CAD software for 2D drawing, reviewing and printing work
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
- media-plugins/kotonoha                                | 0.4.0              |            | https://github.com/locez/kotonoha                                          | Wayland lyrics overlay for MPRIS-compatible media players
+ media-plugins/kotonoha                                | 0.4.1              |            | https://github.com/locez/kotonoha                                          | Wayland lyrics overlay for MPRIS-compatible media players
                                                        | 9999               |            |                                                                            |
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  media-plugins/osdlyrics                               | 0.6.1              |            | https://github.com/osdlyrics/osdlyrics                                     | Standalone lyrics fetcher/displayer (windowed and OSD mode)
@@ -740,7 +740,7 @@
                                                        | 9999               |            |                                                                            |
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  net-im/dingtalk                                       | 8.3.1.261008001-r3 |            | https://www.dingtalk.com                                                   | Communication platform that supports video and audio conferencing
-                                                       | 9.0.0.261125002    |            |                                                                            |
+                                                       | 9.0.0.261201001    |            |                                                                            |
    dev-util/execstack                                  | 0_pre20130503-r1   | BD         | https://people.redhat.com/jakub/prelink/                                   | set the executable stack flag of ELF binaries and libraries
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  net-im/luoxu                                          | 9999               |            | https://github.com/lilydjwg/luoxu                                          | A Telegram userbot to index Chinese and Japanese group contents
