@@ -67,12 +67,15 @@ QA_PREBUILT="
 	opt/${PN}/chrome_crashpad_handler
 	opt/${PN}/lib*.so*
 	opt/${PN}/${MY_PN}
+	opt/${PN}/resources/notifier/${MY_PN}-notifier
 	opt/${PN}/resources/ripgrep/rg
 	opt/${PN}/resources/opencode-server/assets/@yuuang/ffi-rs-linux-*/ffi-rs.linux-*.node
 	opt/${PN}/resources/opencode-server/assets/@ff-labs/fff-bin-linux-*/libfff_c.so
 	opt/${PN}/resources/opencode-server/assets/@parcel/watcher-linux-*/watcher.node
 	opt/${PN}/resources/opencode-server/assets/@opencode/pty-linux-*/bin/opencode-pty
 	opt/${PN}/resources/opencode-server/assets/@lydell/node-pty-linux-*/prebuilds/linux-*/pty.node
+	opt/${PN}/resources/app.asar.unpacked/node_modules/piper-phonemize-linux-*/libpiper_phonemize_core.so
+	opt/${PN}/resources/app.asar.unpacked/node_modules/piper-phonemize-linux-*/piper-phonemize.node
 	opt/${PN}/resources/app.asar.unpacked/node_modules/sherpa-onnx-linux-*/*.so
 	opt/${PN}/resources/app.asar.unpacked/node_modules/sherpa-onnx-linux-*/sherpa-onnx.node
 	opt/${PN}/resources/app.asar.unpacked/node_modules/node-pty/build/Release/pty.node
@@ -100,8 +103,10 @@ src_prepare() {
 	local modules="resources/app.asar.unpacked/node_modules" arch=x64
 	use arm64 && arch=arm64
 
-	# The addon needs its sibling libraries, not the upstream CI directory or cwd.
-	patchelf --set-rpath '$ORIGIN' "${modules}/sherpa-onnx-linux-${arch}/sherpa-onnx.node" || die
+	# The addons need their sibling libraries, not the upstream CI directory or cwd.
+	patchelf --set-rpath '$ORIGIN' \
+		"${modules}/piper-phonemize-linux-${arch}/piper-phonemize.node" \
+		"${modules}/sherpa-onnx-linux-${arch}/sherpa-onnx.node" || die
 
 	sed -i -e "s|^Exec=AppRun --no-sandbox %U$|Exec=${MY_PN} %U|" \
 		-e '/^X-AppImage-Version=/d' "${MY_PN}.desktop" || die
