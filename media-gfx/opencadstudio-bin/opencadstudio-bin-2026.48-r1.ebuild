@@ -30,6 +30,7 @@ KEYWORDS="-* ~amd64 ~arm64"
 RESTRICT="bindist mirror strip"
 
 RDEPEND="
+	!media-gfx/opencadstudio
 	dev-libs/wayland
 	media-libs/libglvnd
 	media-libs/vulkan-loader
