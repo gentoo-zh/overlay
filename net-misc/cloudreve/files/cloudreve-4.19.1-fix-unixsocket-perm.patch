@@ -1,0 +1,19 @@
+Fix Unix socket permissions not being applied
+
+The chmod call used the global default UnixConfig instead of the parsed
+configuration, so the Perm option was ignored and the socket kept the
+mode derived from the process umask.
+
+--- a/application/application.go
++++ b/application/application.go
+@@ -231,8 +231,8 @@
+ 	defer listener.Close()
+ 	defer os.Remove(s.config.Unix().Listen)
+ 
+-	if conf.UnixConfig.Perm > 0 {
+-		err = os.Chmod(conf.UnixConfig.Listen, os.FileMode(s.config.Unix().Perm))
++	if s.config.Unix().Perm > 0 {
++		err = os.Chmod(s.config.Unix().Listen, os.FileMode(s.config.Unix().Perm))
+ 		if err != nil {
+ 			s.logger.Warning(
+ 				"Failed to set permission to %q for socket file %q: %s",

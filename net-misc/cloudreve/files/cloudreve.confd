@@ -1,0 +1,2 @@
+# command_args="-c /etc/cloudreve/conf.ini -w"
+# logfile="/var/log/cloudreve/cloudreve.log"

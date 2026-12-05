@@ -1,0 +1,82 @@
+#!/sbin/openrc-run
+# Copyright 2026 Gentoo Authors
+# Distributed under the terms of the GNU General Public License v2
+
+: ${CR_CONFIG:=/etc/cloudreve/conf.ini}
+: ${CR_USER:=cloudreve}
+: ${CR_GROUP:=cloudreve}
+
+name="cloudreve daemon"
+command="/usr/bin/cloudreve"
+command_args="${command_args:-"-c ${CR_CONFIG} -w"}"
+command_background="true"
+command_user="${CR_USER}:${CR_GROUP}"
+directory="/var/lib/cloudreve"
+logfile="${logfile:-"/var/log/cloudreve/cloudreve.log"}"
+pidfile="/run/cloudreve.pid"
+start_stop_daemon_args="
+	--stdout ${logfile} --stderr ${logfile}"
+
+capabilities="^cap_net_bind_service"
+
+depend() {
+	need net
+}
+
+_read_unix_socket_path() {
+	[ -r "${CR_CONFIG}" ] || return 0
+
+	awk '
+		/^[[:space:]]*[;#]/ { next }
+		/^[[:space:]]*\[/ {
+			section = $0
+			sub(/^[[:space:]]*\[/, "", section)
+			sub(/\][[:space:]]*([;#].*)?$/, "", section)
+			in_unix = (section == "UnixSocket")
+			next
+		}
+		in_unix && $0 ~ /^[[:space:]]*[Ll]isten[[:space:]]*=/ {
+			line = $0
+			sub(/^[[:space:]]*[^=]*=[[:space:]]*/, "", line)
+			sub(/[[:space:]]*([;#].*)?$/, "", line)
+			print line
+			exit
+		}
+	' "${CR_CONFIG}"
+}
+
+start_pre() {
+	checkpath -q -d -m 0750 -o "${CR_USER}:${CR_GROUP}" \
+		"${directory}" || return
+
+	checkpath -q -d -m 0755 -o "${CR_USER}:${CR_GROUP}" \
+		/run/cloudreve || return
+
+	checkpath -q -d -m 0750 -o "${CR_USER}:${CR_GROUP}" \
+		/var/log/cloudreve || return
+
+	local socket_path socket_dir
+	socket_path=$(_read_unix_socket_path)
+	[ -n "${socket_path}" ] || return 0
+
+	# 相对路径按 cloudreve 的工作目录解析
+	case "${socket_path}" in
+		/*) ;;
+		*) socket_path="${directory}/${socket_path}" ;;
+	esac
+
+	socket_dir=$(dirname "${socket_path}")
+	einfo "Unix socket: ${socket_path}"
+
+	case "${socket_dir}" in
+		/|/run|/var/run|/tmp|/var/tmp)
+			ewarn "Unix socket ${socket_path} 应放在专用目录中, 例如 /run/cloudreve/cloudreve.sock"
+			;;
+		*)
+			if [ ! -d "${socket_dir}" ]; then
+				checkpath -q -d -m 0750 -o "${CR_USER}:${CR_GROUP}" \
+					"${socket_dir}" || return
+			fi
+			;;
+	esac
+}

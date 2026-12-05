@@ -7,6 +7,8 @@ newver = "new_ver.json"
 
 #["acct-group/aptly"]
 
+#["acct-group/cloudreve"]
+
 #["acct-group/dufs"]
 
 #["acct-group/hysteria"]
@@ -36,6 +38,8 @@ newver = "new_ver.json"
 #["acct-group/vintagestory"]
 
 #["acct-user/aptly"]
+
+#["acct-user/cloudreve"]
 
 #["acct-user/dufs"]
 
@@ -2538,6 +2542,12 @@ github = "usebruno/bruno"
 use_latest_release = true
 prefix = "v"
 autobump = true
+
+["net-misc/cloudreve"]
+source = "github"
+github = "cloudreve/cloudreve"
+use_latest_release = true
+github_account = "irort"
 
 ["net-misc/eternalterminal"]
 source = "github"
