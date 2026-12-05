@@ -40,6 +40,7 @@ DEPEND="
 	dev-libs/glib:2
 	dev-libs/libayatana-appindicator
 	dev-libs/openssl:=
+	dev-libs/wayland
 	net-libs/libsoup:3.0
 	net-libs/webkit-gtk:4.1[X?,wayland]
 	x11-libs/cairo
