@@ -89,6 +89,9 @@ src_install() {
 	newzshcomp "${PN}.zsh" "_${PN}"
 	dofishcomp "${PN}.fish"
 
+	newinitd "${FILESDIR}/${PN}.initd" "${PN}"
+	newconfd "${FILESDIR}/${PN}.confd" "${PN}"
+
 	systemd_dounit "${FILESDIR}/${PN}.service"
 	newtmpfiles - "${PN}.conf" <<-EOF || die
 	d /run/cloudreve 0755 cloudreve cloudreve - -
