@@ -11,12 +11,12 @@ SRC_URI="https://download.fcitx-im.org/fcitx5/${PN}/${P}_dict.tar.zst -> ${P}.ta
 
 LICENSE="LGPL-2.1+ GPL-3+"
 SLOT="0"
-KEYWORDS="~amd64 ~arm64 ~x86"
+KEYWORDS="~amd64"
 IUSE="doc +engine test"
 RESTRICT="!test? ( test )"
 
 DEPEND="
-	>=app-i18n/libime-1.1.3:5
+	>=app-i18n/libime-1.1.18:5
 	app-arch/zstd:=
 	>=dev-libs/boost-1.61:=
 	dev-libs/libfmt
