@@ -1,0 +1,33 @@
+#!/bin/bash
+# Distributed under the terms of the GNU General Public License v2
+
+set -euo pipefail
+
+app="@EPREFIX@/opt/Typeless/typeless"
+unit="typeless-keyboard@${UID}.service"
+if [[ ! -f /etc/systemd/system/$unit.d/keyboard.conf ]]; then
+	exec "$app" "$@"
+fi
+
+already_running=false
+if systemctl is-active --quiet "$unit"; then
+	already_running=true
+fi
+systemctl --no-ask-password start "$unit"
+if ! "$already_running" && (( $# == 0 )); then
+	exit 0
+fi
+
+# Wait for Electron's singleton before forwarding a link or raising the window.
+config_dir="${XDG_CONFIG_HOME:-$HOME/.config}/Typeless"
+for _ in {1..80}; do
+	pid=$(systemctl show "$unit" --property=MainPID --value)
+	owner=$(readlink "$config_dir/SingletonLock" || :)
+	if [[ $pid != 0 && $owner == *-"$pid" && -S "$config_dir/SingletonSocket" ]]; then
+		exec "$app" "$@"
+	fi
+	sleep 0.1
+done
+
+echo 'The Typeless desktop instance did not become ready.' >&2
+exit 1
