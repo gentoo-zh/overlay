@@ -1,6 +1,6 @@
 - Reponame: **`gentoo-zh`**
 
-(The last generation time: 2026-12-06 23:33:42 CST)
+(The last generation time: 2026-12-07 00:18:35 CST)
 
 ### Packages
 
@@ -648,6 +648,9 @@
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  media-gfx/zwcad                                       | 2026.26.1.3.4      |            | https://www.zwsoft.cn/product/zwcad                                        | CAD software for 2D drawing, reviewing and printing work
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
+ media-libs/openslide                                  | 4.0.1-r1           |            | https://openslide.org/                                                     | A C library that provides a simple interface to read whole-slide images
+   media-libs/libdicom                                 | 1.3.0              |  D, RD     | https://libdicom.readthedocs.io/                                           | A C library and a set of command-line tools for reading DICOM WSI files
+-------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  media-plugins/kotonoha                                | 0.4.1              |            | https://github.com/locez/kotonoha                                          | Wayland lyrics overlay for MPRIS-compatible media players
                                                        | 9999               |            |                                                                            |
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
@@ -755,10 +758,8 @@
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  net-im/telegram-desktop                               | 7.4.7              |            | https://desktop.telegram.org                                               | Official desktop client for Telegram
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
- net-im/tencent-qq                                     | 3.2.35_p261103     |            | https://im.qq.com/index/#/linux                                            | The new version of the official linux-qq
-                                                       | 3.2.36_p261202     |            |                                                                            |
-   media-libs/openslide                                | 4.0.1-r1           | RD         | https://openslide.org/                                                     | A C library that provides a simple interface to read whole-slide images
-     media-libs/libdicom                               | 1.3.0              |  D, RD     | https://libdicom.readthedocs.io/                                           | A C library and a set of command-line tools for reading DICOM WSI files
+ net-im/tencent-qq                                     | 3.2.35_p261103-r1  |            | https://im.qq.com/index/#/linux                                            | The new version of the official linux-qq
+                                                       | 3.2.36_p261202-r1  |            |                                                                            |
    virtual/loong-ow-compat                             | 0                  | RD         |                                                                            | Virtual for LoongArch old-world compatibility
      app-emulation/liblol                              | 0.1.10             | RD         | https://liblol.aosc.io                                                     | LoongArch old-world ABI compatibility layer from AOSC OS
                                                        | 0.1.12             |            |                                                                            |
