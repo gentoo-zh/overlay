@@ -1,7 +1,7 @@
 # Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
-EAPI=8
+EAPI=9
 
 DESCRIPTION="Kimi Code CLI, Moonshot AI's command-line coding agent"
 HOMEPAGE="https://github.com/MoonshotAI/kimi-code"
