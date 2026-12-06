@@ -1,6 +1,6 @@
 - Reponame: **`gentoo-zh`**
 
-(The last generation time: 2026-12-06 16:14:50 CST)
+(The last generation time: 2026-12-06 16:15:48 CST)
 
 ### Packages
 
@@ -1000,7 +1000,7 @@
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  sys-power/tlpui                                       | 1.11.0             |            | https://github.com/d4nj1/TLPUI                                             | A GTK user interface for TLP written in Python
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
- sys-process/witr                                      | 0.3.4              |            | https://github.com/pranshuparmar/witr                                      | Trace any process, port, container, or file back to what started it
+ sys-process/witr                                      | 0.4.0              |            | https://github.com/pranshuparmar/witr                                      | Trace any process, port, container, or file back to what started it
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  virtual/dist-kernel                                   | 6.12.119-r100      |            |                                                                            | Virtual to depend on any Distribution Kernel
                                                        | 6.12.120-r100      |            |                                                                            |
