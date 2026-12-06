@@ -35,3 +35,8 @@ net-libs/jzmq
 # and gentoo-cjk-kernel-bin use it.
 # Manually unmask it if you need any of them.
 virtual/dist-kernel
+
+# Huang Rui <vowstar@gmail.com> (2026-12-05)
+# Upstream replaced Windsurf with Devin and the old deb URLs are gone.
+# Removal on 2027-01-04.
+app-editors/windsurf
