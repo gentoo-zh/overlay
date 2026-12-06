@@ -1,6 +1,6 @@
 - Reponame: **`gentoo-zh`**
 
-(The last generation time: 2026-12-06 16:47:15 CST)
+(The last generation time: 2026-12-06 22:12:51 CST)
 
 ### Packages
 
@@ -176,6 +176,8 @@
  app-i18n/lunar                                        | 2.2_p10            |            | https://packages.debian.org/unstable/utils/lunar                           | Chinese Lunar Calendar conversion utility
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  app-i18n/rime-ice                                     | 9999               |            | https://github.com/iDvel/rime-ice                                          | Rime ICE - A long-term maintained simplified Chinese Rime schema
+-------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
+ app-i18n/typeless                                     | 2.5.0              |            | https://www.typeless.com/                                                  | AI voice dictation for desktop applications
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  app-i18n/zh-autoconvert                               | 0.3.16_p11         |            | https://packages.debian.org/stable/source/zh-autoconvert                   | Chinese HZ/GB/BIG5/UNI/UTF7/UTF8 encodings auto-converter
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
