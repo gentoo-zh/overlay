@@ -14,7 +14,7 @@ CACHYOS_PR="$(( ${PR#r} + 1 ))"
 
 # Genpatches support - apply base and extras patches on top of CachyOS tarball
 K_WANT_GENPATCHES="base extras"
-K_GENPATCHES_VER="9"
+K_GENPATCHES_VER="10"
 
 # Exclude kernel version upgrade patches (10xx_linux-*.patch)
 # CachyOS tarball already includes the latest point release
@@ -230,7 +230,9 @@ src_prepare() {
 		eapply --fuzz=0 -d "${T}" -- "${FILESDIR}/cachyos-sources-7.3.0-muqss-rebase.patch"
 		eapply --fuzz=0 -- "${T}/scheduler.patch"
 	elif use bmq || use pds; then
-		eapply --fuzz=0 -- "${patches_prefix}-prjc.patch"
+		cp "${patches_prefix}-prjc.patch" "${T}/prjc.patch" || die
+		eapply --fuzz=0 -d "${T}" -- "${FILESDIR}/cachyos-sources-7.3.8-prjc-rebase.patch"
+		eapply --fuzz=0 -- "${T}/prjc.patch"
 	fi
 
 	if use rt || use rt-bore; then

@@ -1,0 +1,44 @@
+From: Gentoo CachyOS overlay
+Subject: [PATCH] adapt Project C to the 7.3.8 fair parameter helper
+
+Preserve fair_params_changed() on the non-Project-C path and keep it
+out of SCHED_ALT builds, which do not link fair_sched_class. Apply to a
+copy of the pinned Project C patch, not to the kernel tree.
+
+--- a/prjc.patch
++++ b/prjc.patch
+@@ -11187,7 +11187,17 @@
+  	/* Can't change other user's priorities: */
+  	if (!check_same_owner(p))
+-@@ -491,12 +538,22 @@ static int user_check_sched_setscheduler(struct task_struct *p,
++@@ -490,6 +537,7 @@ static int user_check_sched_setscheduler(struct task_struct *p,
++ 	return 0;
+  }
+  
+++#ifndef CONFIG_SCHED_ALT
++ static bool fair_params_changed(struct task_struct *p,
++ 				const struct sched_attr *attr)
++ {
++@@ -522,13 +570,24 @@ static bool fair_params_changed(struct task_struct *p,
++ 	return false;
++ }
+++#endif /* !CONFIG_SCHED_ALT */
++ 
+  int __sched_setscheduler(struct task_struct *p,
+ -			 const struct sched_attr *attr,
+@@ -11270,5 +11280,5 @@
+  	/*
+  	 * Changing the policy of the stop threads its a very bad idea:
+-@@ -579,23 +655,31 @@ int __sched_setscheduler(struct task_struct *p,
++@@ -611,21 +690,29 @@ int __sched_setscheduler(struct task_struct *p,
+  		goto unlock;
+  	}
+@@ -11288,7 +11298,5 @@
+ +		if (!rt_policy(policy) && NICE_TO_PRIO(attr->sched_nice) != p->static_prio)
+ +#else
+- 		if (fair_policy(policy) &&
+- 		    (attr->sched_nice != task_nice(p) ||
+- 		     (attr->sched_runtime != p->se.slice)))
++ 		if (fair_policy(policy) && fair_params_changed(p, attr))
+ +#endif /* !CONFIG_SCHED_ALT */
+  			goto change;
