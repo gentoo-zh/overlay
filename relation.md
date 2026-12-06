@@ -1,6 +1,6 @@
 - Reponame: **`gentoo-zh`**
 
-(The last generation time: 2026-12-06 16:29:42 CST)
+(The last generation time: 2026-12-06 16:47:15 CST)
 
 ### Packages
 
@@ -907,7 +907,7 @@
  net-proxy/shadowsocks-rust                            | 1.25.0             |            | https://github.com/shadowsocks/shadowsocks-rust                            | shadowsocks is a fast tunnel proxy that helps you bypass firewalls
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  net-proxy/sing-box                                    | 1.13.21            |            | https://sing-box.sagernet.org/                                             | The universal proxy platform
-                                                       | 1.14.7             |            |                                                                            |
+                                                       | 1.14.8             |            |                                                                            |
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  net-proxy/sing-box-windows-bin                        | 2.4.0              |            | https://github.com/xinggaoya/sing-box-windows                              | Modern sing-box desktop client
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
