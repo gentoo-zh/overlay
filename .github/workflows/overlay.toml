@@ -539,6 +539,11 @@ github_account = ["liangyongxiang", "gouwazi"]
 # live package only
 #["app-i18n/rime-ice"]
 
+["app-i18n/typeless"]
+source = "regex"
+url = "https://typeless-static.com/desktop-release/latest-linux.yml"
+regex = '(?m)^version: ([0-9]+\.[0-9]+\.[0-9]+)$'
+
 ["app-i18n/zh-autoconvert"]
 source = "debianpkg"
 debianpkg = "zh-autoconvert"

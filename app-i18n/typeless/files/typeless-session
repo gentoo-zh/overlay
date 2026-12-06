@@ -1,0 +1,38 @@
+#!/bin/bash
+# Distributed under the terms of the GNU General Public License v2
+
+set -euo pipefail
+
+# Verify the device policy before running the app with the input group.
+keyboard=
+for device in /dev/input/*; do
+	if [[ -c $device ]] && ( : < "$device" ) 2>/dev/null; then
+		if [[ $device != /dev/input/event* || -n $keyboard ]]; then
+			echo 'Typeless keyboard access must be restricted to one event device.' >&2
+			exit 1
+		fi
+		keyboard=$device
+	fi
+done
+if [[ -z $keyboard ]] || ( : > "$keyboard" ) 2>/dev/null; then
+	echo 'Typeless requires read-only access to the configured keyboard.' >&2
+	exit 1
+fi
+
+session_environment=$(systemctl --user show-environment)
+while IFS='=' read -r name value; do
+	case "$name" in
+		DISPLAY|WAYLAND_DISPLAY|XAUTHORITY|XDG_SESSION_TYPE|XDG_CURRENT_DESKTOP|GTK_IM_MODULE|QT_IM_MODULE|XMODIFIERS|LANG|XDG_CONFIG_HOME|XDG_CACHE_HOME|XDG_DATA_HOME)
+			if [[ ! -v $name ]]; then
+				export "$name=$value"
+			fi
+			;;
+	esac
+done <<< "$session_environment"
+
+if [[ -z ${WAYLAND_DISPLAY:-} && -z ${DISPLAY:-} ]]; then
+	echo 'Typeless requires a running graphical session.' >&2
+	exit 1
+fi
+
+exec "@EPREFIX@/opt/Typeless/typeless"

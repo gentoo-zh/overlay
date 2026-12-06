@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>tanekliang@gmail.com</email>
+		<name>Yongxiang Liang</name>
+	</maintainer>
+	<use>
+		<flag name="ibus">Install the Typeless VoiceIME engine for <pkg>app-i18n/ibus</pkg></flag>
+	</use>
+	<upstream>
+		<changelog>https://www.typeless.com/help/release-notes/linux</changelog>
+	</upstream>
+</pkgmetadata>

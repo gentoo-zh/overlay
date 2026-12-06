@@ -1,0 +1,17 @@
+[Unit]
+Description=Typeless desktop session for UID %i
+BindsTo=user@%i.service
+After=user@%i.service
+ConditionPathIsSocket=/run/user/%i/bus
+
+[Service]
+Type=exec
+User=%i
+SupplementaryGroups=input
+Environment=XDG_RUNTIME_DIR=/run/user/%i
+Environment=DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/%i/bus
+ExecStart=@EPREFIX@/usr/libexec/typeless-session
+DevicePolicy=closed
+DeviceAllow=/dev/uinput rw
+DeviceAllow=char-drm rw
+ProtectControlGroups=yes
