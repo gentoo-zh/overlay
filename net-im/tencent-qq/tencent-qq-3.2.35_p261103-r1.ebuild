@@ -50,7 +50,6 @@ RDEPEND="
 	media-libs/libglvnd
 	media-libs/libpulse
 	media-libs/mesa
-	media-libs/openslide
 	net-libs/gnutls
 	net-print/cups[-openssl]
 	sys-apps/dbus
