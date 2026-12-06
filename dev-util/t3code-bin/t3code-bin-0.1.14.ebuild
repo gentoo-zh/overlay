@@ -32,7 +32,7 @@ RDEPEND="
 	net-misc/openssh
 	net-print/cups
 	sys-apps/dbus
-	>=sys-libs/glibc-2.39
+	sys-libs/glibc
 	virtual/libudev:0
 	x11-libs/cairo
 	x11-libs/gtk+:3
@@ -65,7 +65,6 @@ src_prepare() {
 	default
 	local app="opt/T3 Code (Beta)" modules="opt/T3 Code (Beta)/resources/app.asar.unpacked/node_modules"
 	# Electron requires glibc; these musl libraries and foreign prebuilds are never loaded.
-	rm -r "${modules}"/@ff-labs/fff-bin-linux-*-musl || die
 	if use amd64; then
 		rm -r "${modules}"/@koromix/koffi-linux-x64/musl_x64 \
 			"${modules}"/@yuuang/ffi-rs-linux-x64-musl \
