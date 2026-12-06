@@ -96,7 +96,6 @@ src_install() {
 
 	diropts -m 0750 -o cloudreve -g cloudreve
 	keepdir /var/log/cloudreve
-	diropts -m 0750 -o cloudreve -g cloudreve
 	dodir /etc/cloudreve
 
 	insinto /etc/cloudreve
