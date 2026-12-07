@@ -491,7 +491,7 @@ github_account = "liuyujielol"
 
 ["app-i18n/fcitx-vinput"]
 source = "github"
-github = "xifan2333/fcitx5-vinput"
+github = "fcitx5-vinput/fcitx5-vinput"
 use_latest_release = true
 prefix = "v"
 github_account = ["liangyongxiang", "vowstar"]

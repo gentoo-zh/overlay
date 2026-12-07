@@ -29,6 +29,6 @@
 		预编译的 sherpa-onnx 与 ONNX Runtime 共享库。
 	</longdescription>
 	<upstream>
-		<remote-id type="github">xifan2333/fcitx5-vinput</remote-id>
+		<remote-id type="github">fcitx5-vinput/fcitx5-vinput</remote-id>
 	</upstream>
 </pkgmetadata>
