@@ -2541,6 +2541,14 @@ use_latest_release = true
 prefix = "v"
 github_account = "123485k"
 
+["net-misc/bili23-downloader"]
+source = "github"
+github = "ScottSloan/Bili23-Downloader"
+use_latest_release = true
+prefix = "v"
+github_account = "microcai"
+autobump = false
+
 ["net-misc/biliup-app-bin"]
 source = "github"
 github = "biliup/biliup-app-new"

@@ -1,0 +1,16 @@
+diff --git a/src/util/misc/update.py b/src/util/misc/update.py
+index 5b22d30f..319c32b0 100644
+--- a/src/util/misc/update.py
++++ b/src/util/misc/update.py
+@@ -156,7 +156,10 @@ class UpdateCheckWorker(QObject):
+             info, error_message = check_for_update(self.include_preview, self.locale)
+ 
+             if error_message:
+-                self.error.emit(error_message)
++                # 下游补丁：发行版未打包 verhub-sdk 时，启动时的自动检查必然失败，
++                # 不该为此弹窗打扰用户；手动检查失败仍然如实上报
++                if self.manual:
++                    self.error.emit(error_message)
+             else:
+                 self.success.emit(info, self.manual)
+ 
