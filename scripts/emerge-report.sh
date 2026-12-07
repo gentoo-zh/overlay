@@ -2,6 +2,7 @@
 # usage: emerge-report.sh snapshot
 #        emerge-report.sh save <atom>
 #        emerge-report.sh check <atom>
+#        emerge-report.sh phases <atom> <log>
 # Writes the emerge-on-pr report of one target to elog-report/, which
 # emerge-elog-comment.sh turns into the pull request comment.
 set -euo pipefail
@@ -165,14 +166,30 @@ check() {
     fi
 }
 
+# phases <atom> <log>: fail on a phase error of the target in the emerge output.
+# emerge exits 0 when pkg_prerm or pkg_postrm dies, and when any phase runs a missing
+# command, so only the output shows it.
+phases() {
+    local atom=${1:?atom} log=${2:?log} package bash_error die
+    package=$(package_of "$atom" | sed 's/[.+]/\\&/g')
+    # bash names the environment file of the phase, under ._unmerge_ for a removal. Its
+    # warnings, such as an ignored null byte, carry the same prefix and are not errors.
+    bash_error="/(\._unmerge_/)?${package}-[0-9][^/]*/temp/environment: line [0-9]+: .*: command not found$"
+    die="ERROR: ${package}-[0-9][^ ]*::[^ ]+ failed \([a-z_]+ phase\):"
+    if grep -E "$bash_error|$die" "$log"; then
+        echo "Found phase errors from ${atom}."
+        exit 1
+    fi
+}
+
 command=${1:-}
 case $command in
-    snapshot|save|check)
+    snapshot|save|check|phases)
         shift
         "$command" "$@"
         ;;
     *)
-        echo 'usage: emerge-report.sh snapshot | save <atom> | check <atom>' >&2
+        echo 'usage: emerge-report.sh snapshot | save <atom> | check <atom> | phases <atom> <log>' >&2
         exit 2
         ;;
 esac

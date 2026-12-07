@@ -105,7 +105,9 @@ jobs:
       shell: bash
       env:
         ATOM: ${{ matrix.target.package }}
-      run: emerge --verbose --backtrack=300 --autounmask=y --autounmask-write=y --autounmask-continue=y "$ATOM" 2>&1 | tee /var/tmp/emerge.log
+      run: |
+        emerge --verbose --backtrack=300 --autounmask=y --autounmask-write=y --autounmask-continue=y "$ATOM" 2>&1 | tee /var/tmp/emerge.log
+        scripts/emerge-report.sh phases "$ATOM" /var/tmp/emerge.log
 
     # pkg_prerm and pkg_postrm run on every removal; their elog is saved apart from the merge elog
     - name: unmerge packages
@@ -113,7 +115,9 @@ jobs:
       shell: bash
       env:
         ATOM: ${{ matrix.target.package }}
-      run: CLEAN_DELAY=0 PORTAGE_LOGDIR=/var/log/portage/unmerge emerge --unmerge "$ATOM" 2>&1 | tee /var/tmp/unmerge.log
+      run: |
+        CLEAN_DELAY=0 PORTAGE_LOGDIR=/var/log/portage/unmerge emerge --unmerge "$ATOM" 2>&1 | tee /var/tmp/unmerge.log
+        scripts/emerge-report.sh phases "$ATOM" /var/tmp/unmerge.log
 
     # Portage cleans the build directory of every package that merged, so what is left failed
     - name: save failed build logs
