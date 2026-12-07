@@ -1,0 +1,15 @@
+--- a/cmake/Dependencies.cmake
++++ b/cmake/Dependencies.cmake
+@@ -10,8 +10,10 @@
+ find_package(LibArchive REQUIRED)
+ find_package(CURL REQUIRED)
+ 
+-# Import systemd / sd-bus via pkg-config
+-pkg_check_modules(SDBUS REQUIRED IMPORTED_TARGET libsystemd)
++# Import systemd / sd-bus via pkg-config. Allow libelogind on non-systemd systems.
++set(VINPUT_SDBUS_PROVIDER "libsystemd" CACHE STRING
++    "pkg-config module providing sd-bus (libsystemd or libelogind)")
++pkg_check_modules(SDBUS REQUIRED IMPORTED_TARGET ${VINPUT_SDBUS_PROVIDER})
+ 
+ # Import PulseAudio client library via pkg-config
+ pkg_check_modules(PULSEAUDIO REQUIRED IMPORTED_TARGET libpulse)

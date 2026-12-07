@@ -3,7 +3,7 @@
 
 EAPI=8
 
-inherit cmake optfeature xdg
+inherit cmake udev xdg
 
 # Upstream project (and thus the release tarball and install path) is named
 # fcitx5-vinput; the package is fcitx-vinput to match the other fcitx addons.
@@ -13,12 +13,12 @@ MY_P="${MY_PN}-${PV}"
 # Prebuilt sherpa-onnx runtime shared libraries bundled by upstream. The
 # project links against these and installs them privately under
 # /usr/lib*/fcitx5-vinput. Keep in sync with scripts/sherpa-onnx-vars.sh.
-SHERPA_PV=1.13.8
+SHERPA_PV=2.0.3
 
 DESCRIPTION="Voice input addon for Fcitx5 with local sherpa-onnx ASR and LLM postprocess"
-HOMEPAGE="https://github.com/xifan2333/fcitx5-vinput"
+HOMEPAGE="https://github.com/fcitx5-vinput/fcitx5-vinput"
 SRC_URI="
-	https://github.com/xifan2333/${MY_PN}/releases/download/v${PV}/${MY_P}.tar.gz
+	https://github.com/fcitx5-vinput/${MY_PN}/releases/download/v${PV}/${MY_P}.tar.gz
 	https://github.com/k2-fsa/sherpa-onnx/releases/download/v${SHERPA_PV}/sherpa-onnx-v${SHERPA_PV}-linux-x64-shared-no-tts.tar.bz2
 	arm64? (
 		https://github.com/k2-fsa/sherpa-onnx/releases/download/v${SHERPA_PV}/sherpa-onnx-v${SHERPA_PV}-linux-aarch64-shared-cpu.tar.bz2
@@ -28,14 +28,16 @@ S="${WORKDIR}/${MY_P}"
 
 # fcitx5-vinput: GPL-3; bundled sherpa-onnx: Apache-2.0; bundled onnxruntime
 # and the silero VAD model (data/vad/silero_vad.onnx): MIT.
-LICENSE="GPL-3 Apache-2.0 MIT"
+# Header-only libraries vendored in 3rdparty/: CLI11 (BSD), readerwriterqueue
+# (BSD-2, ZLIB), scope-lite (Boost-1.0), tl-expected (CC0-1.0), the rest MIT.
+LICENSE="GPL-3 Apache-2.0 BSD BSD-2 Boost-1.0 CC0-1.0 MIT ZLIB"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64"
-IUSE="systemd"
+IUSE="systemd test"
 
 # Bundled prebuilt sherpa-onnx/onnxruntime shared libraries.
 QA_PREBUILT="usr/lib*/fcitx5-vinput/*"
-RESTRICT="strip"
+RESTRICT="strip !test? ( test )"
 
 # The daemon needs sd-bus. Build it against libsystemd on systemd systems
 # and elogind's libelogind everywhere else, so the addon stays installable
@@ -43,19 +45,14 @@ RESTRICT="strip"
 COMMON_DEPEND="
 	app-arch/libarchive:=
 	app-i18n/fcitx:5
-	dev-libs/openssl:=
 	dev-qt/qtbase:6[gui,network,widgets]
-	media-video/pipewire
+	media-libs/libpulse
 	net-misc/curl
 	systemd? ( sys-apps/systemd:= )
 	!systemd? ( sys-auth/elogind )
 "
 RDEPEND="${COMMON_DEPEND}"
-DEPEND="
-	${COMMON_DEPEND}
-	dev-cpp/cli11
-	dev-cpp/nlohmann_json
-"
+DEPEND="${COMMON_DEPEND}"
 BDEPEND="
 	dev-qt/qttools:6[linguist]
 	sys-devel/gettext
@@ -63,7 +60,7 @@ BDEPEND="
 "
 
 PATCHES=(
-	"${FILESDIR}"/${PN}-2.3.9-sdbus-provider.patch
+	"${FILESDIR}"/${PN}-2.5.0-sdbus-provider.patch
 )
 
 src_prepare() {
@@ -96,9 +93,12 @@ src_configure() {
 		-DVINPUT_PACKAGE_RELEASE="1"
 		-DVINPUT_PACKAGE_HOMEPAGE_URL="${HOMEPAGE}"
 		-DVINPUT_RUNTIME_MODE="bundled"
-		-DVINPUT_FETCH_CLI11="OFF"
-		-DVINPUT_FETCH_NLOHMANN_JSON="OFF"
+		-DVINPUT_QT_MAJOR=6
 		-DVINPUT_SDBUS_PROVIDER="${sdbus_provider}"
+		-DUDEV_RULES_DIR="${EPREFIX}$(get_udevdir)/rules.d"
+		-DBUILD_TESTING=$(usex test)
+		# Upstream turns on LTO for RelWithDebInfo builds.
+		-DCMAKE_INTERPROCEDURAL_OPTIMIZATION=OFF
 		-DCMAKE_PREFIX_PATH="${sherpa_dir}"
 	)
 
@@ -107,5 +107,10 @@ src_configure() {
 
 pkg_postinst() {
 	xdg_pkg_postinst
-	optfeature "output volume reduction while recording" media-video/wireplumber
+	udev_reload
+}
+
+pkg_postrm() {
+	xdg_pkg_postrm
+	udev_reload
 }
