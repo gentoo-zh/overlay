@@ -1,6 +1,6 @@
 - Reponame: **`gentoo-zh`**
 
-(The last generation time: 2026-12-07 19:10:19 CST)
+(The last generation time: 2026-12-07 19:19:12 CST)
 
 ### Packages
 
@@ -1013,14 +1013,14 @@
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  virtual/dist-kernel                                   | 6.12.119-r100      |            |                                                                            | Virtual to depend on any Distribution Kernel
                                                        | 6.12.120-r100      |            |                                                                            |
+                                                       | 6.12.121-r100      |            |                                                                            |
                                                        | 6.18.65-r100       |            |                                                                            |
                                                        | 6.18.66-r100       |            |                                                                            |
+                                                       | 6.18.67-r100       |            |                                                                            |
                                                        | 7.2.13-r100        |            |                                                                            |
                                                        | 7.2.14-r100        |            |                                                                            |
                                                        | 7.3.1-r100         |            |                                                                            |
                                                        | 7.3.3-r100         |            |                                                                            |
-                                                       | 7.3.4-r100         |            |                                                                            |
-                                                       | 7.3.5-r100         |            |                                                                            |
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  virtual/linux-sources                                 | 3-r13              |            |                                                                            | Virtual for Linux kernel sources
    sys-kernel/cachyos-sources                          | 6.18.66            | RD         | https://cachyos.org                                                        | Archlinux kernel based on different schedulers and performance improvements
@@ -1029,10 +1029,13 @@
      dev-util/pahole-cachyos                           | 1.32               | RD         | https://git.kernel.org/pub/scm/devel/pahole/pahole.git/                    | pahole/DWARF utilities with CachyOS merged-CU lang_exclude fixes
    sys-kernel/gentoo-cjk-kernel                        | 6.12.119           | RD         | https://github.com/gentoo-zh/cjktty-patches                                | Distribution kernel with the cjktty patch for CJK text on the console
                                                        | 6.12.120           |            |                                                                            |
+                                                       | 6.12.121           |            |                                                                            |
                                                        | 6.18.65            |            |                                                                            |
                                                        | 6.18.66            |            |                                                                            |
+                                                       | 6.18.67            |            |                                                                            |
                                                        | 7.3.6              |            |                                                                            |
                                                        | 7.3.7              |            |                                                                            |
+                                                       | 7.3.8              |            |                                                                            |
    sys-kernel/gentoo-cjk-kernel-bin                    | 6.12.119           | RD         | https://github.com/gentoo-zh/cjktty-patches                                | Pre-built distribution kernel with the cjktty patch for CJK on the console
                                                        | 6.12.120           |            |                                                                            |
                                                        | 6.18.65            |            |                                                                            |
