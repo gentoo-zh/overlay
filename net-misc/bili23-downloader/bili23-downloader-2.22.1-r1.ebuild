@@ -5,7 +5,7 @@ EAPI=8
 
 PYTHON_COMPAT=( python3_{12..15} )
 
-inherit desktop python-single-r1 xdg-utils
+inherit desktop python-single-r1 xdg
 
 DESCRIPTION="Cross-platform Bilibili video downloader"
 HOMEPAGE="https://bili23.scott-sloan.cn/ https://github.com/ScottSloan/Bili23-Downloader"
@@ -67,12 +67,4 @@ src_install() {
 	doins "${T}/com.scottsloan.bili23.metainfo.xml"
 
 	dodoc LICENSE
-}
-
-pkg_postrm() {
-	xdg_pkg_postrm
-}
-
-pkg_postinst() {
-	xdg_icon_cache_update
 }
