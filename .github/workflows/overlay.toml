@@ -1335,6 +1335,11 @@ use_latest_release = true
 github_account = "Freed-Wu"
 autobump = true
 
+["dev-python/pyside6-fluent-widgets"]
+source = "pypi"
+pypi = "PySide6-Fluent-Widgets"
+github_account = "microcai"
+
 ["dev-python/qasync"]
 source = "pypi"
 pypi = "qasync"
