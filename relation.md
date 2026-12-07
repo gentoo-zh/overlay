@@ -1,6 +1,6 @@
 - Reponame: **`gentoo-zh`**
 
-(The last generation time: 2026-12-07 20:16:58 CST)
+(The last generation time: 2026-12-07 20:20:42 CST)
 
 ### Packages
 
@@ -398,6 +398,10 @@
    dev-python/autopxd2                                 | 4.2.0-r1           | BD         | https://github.com/elijahr/python-autopxd2                                 | Generate Cython pxd files from C header files
      dev-python/headerkit                              | 0.51.0             | RD         | https://github.com/axiomantic/headerkit                                    | C/C++ header analysis toolkit with pluggable backends and writers
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
+ dev-python/pyside6-fluent-widgets                     | 1.11.3             |            | https://qfluentwidgets.com/                                                | Fluent Design widgets for PySide6
+   dev-python/darkdetect                               | 0.8.0-r1           | RD         | https://github.com/albertosottile/darkdetect                               | Detect OS dark mode from Python
+   dev-python/pysidesix-frameless-window               | 0.8.2              | RD         | https://github.com/zhiyiYo/PyQt-Frameless-Window                           | Cross-platform frameless window for PySide6
+-------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  dev-python/uv-bin                                     | 0.13.13            |            | https://github.com/astral-sh/uv                                            | An extremely fast Python package and project manager, written in Rust
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  dev-ruby/filelock                                     | 1.1.1              |            | https://github.com/sheerun/filelock                                        | Heavily tested, but simple filelocking solution using flock command
@@ -790,6 +794,8 @@
  net-misc/baidunetdisk                                 | 8.10.5             |            | https://pan.baidu.com/                                                     | Baidu Net Disk is a cloud storage client (Linux Version)
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  net-misc/baidupcs-go                                  | 4.0.2              |            | https://github.com/qjfoidnh/BaiduPCS-Go                                    | Terminal utility for Baidu Network Disk (Golang Version)
+-------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
+ net-misc/bili23-downloader                            | 2.22.1             |            | https://bili23.scott-sloan.cn/                                             | Cross-platform Bilibili video downloader
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  net-misc/biliup-app-bin                               | 1.4.2-r1           |            | https://github.com/biliup/biliup-app-new                                   | A Tool for Upload video to bilibili
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
