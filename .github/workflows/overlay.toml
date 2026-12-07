@@ -1187,6 +1187,11 @@ use_latest_release = true
 prefix = "v"
 github_account = "gouwazi"
 
+["dev-python/darkdetect"]
+source = "pypi"
+pypi = "darkdetect"
+github_account = "microcai"
+
 ["dev-python/edalize"]
 source = "pypi"
 pypi = "edalize"
