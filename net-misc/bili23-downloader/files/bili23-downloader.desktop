@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Bili23 Downloader
+Comment=A cross-platform video downloader for Bilibili
+Exec=bili23-downloader
+Icon=bili23-downloader
+Categories=Utility;
+Terminal=false
+StartupWMClass=bili23-downloader
