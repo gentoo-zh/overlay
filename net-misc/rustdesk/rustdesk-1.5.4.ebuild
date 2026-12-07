@@ -23,10 +23,11 @@ declare -A GIT_CRATES=(
 	[core-foundation]='https://github.com/madsmtm/core-foundation-rs;7d593d016175755e492a92ef89edca68ac3bd5cd;core-foundation-rs-%commit%/core-foundation'
 	[core-graphics-types]='https://github.com/madsmtm/core-foundation-rs;7d593d016175755e492a92ef89edca68ac3bd5cd;core-foundation-rs-%commit%/core-graphics-types'
 	[core-graphics]='https://github.com/madsmtm/core-foundation-rs;7d593d016175755e492a92ef89edca68ac3bd5cd;core-foundation-rs-%commit%/core-graphics'
-	[cpal]='https://github.com/rustdesk-org/cpal;96d4da121b7d949677ac5b6887413a9185fd7f39;cpal-%commit%'
+	[cpal]='https://github.com/rustdesk-org/cpal;3361bd6aa877e110f6df6cd98dc7c7f6427cb79b;cpal-%commit%'
+	[default-net]='https://github.com/rustdesk-org/netdev;cda9ab9d65b7c9e5d455d4300187d3fb96a542ab;netdev-%commit%'
 	[default_net]='https://github.com/rustdesk-org/default_net;78f8f70cd85151a3a2c4a3230d80d5272703c02e;default_net-%commit%'
 	[evdev]='https://github.com/rustdesk-org/evdev;cec616e37790293d2cd2aa54a96601ed6b1b35a9;evdev-%commit%'
-	[filedescriptor]='https://github.com/rustdesk-org/wezterm;80174f8009f41565f0fa8c66dab90d4f9211ae16;wezterm-%commit%/filedescriptor'
+	[filedescriptor]='https://github.com/rustdesk-org/wezterm;a181db18cbd59fc797ad5f34a06569de3dfab927;wezterm-%commit%/filedescriptor'
 	[fuser]='https://github.com/rustdesk-org/fuser;a3c0babe4a533f8dbcff5bce59ae7f2424b8d877;fuser-%commit%'
 	[hwcodec]='https://github.com/rustdesk-org/hwcodec;ec38ebaf2454269d4c5668a57e3813c6e5541be7;hwcodec-%commit%'
 	[impersonate_system]='https://github.com/rustdesk-org/impersonate-system;2f429010a5a10b1fe5eceb553c6672fd53d20167;impersonate-system-%commit%'
@@ -35,14 +36,14 @@ declare -A GIT_CRATES=(
 	[keepawake]='https://github.com/rustdesk-org/keepawake-rs;64d568586dd16551d02120e19668d2b0fec8e3c9;keepawake-rs-%commit%'
 	[machine-uid]='https://github.com/rustdesk-org/machine-uid;381ff579c1dc3a6c54db9dfec47c44bcb0246542;machine-uid-%commit%'
 	[magnum-opus]='https://github.com/rustdesk-org/magnum-opus;588c6e1f9ed50c3a01fa64f3bd3e7cdb0378a114;magnum-opus-%commit%'
-	[nokhwa-bindings-linux]='https://github.com/rustdesk-org/nokhwa;c2f74662b6ce117f7f94301693fdfadc0b1ec91a;nokhwa-%commit%/nokhwa-bindings-linux'
-	[nokhwa-bindings-macos]='https://github.com/rustdesk-org/nokhwa;c2f74662b6ce117f7f94301693fdfadc0b1ec91a;nokhwa-%commit%/nokhwa-bindings-macos'
-	[nokhwa-bindings-windows]='https://github.com/rustdesk-org/nokhwa;c2f74662b6ce117f7f94301693fdfadc0b1ec91a;nokhwa-%commit%/nokhwa-bindings-windows'
-	[nokhwa-core]='https://github.com/rustdesk-org/nokhwa;c2f74662b6ce117f7f94301693fdfadc0b1ec91a;nokhwa-%commit%/nokhwa-core'
-	[nokhwa]='https://github.com/rustdesk-org/nokhwa;c2f74662b6ce117f7f94301693fdfadc0b1ec91a;nokhwa-%commit%'
+	[nokhwa-bindings-linux]='https://github.com/rustdesk-org/nokhwa;f149b074d081004920495f04444503a2379ca795;nokhwa-%commit%/nokhwa-bindings-linux'
+	[nokhwa-bindings-macos]='https://github.com/rustdesk-org/nokhwa;f149b074d081004920495f04444503a2379ca795;nokhwa-%commit%/nokhwa-bindings-macos'
+	[nokhwa-bindings-windows]='https://github.com/rustdesk-org/nokhwa;f149b074d081004920495f04444503a2379ca795;nokhwa-%commit%/nokhwa-bindings-windows'
+	[nokhwa-core]='https://github.com/rustdesk-org/nokhwa;f149b074d081004920495f04444503a2379ca795;nokhwa-%commit%/nokhwa-core'
+	[nokhwa]='https://github.com/rustdesk-org/nokhwa;f149b074d081004920495f04444503a2379ca795;nokhwa-%commit%'
 	[parity-tokio-ipc]='https://github.com/rustdesk-org/parity-tokio-ipc;d0ae39bffe5d5a3e8d82a1b6bcb1ca5a9b2f1c01;parity-tokio-ipc-%commit%'
-	[portable-pty]='https://github.com/rustdesk-org/wezterm;80174f8009f41565f0fa8c66dab90d4f9211ae16;wezterm-%commit%/pty'
-	[rdev]='https://github.com/rustdesk-org/rdev;0904f23ce496e255461a98848b85c11fa5a62eab;rdev-%commit%'
+	[portable-pty]='https://github.com/rustdesk-org/wezterm;a181db18cbd59fc797ad5f34a06569de3dfab927;wezterm-%commit%/pty'
+	[rdev]='https://github.com/rustdesk-org/rdev;bfb285414f04be94a98063e645c334a9966758ea;rdev-%commit%'
 	[rtcp]='https://github.com/rustdesk-org/webrtc;49c89bd8d30e6e62e4c1a96cee38fdc11f79ef63;webrtc-%commit%/rtcp'
 	[rtp]='https://github.com/rustdesk-org/webrtc;49c89bd8d30e6e62e4c1a96cee38fdc11f79ef63;webrtc-%commit%/rtp'
 	[rust-pulsectl]='https://github.com/rustdesk-org/pulsectl;d2ec086b5770dce934a66956364d09df8cc9484c;pulsectl-%commit%'
@@ -50,8 +51,8 @@ declare -A GIT_CRATES=(
 	[sdp]='https://github.com/rustdesk-org/webrtc;49c89bd8d30e6e62e4c1a96cee38fdc11f79ef63;webrtc-%commit%/sdp'
 	[stun]='https://github.com/rustdesk-org/webrtc;49c89bd8d30e6e62e4c1a96cee38fdc11f79ef63;webrtc-%commit%/stun'
 	[sysinfo]='https://github.com/rustdesk-org/sysinfo;90b1705d909a4902dbbbdea37ee64db17841077d;sysinfo-%commit%'
-	[tao-macros]='https://github.com/rustdesk-org/tao;288c219cb0527e509590c2b2d8e7072aa9feb2d3;tao-%commit%/tao-macros'
-	[tao]='https://github.com/rustdesk-org/tao;288c219cb0527e509590c2b2d8e7072aa9feb2d3;tao-%commit%'
+	[tao-macros]='https://github.com/rustdesk-org/tao;74684bd8b7f565a0edf9412f7403f6433f0d5efb;tao-%commit%/tao-macros'
+	[tao]='https://github.com/rustdesk-org/tao;74684bd8b7f565a0edf9412f7403f6433f0d5efb;tao-%commit%'
 	[tfc]='https://github.com/rustdesk-org/The-Fat-Controller;78bb80a8e596e4c14ae57c8448f5fca75f91f2b0;The-Fat-Controller-%commit%'
 	[tokio-socks]='https://github.com/rustdesk-org/tokio-socks;bdb9aa3de5bac41602d0742b8ef6bbc6bfebd127;tokio-socks-%commit%'
 	[tokio-tungstenite]='https://github.com/rustdesk-org/tokio-tungstenite;c241b11b03de4881faf1ecd2fe6e867c92f3013b;tokio-tungstenite-%commit%'
@@ -111,7 +112,7 @@ SRC_URI+=" https://github.com/rustdesk-org/externals/archive/${_HWCODEC_EXTERNAL
 
 # FIX: missing libs/hbb_common
 # curl https://api.github.com/repos/rustdesk/rustdesk/contents/libs/hbb_common | jq -r '.sha'
-_HBB_COMMON_COMMIT="fae47e024dd83cef6aaecde0aa7d11731df11649"
+_HBB_COMMON_COMMIT="4aa4ed26519b15ede45ca3fa5b955c687b4cd3ae"
 SRC_URI+=" https://github.com/rustdesk/hbb_common/archive/${_HBB_COMMON_COMMIT}.tar.gz -> hbb_common-${_HBB_COMMON_COMMIT}.tar.gz"
 
 # FIX: missing kcp-sys-*/kcp
