@@ -20,6 +20,7 @@ SRC_URI="
 	${NOTICE_BASE}/crates/step-export/NOTICE -> ${P}-solidcore-NOTICE
 	${NOTICE_BASE}/assets/icons/ui/LICENSE-phosphor.txt -> ${P}-LICENSE-phosphor.txt
 "
+PLUGIN_ID="opencad.lisp_and_ide"
 S="${WORKDIR}/squashfs-root"
 
 LICENSE="Apache-2.0 BSD BSD-2 CC0-1.0 GPL-2+ GPL-3 GPL-3+ ISC MIT MPL-2.0
@@ -36,8 +37,7 @@ RDEPEND="
 	media-libs/vulkan-loader
 	sys-apps/dbus
 	sys-apps/xdg-desktop-portal
-	sys-devel/gcc
-	>=sys-libs/glibc-2.35
+	sys-libs/glibc
 	x11-libs/libX11
 	x11-libs/libXcursor
 	x11-libs/libXi
@@ -50,7 +50,10 @@ BDEPEND="
 	sys-fs/squashfs-tools[zstd]
 "
 
-QA_PREBUILT="usr/bin/${MY_PN}"
+QA_PREBUILT="
+	opt/opencadstudio/${MY_PN}
+	opt/opencadstudio/plugins/${PLUGIN_ID}/*
+"
 
 src_unpack() {
 	local arch=x86_64
@@ -77,7 +80,18 @@ src_prepare() {
 }
 
 src_install() {
-	dobin "usr/bin/${MY_PN}"
+	# The bundled plugins are found relative to the resolved executable path.
+	local dir=/opt/opencadstudio
+	exeinto "${dir}"
+	doexe "usr/bin/${MY_PN}"
+	dosym -r "${dir}/${MY_PN}" "/usr/bin/${MY_PN}"
+
+	local plugin="usr/bin/plugins/${PLUGIN_ID}"
+	exeinto "${dir}/plugins/${PLUGIN_ID}"
+	doexe "${plugin}/${PLUGIN_ID}.so" "${plugin}/opencad_lisp_ide"
+	insinto "${dir}/plugins/${PLUGIN_ID}"
+	doins -r "${plugin}/plugin.toml" "${plugin}/tutorials"
+
 	insinto /usr
 	doins -r usr/share
 
