@@ -5,7 +5,17 @@ EAPI=9
 
 DESCRIPTION="An open-source AI agent that lives in your terminal"
 HOMEPAGE="https://github.com/QwenLM/qwen-code"
-SRC_URI="https://registry.npmjs.org/@qwen-code/${PN}/-/${P}.tgz"
+SRC_URI="
+	https://registry.npmjs.org/@qwen-code/${PN}/-/${P}.tgz
+	amd64? (
+		https://registry.npmjs.org/@qwen-code/native-linux-x64/-/native-linux-x64-${PV}.tgz
+			-> ${P}-native-linux-x64.tgz
+	)
+	arm64? (
+		https://registry.npmjs.org/@qwen-code/native-linux-arm64/-/native-linux-arm64-${PV}.tgz
+			-> ${P}-native-linux-arm64.tgz
+	)
+"
 S="${WORKDIR}/package"
 
 LICENSE="Apache-2.0 BSD ISC MIT || ( Apache-2.0 MPL-2.0 ) || ( MIT Unlicense )"
@@ -20,18 +30,26 @@ QA_PREBUILT="
 
 RDEPEND="
 	>=net-libs/nodejs-22
-	amd64? ( >=sys-libs/glibc-2.32 )
-	arm64? ( >=sys-libs/glibc-2.34 )
+	sys-libs/glibc
 "
+
+src_unpack() {
+	unpack ${P}.tgz
+
+	# The native tools moved to a per-platform package; the CLI falls back
+	# to vendor/ in its own directory when that package is absent.
+	local arch=x64
+	use arm64 && arch=arm64
+	tar -xzf "${DISTDIR}/${P}-native-linux-${arch}.tgz" -C "${S}" \
+		--strip-components=1 package/vendor || die
+}
 
 src_prepare() {
 	default
 
 	local other=arm64
 	use arm64 && other=x64
-	rm -r vendor/ripgrep/*-{darwin,win32} vendor/session-scan/*-darwin \
-		vendor/{ripgrep,landlock-run,session-scan}/${other}-linux \
-		opentui-assets/@opentui/core-{darwin-*,linux-${other}} || die
+	rm -r opentui-assets/@opentui/core-{darwin-*,linux-${other}} || die
 }
 
 src_install() {
