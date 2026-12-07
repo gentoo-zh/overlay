@@ -1,6 +1,6 @@
 - Reponame: **`gentoo-zh`**
 
-(The last generation time: 2026-12-07 20:20:42 CST)
+(The last generation time: 2026-12-07 21:55:36 CST)
 
 ### Packages
 
@@ -795,7 +795,7 @@
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  net-misc/baidupcs-go                                  | 4.0.2              |            | https://github.com/qjfoidnh/BaiduPCS-Go                                    | Terminal utility for Baidu Network Disk (Golang Version)
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
- net-misc/bili23-downloader                            | 2.22.1             |            | https://bili23.scott-sloan.cn/                                             | Cross-platform Bilibili video downloader
+ net-misc/bili23-downloader                            | 2.22.1-r1          |            | https://bili23.scott-sloan.cn/                                             | Cross-platform Bilibili video downloader
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  net-misc/biliup-app-bin                               | 1.4.2-r1           |            | https://github.com/biliup/biliup-app-new                                   | A Tool for Upload video to bilibili
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
