@@ -1340,6 +1340,11 @@ source = "pypi"
 pypi = "PySide6-Fluent-Widgets"
 github_account = "microcai"
 
+["dev-python/pysidesix-frameless-window"]
+source = "pypi"
+pypi = "PySideSix-Frameless-Window"
+github_account = "microcai"
+
 ["dev-python/qasync"]
 source = "pypi"
 pypi = "qasync"
