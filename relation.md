@@ -1,6 +1,6 @@
 - Reponame: **`gentoo-zh`**
 
-(The last generation time: 2026-12-08 21:24:14 CST)
+(The last generation time: 2026-12-08 21:42:18 CST)
 
 ### Packages
 
@@ -636,7 +636,7 @@
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  media-fonts/zhudou                                    | 2.000              |            | https://github.com/Buernia/Zhudou-Sans                                     | A font family for CJK symbols and punctuation, derived from Noto Sans
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
- media-gfx/bambustudio-bin                             | 02.09.02.62        |            | https://bambulab.com                                                       | Bambu Studio is a cutting-edge, feature-rich slicing software
+ media-gfx/bambustudio-bin                             | 02.09.02.65        |            | https://bambulab.com                                                       | Bambu Studio is a cutting-edge, feature-rich slicing software
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  media-gfx/opencadstudio                               | 2026.48-r1         |            | https://github.com/HakanSeven12/OpenCADStudio                              | 2D drafting and 3D modeling application with native DWG and DXF support
                                                        | 9999               |            |                                                                            |
@@ -944,7 +944,7 @@
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  net-vpn/easytier                                      | 2.6.4              |            | https://github.com/EasyTier/EasyTier                                       | A full meshed p2p VPN
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
- net-vpn/netbird                                       | 0.84.1             |            | https://netbird.io/                                                        | An Open Source Zero Trust Networking platform
+ net-vpn/netbird                                       | 0.85.0             |            | https://netbird.io/                                                        | An Open Source Zero Trust Networking platform
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  net-vpn/rathole                                       | 0.5.0-r1           |            | https://github.com/rathole-org/rathole                                     | A reverse proxy for NAT traversal
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
