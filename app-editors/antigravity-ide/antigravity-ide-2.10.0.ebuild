@@ -9,7 +9,7 @@ CHROMIUM_LANGS="af am ar bg bn ca cs da de el en-GB es es-419 et fa fi fil fr gu
 
 inherit chromium-2 desktop optfeature pax-utils shell-completion xdg
 
-MY_BUILD="4671306730438656"
+MY_BUILD="5643617398816768"
 
 DESCRIPTION="Google Antigravity agent-first development environment"
 HOMEPAGE="https://antigravity.google/"
