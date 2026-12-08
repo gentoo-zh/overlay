@@ -13,9 +13,10 @@ SRC_URI="
 "
 S="${WORKDIR}"
 
-LICENSE="AGPL-3+ Apache-2.0 GPL-2-with-classpath-exception"
+LICENSE="AGPL-3+ Apache-2.0 GPL-2-with-classpath-exception MIT"
 SLOT="0"
 KEYWORDS="-* ~amd64 ~arm64"
+IUSE="systemd"
 
 RDEPEND="
 	dev-libs/glib:2
@@ -37,7 +38,10 @@ RDEPEND="
 	x11-libs/libXrender
 	x11-libs/libXtst
 	x11-libs/pango
+	systemd? ( sys-apps/systemd )
+	!systemd? ( sys-auth/elogind )
 "
+BDEPEND="dev-util/patchelf"
 
 RESTRICT="strip"
 
@@ -45,6 +49,12 @@ QA_PREBUILT="opt/spotube/*"
 
 src_install() {
 	cd "spotube-linux-${PV}-$(usex arm64 aarch64 x86_64)" || die
+
+	# The tray module needs sd-bus, which libelogind also provides
+	if ! use systemd; then
+		patchelf --replace-needed libsystemd.so.0 libelogind.so.0 \
+			app/libnucleus_tray.so || die
+	fi
 
 	exeinto /opt/spotube
 	doexe app/spotube app/*.so
