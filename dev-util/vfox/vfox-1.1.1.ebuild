@@ -18,7 +18,7 @@ KEYWORDS="~amd64 ~arm ~arm64 ~x86"
 
 RDEPEND="app-shells/bash"
 RDEPEND+=" !dev-util/vfox-bin"
-BDEPEND=">=dev-lang/go-1.24.0"
+BDEPEND=">=dev-lang/go-1.25.0"
 
 src_compile() {
 	ego build -o ${P}
