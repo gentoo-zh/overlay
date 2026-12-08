@@ -1,6 +1,6 @@
 - Reponame: **`gentoo-zh`**
 
-(The last generation time: 2026-12-08 21:09:57 CST)
+(The last generation time: 2026-12-08 21:24:14 CST)
 
 ### Packages
 
@@ -1044,10 +1044,13 @@
                                                        | 7.3.8              |            |                                                                            |
    sys-kernel/gentoo-cjk-kernel-bin                    | 6.12.119           | RD         | https://github.com/gentoo-zh/cjktty-patches                                | Pre-built distribution kernel with the cjktty patch for CJK on the console
                                                        | 6.12.120           |            |                                                                            |
+                                                       | 6.12.121           |            |                                                                            |
                                                        | 6.18.65            |            |                                                                            |
                                                        | 6.18.66            |            |                                                                            |
+                                                       | 6.18.67            |            |                                                                            |
                                                        | 7.3.6              |            |                                                                            |
                                                        | 7.3.7              |            |                                                                            |
+                                                       | 7.3.8              |            |                                                                            |
    sys-kernel/gentoo-cjk-sources                       | 6.12.118-r1        | RD         | https://github.com/gentoo-zh/cjktty-patches                                | Gentoo kernel sources with the cjktty patch for CJK text on the console
                                                        | 6.12.119           |            |                                                                            |
                                                        | 6.12.120           |            |                                                                            |
