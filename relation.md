@@ -1,6 +1,6 @@
 - Reponame: **`gentoo-zh`**
 
-(The last generation time: 2026-12-08 21:43:09 CST)
+(The last generation time: 2026-12-08 21:44:02 CST)
 
 ### Packages
 
@@ -690,7 +690,7 @@
  media-sound/splayer                                   | 3.1.1-r1           |            | https://splayer.imsyy.top/                                                 | A cross-platform music player
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  media-sound/spotube-bin                               | 5.1.2-r1           |            | https://github.com/team-spotube/spotube                                    | A lightweight Spotify client using YouTube as audio source
-                                                       | 6.1.0              |            |                                                                            |
+                                                       | 6.2.0              |            |                                                                            |
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  media-sound/termusic                                  | 0.13.2             |            | https://github.com/tramhao/termusic                                        | Terminal Music and Podcast Player written in Rust
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
