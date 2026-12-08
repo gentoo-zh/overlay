@@ -10,6 +10,7 @@ DESCRIPTION="Coding agent CLI for Claude, ChatGPT and other model providers (pre
 HOMEPAGE="https://github.com/1jehuang/jcode"
 SRC_URI="
 	amd64? ( ${URI_PREFIX}/${MY_PN}-linux-x86_64.tar.gz -> ${P}-amd64.tar.gz )
+	arm64? ( ${URI_PREFIX}/${MY_PN}-linux-aarch64.tar.gz -> ${P}-arm64.tar.gz )
 "
 S="${WORKDIR}"
 
@@ -21,14 +22,18 @@ LICENSE+="
 	Unicode-DFS-2016 Unlicense WTFPL-2 ZLIB
 "
 SLOT="0"
-KEYWORDS="-* ~amd64"
+KEYWORDS="-* ~amd64 ~arm64"
 
 RDEPEND="sys-libs/glibc"
 
 QA_PREBUILT="usr/bin/${MY_PN}"
 
 src_install() {
-	newbin ${MY_PN}-linux-x86_64.bin ${MY_PN}
+	if use amd64; then
+		newbin ${MY_PN}-linux-x86_64.bin ${MY_PN}
+	else
+		newbin ${MY_PN}-linux-aarch64 ${MY_PN}
+	fi
 }
 
 pkg_postinst() {
