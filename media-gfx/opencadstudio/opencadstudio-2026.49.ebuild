@@ -5,20 +5,25 @@ EAPI=8
 
 RUST_MIN_VER="1.99.0"
 
-ICED_COMMIT="7e0b63026af00a35f9e79d7f87d52645ad9f3a5b"
-SOLIDCORE_CRATES="https://github.com/tangency-labs/solidcore;8d1db5092898f2f7a8e51ca631b390e8365dea5a;solidcore-%commit%/crates"
+BIM_DRAWING_CRATES="https://github.com/OpenAEC-Foundation/open-bim-drawing;ebd7900cfc43a042a75a3447d309b2c12f3a895a;open-bim-drawing-%commit%/crates"
+ICED_COMMIT="e93fabf5630df105f1ed6a33af2d6c59ac18af4b"
+SOLIDCORE_CRATES="https://github.com/tangency-labs/solidcore;f607981467a73a0d2858946322e35db7d9c547e5;solidcore-%commit%/crates"
 WINIT_GIT="https://github.com/iced-rs/winit;05b8ff17a06562f0a10bb46e6eaacbe2a95cb5ed"
 
 declare -A GIT_CRATES=(
-	[acadrust]="https://github.com/hakanaktt/acadrust;b4406bf5f00f113e8580e32c3ff8095b1d1bf322"
+	[acadrust]="https://github.com/hakanaktt/acadrust;a5276862ad93bd522ed52679bb3f2974e3b2985b"
+	[bim-drawing]="${BIM_DRAWING_CRATES}/bim-drawing"
+	[bim-drawing-ifc]="${BIM_DRAWING_CRATES}/bim-drawing-ifc"
+	[cad-values]="${SOLIDCORE_CRATES}/cad-values"
 	[cryoglyph]="https://github.com/iced-rs/cryoglyph;53ba3e879539d19ed8162942126a977ec896cc3b"
 	[dpi]="${WINIT_GIT};winit-%commit%/dpi"
 	[iced_aw]="https://github.com/HakanSeven12/iced_aw;cf24e6498265ed6a5f91a8c5b0c92734c0c4c925"
-	[ifccad]="https://github.com/OpenAEC-Foundation/ifccad;207a5ad6f24f73e1e53d994d4c3ac52d1e616ab7"
-	[opencaddocument]="https://github.com/HakanSeven12/opencaddocument;8f6f3c746c73477e59e4b27aadf9999e374c6418"
+	[ifccad]="https://github.com/OpenAEC-Foundation/ifccad;d9bc5b2da2d48d587d351cdb2575fdb71ba28610"
+	[opencaddocument]="https://github.com/HakanSeven12/opencaddocument;2b9c8db176d2c5145f3eebc1358a75ab90df0cd1"
 	[opencadgraph]="https://github.com/HakanSeven12/opencadgraph;5e4dc20c50d1280bed312598fb757ecf71513b54"
 	[solidcore]="${SOLIDCORE_CRATES}/solidcore"
 	[solidcore-convert]="${SOLIDCORE_CRATES}/solidcore-convert"
+	[solidcore-kernel]="${SOLIDCORE_CRATES}/solidcore-kernel"
 	[solidcore-ops]="${SOLIDCORE_CRATES}/solidcore-ops"
 	[solidcore-record]="${SOLIDCORE_CRATES}/solidcore-record"
 	[solidcore-step]="${SOLIDCORE_CRATES}/solidcore-step"
@@ -84,10 +89,7 @@ BDEPEND="
 
 QA_FLAGS_IGNORED="usr/bin/OpenCADStudio"
 
-PATCHES=(
-	"${FILESDIR}/${P}-plugin-abi-lockfile.patch"
-	"${FILESDIR}/${P}-rotate-action-class.patch"
-)
+PATCHES=( "${FILESDIR}/${PN}-plugin-abi-lockfile.patch" )
 
 src_prepare() {
 	default
