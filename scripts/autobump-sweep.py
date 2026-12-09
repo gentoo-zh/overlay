@@ -327,10 +327,10 @@ def short_status_reason(reason):
 STATUS_LOOKUP_BACKOFF = 3
 
 
-def find_status_comment_id(issue, upstream_repo):
+def find_status_comment(issue, upstream_repo):
     # A failed FIND must not fall through to CREATE: a transient API error would duplicate the status comment.
     status_comment_id_filter = (
-        "map(select(.user.type == \"Bot\" and (.body|contains(\"<!-- autobump-status -->\"))))|.[0].id // empty"
+        'map(select(.user.type == "Bot" and (.body|contains("<!-- autobump-status -->"))))|.[0] // empty|{id,body}|@json'
     )
     for _ in range(3):
         status, comment_id = command_output(
@@ -345,25 +345,27 @@ def find_status_comment_id(issue, upstream_repo):
             stderr=subprocess.DEVNULL,
         )
         if status == 0:
-            # --jq runs per page, so each page with a match prints an id
-            return comment_id.partition("\n")[0]
+            return json.loads(comment_id.splitlines()[0]) if comment_id else {}
         time.sleep(STATUS_LOOKUP_BACKOFF)
     return None
 
 
-def status_comment(issue, body, *, comment, footer, upstream_repo, status_comment_failed):
+def status_comment(issue, body, *, comment, footer, upstream_repo, status_comment_failed, existing_only=False):
     if not comment:
         return
 
     if footer:
         body = f"{body}\n{footer}"
     body = f"{body}\n\n{STATUS_MARKER}"
-    comment_id = find_status_comment_id(issue, upstream_repo)
-    if comment_id is None:
+    existing = find_status_comment(issue, upstream_repo)
+    if existing is None:
         status_comment_failed.add(issue)
         return
 
-    if comment_id:
+    if existing:
+        if existing["body"] == body:
+            return
+        comment_id = existing["id"]
         command = [
             "gh",
             "api",
@@ -373,6 +375,8 @@ def status_comment(issue, body, *, comment, footer, upstream_repo, status_commen
             "-f",
             f"body={body}",
         ]
+    elif existing_only:
+        return
     else:
         command = [
             "gh",
@@ -733,8 +737,10 @@ def bundle_links(settings, package, bundles):
     return " · ".join(dict.fromkeys(links))
 
 
-def bundle_status_body(settings, package, version, reason, links, *, escalate, detail="", opted_in=True):
+def bundle_status_body(settings, package, version, reason, links, *, escalate, detail="", opted_in=True, ready=False):
     # a package without the autobump key only gets its bundle prepared; the bump stays manual
+    if ready:
+        return f"**autobump**: the vendor bundle for `{package}` → `{version}` is released. Bump it by hand: {links}."
     manual = f"`{package}` is not opted in to autobump, so bump it by hand once the bundle is"
     if escalate:
         next_step = ("Re-run autobump with `retry` for this issue once it is fixed." if opted_in
@@ -819,14 +825,16 @@ def announce_bundle(settings, target, status_comment_failed, opted_in, *, standi
 
     A standing escalation is posted again whether or not it is new: the latch outlives a comment that
     never landed, and only a comment that did lands is a reason not to fail the run."""
-    if not (standing or target.get("escalated_now") or target.get("dispatched")):
+    ready = not opted_in and target["state"] == "ready"
+    if not (ready or standing or target.get("escalated_now") or target.get("dispatched")):
         return
     package = target["package"]
+    links = (" · ".join(f"[{b['repo']}]({b['release_url']})" for b in target["bundles"]) if ready
+             else bundle_links(settings, package, target["bundles"]))
     body = bundle_status_body(settings, package, target["version"], short_status_reason(target["reason"]),
-                              bundle_links(settings, package, target["bundles"]),
-                              escalate=standing or target.get("escalated_now"), opted_in=opted_in)
+                              links, escalate=standing or target.get("escalated_now"), opted_in=opted_in, ready=ready)
     status_comment(target["issue"], body, comment=settings.comment, footer="",
-                   upstream_repo=settings.upstream_repo, status_comment_failed=status_comment_failed)
+                   upstream_repo=settings.upstream_repo, status_comment_failed=status_comment_failed, existing_only=ready)
 
 
 def plan_issues(settings, issues, apply_run_limit):
@@ -851,11 +859,10 @@ def plan_issues(settings, issues, apply_run_limit):
     snapshot, with_bundles, bundle_error, standing = {}, set(), None, []
     if settings.bundles is not None:
         with_bundles = bundle_packages()
-        snapshot, bundle_error, failures = run_bundle_controller(
-            settings, [c for c in candidates if c["package"] in with_bundles or c["opted_in"]])
+        snapshot, bundle_error, failures = run_bundle_controller(settings, candidates)
         opted = {c["package"] for c in candidates if c["opted_in"]}
         for target in snapshot.values():
-            if target.get("issue"):
+            if target.get("issue") and target["state"] != "ready":
                 announce_bundle(settings, target, status_comment_failed, target["package"] in opted)
         matched = standing_escalations(snapshot, failures) if bundle_error and snapshot and settings.comment else None
         for target in matched or []:
@@ -875,11 +882,13 @@ def plan_issues(settings, issues, apply_run_limit):
         if not candidate["opted_in"]:
             if bundle:
                 results[issue] += f" · bundle {bundle['state']}"
+                if bundle["state"] == "ready":
+                    announce_bundle(settings, bundle | {"issue": issue}, status_comment_failed, False)
             elif bundle_error and package in with_bundles:
                 results[issue] += f" · {bundle_error}"
             continue
         # only a ready bundle reaches a shard: a fetch there would read a pending one as missing
-        if package in with_bundles:
+        if bundle or package in with_bundles:
             if bundle is None:
                 results[issue] = f"not attempted ({bundle_error or f'no bundle snapshot for {package} {version}'})"
                 continue

@@ -1090,7 +1090,7 @@ github = "v2fly/domain-list-community"
 use_latest_release = true
 github_account = "blackteahamburger"
 bundle = [
-  { id = "vendor", repo = "gentoo-zh-drafts/domain-list-community", workflow = "mirror.yml", tag = "{PV}" },
+  { id = "vendor", repo = "gentoo-zh-drafts/domain-list-community", workflow = "mirror.yml", tag = "{PV}", inputs = { tag = "{PV}" } },
 ]
 autobump = true
 
@@ -2491,7 +2491,7 @@ use_latest_release = true
 prefix = "v"
 github_account = "zakkaus"
 bundle = [
-  { id = "crates", repo = "gentoo-zh-drafts/vandelay", workflow = "crates.yml", tag = "v{PV}" },
+  { id = "crates", repo = "gentoo-zh-drafts/vandelay", workflow = "crates.yml", tag = "v{PV}", inputs = { tag = "v{PV}" } },
 ]
 
 ["net-misc/aliyundrive-webdav"]
@@ -2918,7 +2918,7 @@ use_latest_release = true
 prefix = "V"
 github_account = "blackteahamburger"
 bundle = [
-  { id = "vendor", repo = "gentoo-zh-drafts/trojan-go-fork", workflow = "mirror.yml", tag = "V{PV}" },
+  { id = "vendor", repo = "gentoo-zh-drafts/trojan-go-fork", workflow = "mirror.yml", tag = "V{PV}", inputs = { tag = "V{PV}" } },
 ]
 autobump = true
 
