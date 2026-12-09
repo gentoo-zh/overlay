@@ -1,6 +1,6 @@
 - Reponame: **`gentoo-zh`**
 
-(The last generation time: 2026-12-08 21:44:02 CST)
+(The last generation time: 2026-12-09 14:45:58 CST)
 
 ### Packages
 
@@ -638,7 +638,7 @@
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  media-gfx/bambustudio-bin                             | 02.09.02.65        |            | https://bambulab.com                                                       | Bambu Studio is a cutting-edge, feature-rich slicing software
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
- media-gfx/opencadstudio                               | 2026.48-r1         |            | https://github.com/HakanSeven12/OpenCADStudio                              | 2D drafting and 3D modeling application with native DWG and DXF support
+ media-gfx/opencadstudio                               | 2026.49            |            | https://github.com/HakanSeven12/OpenCADStudio                              | 2D drafting and 3D modeling application with native DWG and DXF support
                                                        | 9999               |            |                                                                            |
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  media-gfx/opencadstudio-bin                           | 2026.49            |            | https://www.opencadstudio.com/                                             | 2D drafting and 3D CAD editor with native DWG and DXF support
