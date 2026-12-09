@@ -69,6 +69,7 @@ QA_PREBUILT="
 	opt/${PN}/${MY_PN}
 	opt/${PN}/resources/notifier/${MY_PN}-notifier
 	opt/${PN}/resources/ripgrep/rg
+	opt/${PN}/resources/opencode-server/assets/ripgrep/rg
 	opt/${PN}/resources/opencode-server/assets/@yuuang/ffi-rs-linux-*/ffi-rs.linux-*.node
 	opt/${PN}/resources/opencode-server/assets/@ff-labs/fff-bin-linux-*/libfff_c.so
 	opt/${PN}/resources/opencode-server/assets/@parcel/watcher-linux-*/watcher.node
