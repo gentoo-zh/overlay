@@ -49,7 +49,6 @@ CRATES="
 	concurrent-queue@2.5.0
 	const-oid@0.10.2
 	core-foundation-sys@0.8.7
-	cosmic-protocols@0.2.0
 	cpufeatures@0.3.0
 	crc32fast@1.5.0
 	crossbeam-utils@0.8.21
@@ -137,7 +136,7 @@ CRATES="
 	parking@2.2.1
 	pastey@0.2.2
 	percent-encoding@2.3.2
-	pin-project-lite@0.2.17
+	pin-project-lite@0.2.19
 	piper@0.2.5
 	pkg-config@0.3.33
 	png@0.18.1
@@ -168,7 +167,7 @@ CRATES="
 	serde_core@1.0.228
 	serde_derive@1.0.228
 	serde_derive_internals@0.29.1
-	serde_json@1.0.149
+	serde_json@1.0.157
 	serde_repr@0.1.20
 	sha2@0.11.0
 	shlex@1.3.0
@@ -286,7 +285,6 @@ LICENSE+="
 	Apache-2.0-with-LLVM-exceptions
 	BSD
 	BSD-2
-	GPL-3
 	LGPL-2.1+
 	MIT
 	Unicode-3.0
