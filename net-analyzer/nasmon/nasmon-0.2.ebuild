@@ -10,7 +10,7 @@ HOMEPAGE="https://github.com/microcai/nasmon.cpp"
 SRC_URI="https://github.com/microcai/nasmon.cpp/archive/refs/tags/v${PV}.tar.gz -> ${P}.tar.gz"
 S="${WORKDIR}/nasmon.cpp-${PV}"
 
-LICENSE="Boost-1.0 MIT"
+LICENSE="GPL-3"
 SLOT="0"
 KEYWORDS="~amd64"
 
@@ -67,7 +67,6 @@ src_install() {
 	cmake_src_install
 
 	dodoc README.md
-	newdoc third_party/boost_1_92_0/LICENSE_1_0.txt LICENSE-Boost-1.0
 }
 
 pkg_postinst() {
