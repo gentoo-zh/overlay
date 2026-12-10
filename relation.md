@@ -1,6 +1,6 @@
 - Reponame: **`gentoo-zh`**
 
-(The last generation time: 2026-12-11 01:18:31 CST)
+(The last generation time: 2026-12-11 01:19:23 CST)
 
 ### Packages
 
@@ -314,7 +314,7 @@
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  dev-cpp/tgbot-cpp                                     | 1.14               |            | https://github.com/reo7sp/tgbot-cpp                                        | C++ library for Telegram bot API
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
- dev-db/pgroonga                                       | 4.1.0              |            | https://pgroonga.github.io/                                                | Full-text search extension for PostgreSQL usable with all languages
+ dev-db/pgroonga                                       | 4.1.1              |            | https://pgroonga.github.io/                                                | Full-text search extension for PostgreSQL usable with all languages
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  dev-debug/lldb-mi                                     | 0.0.1-r1           |            | https://github.com/lldb-tools/lldb-mi                                      | LLDB Machine Interface Driver
                                                        | 9999               |            |                                                                            |
