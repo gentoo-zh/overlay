@@ -19,7 +19,9 @@ SRC_URI="
 "
 S="${WORKDIR}"
 
-LICENSE="AGPL-3+ MIT"
+LICENSE="AGPL-3+ Apache-2.0 BSD BSD-2 CC-BY-SA-4.0 CC0-1.0 EPL-1.0 EPL-2.0
+	GPL-2+ GPL-2-with-font-exception LGPL-2.1+ LGPL-3 MIT MPL-2.0 MulanPSL-2.0
+	OFL-1.1 Unicode-3.0 ZLIB public-domain"
 SLOT="0"
 KEYWORDS="-* ~amd64 ~arm64"
 IUSE="suid"

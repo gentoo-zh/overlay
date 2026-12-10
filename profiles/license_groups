@@ -9,6 +9,9 @@ EULA AdsPower-EULA Anthropic BaiduNetDisk Bcompare Bcompare-5 CAJVIEWER-EULA Cha
 # are granted, subject to keeping the copyright notice and not reusing the name.
 MISC-FREE Programmer-Dvorak
 
+# Approved by the OSI.
+OSI-APPROVED-FREE MulanPSL-2.0
+
 # Binary redistribution needs no permission. The two LCEDA files grant it only
 # as a pair, so the EULA is here and not in @EULA.
 BINARY-REDISTRIBUTABLE LCEDA-Distribution-License LCEDA-Software-EULA Monofur
