@@ -1055,6 +1055,9 @@ pkg = "dart"
 mirror = "https://storage.googleapis.com/download.dartlang.org/linux/debian"
 suite = "stable"
 strip_release = true
+bundle = [
+  { id = "sdk", repo = "gentoo-zh-drafts/dart-sdk-repack", workflow = "generator.yml", tag = "{PV}", inputs = { TAG = "{PV}" } },
+]
 
 # Version follows dev-lang/dart.
 #["dev-lang/dart-bootstrap"]
@@ -1887,7 +1890,7 @@ github_account = "Puqns67"
 ["mail-client/proton-mail-bin"]
 source = "jq"
 url = "https://proton.me/download/mail/linux/version.json"
-filter = ".Releases[0].Version"
+filter = '[.Releases[] | select(.CategoryName == "Stable")][0].Version'
 github_account = "zakkaus"
 autobump = true
 
@@ -2584,6 +2587,10 @@ source = "github"
 github = "cloudreve/cloudreve"
 use_latest_release = true
 github_account = "irort"
+# yarn-offline-mirror.yml adds the frontend bundle and runs by hand, after the sync pushed the tag
+bundle = [
+  { id = "vendor", repo = "gentoo-zh-drafts/cloudreve", workflow = "mirror.yml", tag = "{PV}", inputs = { tag = "{PV}" } },
+]
 
 ["net-misc/eternalterminal"]
 source = "github"
