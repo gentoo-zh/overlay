@@ -1,6 +1,6 @@
 - Reponame: **`gentoo-zh`**
 
-(The last generation time: 2026-12-10 07:00:47 CST)
+(The last generation time: 2026-12-10 16:53:13 CST)
 
 ### Packages
 
@@ -727,6 +727,8 @@
  net-analyzer/dstp-bin                                 | 0.4.23             |            | https://github.com/ycd/dstp                                                | Run common networking tests against any site
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  net-analyzer/nali                                     | 0.8.1_p20260930    |            | https://github.com/zu1k/nali                                               | An offline tool for querying IP geographic information and CDN provider
+-------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
+ net-analyzer/nasmon                                   | 0.1                |            | https://github.com/microcai/nasmon.cpp                                     | Lightweight NAS monitor (C++/Boost.Cobalt), a netdata replacement
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  net-analyzer/nexttrace                                | 1.7.6              |            | https://www.nxtrace.org/                                                   | An open source visual routing tool that pursues light weight
                                                        | 1.7.7              |            |                                                                            |
