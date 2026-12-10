@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>microcaicai@gmail.com</email>
+		<name>microcai</name>
+	</maintainer>
+	<longdescription lang="en">
+		nasmon is a lightweight NAS monitoring daemon (C++23, Boost.Cobalt with
+		io_uring) that samples CPU, RAM, network, disk, temperature, process and
+		ZFS pool stats and serves a live dashboard over HTTP/WebSocket. It is
+		designed as a minimal netdata replacement for home NAS boxes; a reverse
+		proxy (e.g. nginx) in front of its unix socket serves the dashboard.
+	</longdescription>
+	<upstream>
+		<remote-id type="github">microcai/nasmon.cpp</remote-id>
+	</upstream>
+</pkgmetadata>

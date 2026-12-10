@@ -2369,6 +2369,13 @@ autobump = true
 # dead upstream
 #["net-analyzer/nali"]
 
+["net-analyzer/nasmon"]
+source = "github"
+github = "microcai/nasmon.cpp"
+use_latest_tag = true
+prefix = "v"
+autobump = true
+
 ["net-analyzer/nexttrace"]
 source = "github"
 github = "nxtrace/NTrace-core"
