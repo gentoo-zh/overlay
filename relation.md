@@ -1,6 +1,6 @@
 - Reponame: **`gentoo-zh`**
 
-(The last generation time: 2026-12-11 19:11:27 CST)
+(The last generation time: 2026-12-11 19:32:35 CST)
 
 ### Packages
 
@@ -898,7 +898,7 @@
    app-alternatives/v2ray-geoip                        | 0-r2               |  D, RD     |                                                                            | symlink for v2ray-geoip
    app-alternatives/v2ray-geosite                      | 0-r2               |  D, BD, RD |                                                                            | symlink for v2ray-geosite
    sys-apps/pnpm                                       | 11.25.0            | BD         | https://pnpm.io                                                            | Fast, disk space efficient package manager
-                                                       | 12.28.0            |            |                                                                            |
+                                                       | 12.29.0            |            |                                                                            |
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  net-proxy/doona                                       | 0.1.0_rc8          |            | https://github.com/Zakkaus/doona                                           | Web UI for the daeuniverse engines
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
