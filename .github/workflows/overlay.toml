@@ -2491,9 +2491,6 @@ aur = "wemeet-bin"
 strip_release = true
 github_account = "gouwazi"
 
-# live package only
-#["net-libs/jzmq"]
-
 ["net-mail/vandelay"]
 source = "github"
 github = "stalwartlabs/vandelay"

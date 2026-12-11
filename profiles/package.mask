@@ -8,14 +8,6 @@
 # Removal on 2026-12-18.
 net-proxy/daed
 
-# Zakk <zakk@gentoozh.org> (2026-11-11)
-# Live-only package with no maintainer and no reverse dependencies. It
-# came in with sys-cluster/apache-zookeeper in 2012, which was removed in
-# 2017. Upstream's last release was 3.1.0 in 2014 and its last code change
-# in 2019. zeromq.org now points Java users to the pure-Java JeroMQ first.
-# Removal on 2026-12-11.
-net-libs/jzmq
-
 # Zakk <zakk@gentoozh.org> (2026-08-12)
 # This legacy release is no longer updated. arm64 and loong users should use
 # app-office/wps-office365-edu, which supports offline use.
