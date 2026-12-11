@@ -1,0 +1,16 @@
+abseil-cpp 20260107 c_fill() takes C&, so it rejects the temporary span;
+newer abseil-cpp accepts it.
+
+Upstream: not submitted
+--- a/src/modules/video_coding/codecs/vp9/vp9_frame_buffer_pool.cc
++++ b/src/modules/video_coding/codecs/vp9/vp9_frame_buffer_pool.cc
+@@ -42,7 +42,8 @@ void Vp9FrameBufferPool::Vp9FrameBuffer::SetSize(size_t size) {
+   data_.SetSize(size);
+   // libvpx requires the frame buffer callback to zero the memory it hands out.
+   if (size > old_size) {
+-    absl::c_fill(std::span(data_).subspan(old_size), 0);
++    auto added = std::span(data_).subspan(old_size);
++    absl::c_fill(added, 0);
+   }
+ }
+ 
