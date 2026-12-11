@@ -30,7 +30,8 @@ Step 2 has four outcomes:
 * **defer** — a transient network or mirror problem (timeout, reset connection, 5xx),
   a per-version vendor bundle that is not generated yet (its URL answers 404 before
   the fetch), or a heavy dependency with no binpkg on the binhost that would exceed
-  the CI timeout. Retried automatically.
+  the CI timeout. Retried automatically, until it fails the same way twice in a row or
+  for the third time; then it needs a manual bump.
 * **wait** — the new source needs a Go or Rust newer than any in ::gentoo. It comments once
   and retries on every run, outside the transient retry cap; a version still blocked after
   14 days escalates. A newer upstream version restarts the count.
