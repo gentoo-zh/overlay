@@ -16,7 +16,10 @@ KEYWORDS="~amd64"
 
 # cobalt/asio are built from the vendored Boost tree; only liburing links
 # against a system library.
-DEPEND="sys-libs/liburing:="
+DEPEND="
+	sys-libs/liburing:=
+	dev-cpp/sdbus-c++[tools]
+"
 RDEPEND="${DEPEND}"
 BDEPEND=">=dev-build/cmake-3.20"
 
