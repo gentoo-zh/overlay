@@ -7,12 +7,15 @@ inherit desktop unpacker systemd xdg
 
 DESCRIPTION="Remote control and team work"
 HOMEPAGE="https://www.todesk.com/"
-SRC_URI="https://web.archive.org/web/20261120074216/https://dl.todesk.com/linux/todesk-v${PV}-amd64.deb"
+SRC_URI="
+	amd64? ( https://web.archive.org/web/20261211170432/https://dl.todesk.com/linux/todesk-v${PV}-amd64.deb )
+	arm64? ( https://web.archive.org/web/20261211170436/https://dl.todesk.com/linux/todesk-v${PV}-arm64.deb )
+"
 
 S="${WORKDIR}"
 LICENSE="todesk"
 SLOT="0"
-KEYWORDS="-* ~amd64"
+KEYWORDS="-* ~amd64 ~arm64"
 IUSE="systemd"
 RESTRICT="strip mirror bindist"
 
@@ -51,12 +54,39 @@ RDEPEND="
 	x11-libs/xcb-util
 	x11-libs/xcb-util-keysyms
 	x11-libs/xcb-util-wm
+	arm64? (
+		app-accessibility/at-spi2-core:2
+		dev-libs/wayland
+		x11-libs/libfontenc
+		x11-libs/libICE
+		x11-libs/libSM
+		x11-libs/libXau
+		x11-libs/libXaw
+		x11-libs/libXcursor
+		x11-libs/libXdmcp
+		x11-libs/libXinerama
+		x11-libs/libxkbfile
+		x11-libs/libXmu
+		x11-libs/libXpm
+		x11-libs/libXrender
+		x11-libs/libXres
+		x11-libs/libXScrnSaver
+		x11-libs/libXt
+		x11-libs/libXv
+		x11-libs/xcb-util-cursor
+		x11-libs/xcb-util-image
+		x11-libs/xcb-util-renderutil
+	)
 "
 BDEPEND="dev-util/patchelf"
 
 src_prepare() {
 	default
 	sed -i '/^Version=/d' usr/share/applications/todesk.desktop
+
+	if use arm64; then
+		rm opt/todesk/bin/{evdi.ko,libstdc++.so.6*} || die
+	fi
 }
 
 src_install() {
