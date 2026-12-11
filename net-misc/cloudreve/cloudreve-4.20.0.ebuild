@@ -5,7 +5,7 @@ EAPI=8
 
 inherit shell-completion check-reqs go-module systemd tmpfiles
 
-COMMIT="19da0fe1ecd40971fafa813983d769fdce41573c"
+COMMIT="092c1f54dfbead46213fc7d389283d8528779fc9"
 
 DESCRIPTION="Self-hosted file management system with multi-cloud support"
 HOMEPAGE="https://cloudreve.org"
@@ -31,7 +31,7 @@ BDEPEND="
 	acct-user/cloudreve
 	app-arch/zip
 	>=dev-lang/go-1.26.5
-	>=net-libs/nodejs-20.17.0
+	>=net-libs/nodejs-22.12.0
 	sys-apps/yarn
 "
 
