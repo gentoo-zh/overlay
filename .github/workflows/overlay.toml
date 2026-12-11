@@ -3470,9 +3470,6 @@ github_account = ["hertz-hwang", "gouwazi"]
 # live package only
 #["x11-themes/ori-fcitx5"]
 
-# live package only
-#["x11-wm/chamferwm"]
-
 ["x11-wm/hypr"]
 source = "github"
 github = "hyprwm/Hypr"
