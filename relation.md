@@ -1,6 +1,6 @@
 - Reponame: **`gentoo-zh`**
 
-(The last generation time: 2026-12-11 19:54:24 CST)
+(The last generation time: 2026-12-11 19:55:22 CST)
 
 ### Packages
 
@@ -806,7 +806,7 @@
  net-misc/bruno-bin                                    | 3.5.3-r1           |            | https://www.usebruno.com/                                                  | Opensource IDE For Exploring and Testing Api's
                                                        | 4.4.0              |            |                                                                            |
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
- net-misc/cloudreve                                    | 4.19.1             |            | https://cloudreve.org                                                      | Self-hosted file management system with multi-cloud support
+ net-misc/cloudreve                                    | 4.20.0             |            | https://cloudreve.org                                                      | Self-hosted file management system with multi-cloud support
    acct-group/cloudreve                                | 0                  |  D, RD     |                                                                            | cloudreve program group
    acct-user/cloudreve                                 | 0                  |  D, BD, RD |                                                                            | cloudreve program user
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
