@@ -10,6 +10,7 @@
 
 import datetime
 from dataclasses import dataclass
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -117,9 +118,16 @@ def attempt_token():
     return f"{run_token()}.{attempt}" if attempt and attempt != "1" else run_token()
 
 
-def record_ledger(settings, ledger_name, package, version, result=None):
+def reason_digest(reason):
+    return hashlib.sha256(reason.encode()).hexdigest()[:12]
+
+
+def record_ledger(settings, ledger_name, package, version, result=None, reason=None):
+    line = ledger_line(package, version, result)
+    if reason is not None:
+        line += f" {reason_digest(reason)}"
     if settings.worker_items is not None:
-        settings.ledger_additions[ledger_name].append(ledger_line(package, version, result))
+        settings.ledger_additions[ledger_name].append(line)
         if ledger_name == "attempts":
             key = (package, version)
             settings.worker_attempts[key] = settings.worker_attempts.get(key, 0) + 1
@@ -127,7 +135,7 @@ def record_ledger(settings, ledger_name, package, version, result=None):
 
     path = settings.done_ledger if ledger_name == "done" else settings.attempts_ledger
     with path.open("a") as f:
-        f.write(ledger_line(package, version, result) + "\n")
+        f.write(line + "\n")
 
 
 # The line format the bundle controller reads: one observation per run, whatever the bundle count.
@@ -183,6 +191,24 @@ def attempt_count(settings, package, version):
     if settings.worker_items is not None:
         return settings.worker_attempts.get((package, version), 0)
     return matching_ledger_count(settings.attempts_ledger, package, version)
+
+
+# An attempts line is "package version date run [digest]"; lines from before the digest have none.
+def last_deferral(path, package, version):
+    """The reason digest of the version's latest attempt, or None."""
+    prefix = f"{package} {version} "
+    with path.open() as f:
+        lines = [line.split() for line in f if line.startswith(prefix)]
+    return lines[-1][4] if lines and len(lines[-1]) > 4 else None
+
+
+def deferred_the_same_way(settings, package, version, reason):
+    if settings.worker_items is not None:
+        previous = next((item.get("last_deferral") for item in settings.worker_items
+                         if (item["package"], item["version"]) == (package, version)), None)
+    else:
+        previous = last_deferral(settings.attempts_ledger, package, version)
+    return previous == reason_digest(reason)
 
 
 # A dangling value flag keeps its current value.
@@ -929,6 +955,7 @@ def plan_issues(settings, issues, apply_run_limit):
             "footer": footer,
             "attempt": attempts,
             "attempts": matching_ledger_count(settings.attempts_ledger, package, version),
+            "last_deferral": last_deferral(settings.attempts_ledger, package, version),
         }
         since = blocked_since(settings.done_ledger, package, version)
         if since:
@@ -1131,12 +1158,15 @@ def defer_bundle(settings, issue, package, version, result, footer, observed, li
 
 
 def defer_transient(settings, issue, package, version, engine_output, footer, status_comment_failed):
-    # Dirty trees, fetch flakes, timeouts, and dependency gaps retry until ATTEMPTS hands persistent failures to a maintainer.
+    # Dirty trees, fetch flakes, timeouts, and dependency gaps retry until the same reason comes twice
+    # in a row, or ATTEMPTS runs out: either hands the failure to a maintainer.
     tries = attempt_count(settings, package, version)
-    record_ledger(settings, "attempts", package, version)
     reason = engine_abort_reason(engine_output)
-    if tries < 2:
-        missing = re.match(r"per-version deps artifact missing \(HTTP 404\): (\S+)", reason)
+    missing = re.match(r"per-version deps artifact missing \(HTTP 404\): (\S+)", reason)
+    # a bundle still being published gives the same reason every time, and a retry does fix that
+    repeated = not missing and deferred_the_same_way(settings, package, version, reason)
+    record_ledger(settings, "attempts", package, version, reason=reason)
+    if tries < 2 and not repeated:
         if missing:
             settings.waits.append({"issue": issue, "package": package, "version": version, "url": missing.group(1)})
         status_comment(
@@ -1153,13 +1183,15 @@ def defer_transient(settings, issue, package, version, engine_output, footer, st
         return f"not attempted (transient, try {tries + 1}): {reason}"
 
     record_ledger(settings, "done", package, version, "deferred-transient")
+    next_step = ("The last two failed the same way, so it needs a manual bump." if repeated
+                 else "A maintainer may need to bump it by hand.")
     # the run that hands the package to a maintainer is the one whose logs they need
     keep_evidence(settings, Path(evidence_directory_from_output(engine_output)), package, version)
     status_comment(
         issue,
         (
             f"**autobump** gave up on `{package}` → `{version}` after {tries + 1} tries: "
-            f"{short_status_reason(reason)}. A maintainer may need to bump it by hand.{run_link(settings.upstream_repo, 'log')}"
+            f"{short_status_reason(reason)}. {next_step}{run_link(settings.upstream_repo, 'log')}"
         ),
         comment=settings.comment,
         footer=footer,
