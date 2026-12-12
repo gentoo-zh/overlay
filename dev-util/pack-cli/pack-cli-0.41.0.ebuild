@@ -26,7 +26,7 @@ RDEPEND="
 	)
 "
 RDEPEND+=" !dev-util/pack-cli-bin"
-BDEPEND=">=dev-lang/go-1.26.11"
+BDEPEND=">=dev-lang/go-1.27.5"
 
 src_compile() {
 	local ldflags="-X 'github.com/buildpacks/pack/pkg/client.Version=${PV}'"
