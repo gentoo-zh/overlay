@@ -50,10 +50,6 @@ IUSE="+user +mamba"
 EPYTEST_PLUGINS=()
 distutils_enable_tests pytest
 
-PATCHES=(
-	"${FILESDIR}/conda-23.11.0-remove-tests.patch"
-)
-
 python_prepare_all() {
 	echo ${PV} > conda/.version || die
 	distutils-r1_python_prepare_all
