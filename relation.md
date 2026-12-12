@@ -1,6 +1,6 @@
 - Reponame: **`gentoo-zh`**
 
-(The last generation time: 2026-12-12 19:52:46 CST)
+(The last generation time: 2026-12-12 23:00:53 CST)
 
 ### Packages
 
@@ -766,6 +766,7 @@
  net-im/proton-meet-bin                                | 1.0.15             |            | https://proton.me/meet                                                     | Proton's official desktop application for Proton Meet
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  net-im/telegram-desktop                               | 7.4.7              |            | https://desktop.telegram.org                                               | Official desktop client for Telegram
+                                                       | 7.5.3              |            |                                                                            |
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  net-im/tencent-qq                                     | 3.2.35_p261103-r1  |            | https://im.qq.com/index/#/linux                                            | The new version of the official linux-qq
                                                        | 3.2.36_p261202-r1  |            |                                                                            |
