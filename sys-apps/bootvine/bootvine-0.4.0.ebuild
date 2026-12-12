@@ -20,7 +20,7 @@ S="${WORKDIR}/${PN}/bootvine"
 LICENSE="GPL-3+"
 # Dependent crate licenses
 LICENSE+="
-	Apache-2.0 CC0-1.0 ISC MIT Unicode-3.0 Unicode-DFS-2016 WTFPL-2 ZLIB
+	Apache-2.0 BSD CC0-1.0 ISC MIT Unicode-3.0 Unicode-DFS-2016 WTFPL-2 ZLIB
 "
 SLOT="0"
 KEYWORDS="~amd64"
@@ -47,22 +47,23 @@ src_configure() {
 src_install() {
 	cargo_src_install
 
-	local files="${S}/system-files"
+	local systemd_files="${WORKDIR}/${PN}/bootvine-systemd-link/system-files"
+	local openrc_files="${WORKDIR}/${PN}/bootvine-openrc-link/system-files"
 
 	if use systemd; then
-		systemd_dounit "${files}"/systemd/bootvine.service
-		systemd_dounit "${files}"/systemd/bootvine-shutdown.service
+		systemd_dounit "${systemd_files}"/systemd/bootvine.service
+		systemd_dounit "${systemd_files}"/systemd/bootvine-shutdown.service
 		insinto /usr/lib/systemd/system/systemd-hibernate-resume.service.d
-		doins "${files}"/systemd/systemd-hibernate-resume.service.d/bootvine.conf
+		doins "${systemd_files}"/systemd/systemd-hibernate-resume.service.d/bootvine.conf
 
 		# Dracut module for the initrd-stage display; it pulls the systemd
 		# units into the initramfs, so it is meaningless without the feature.
 		exeinto /usr/lib/dracut/modules.d/90bootvine
-		doexe "${files}"/dracut/90bootvine/module-setup.sh
+		doexe "${systemd_files}"/dracut/90bootvine/module-setup.sh
 	fi
 
 	if use openrc; then
-		doinitd "${files}"/openrc/bootvine
+		doinitd "${openrc_files}"/openrc/bootvine
 	fi
 }
 
