@@ -6,8 +6,8 @@ index 072553a..51d3d62 100644
  authors = { workspace = true }
  
  [features]
--default = ["standard", "aws-lc-rs", "dashboard"]
-+default = ["standard", "aws-lc-rs"]
+-default = ["standard", "dashboard"]
++default = ["standard"]
  standard = ["shadowsocks", "tuic", "ssh", "shadowquic", "wireguard", "tailscale", "clash-lib/zero_copy", "tproxy", "tun", "redir"]
  
  plus = ["standard", "onion"]
