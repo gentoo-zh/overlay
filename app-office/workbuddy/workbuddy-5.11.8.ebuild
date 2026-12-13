@@ -17,6 +17,10 @@ SLOT="0"
 KEYWORDS="-* ~amd64"
 RESTRICT="bindist mirror strip"
 
+# Literal $ORIGIN-relative NEEDED entries that resolve against bundled
+# libraries in the same directory; scanelf cannot expand $ORIGIN in REQUIRES.
+REQUIRES_EXCLUDE="\$ORIGIN/../lib/libpython3.13.so.1.0"
+
 RDEPEND="
 	>=app-accessibility/at-spi2-core-2.46.0
 	dev-libs/expat
@@ -76,7 +80,6 @@ QA_PREBUILT="
 	opt/WorkBuddy/resources/app.asar.unpacked/node_modules/@tencent/qimei-node/build/Release/qimei.node
 	opt/WorkBuddy/resources/app.asar.unpacked/node_modules/@tencent/tencent-docs-ai-engine/bin/linux-x64/editor_sdk
 	opt/WorkBuddy/resources/app.asar.unpacked/node_modules/koffi/build/koffi/linux_x64/koffi.node
-	opt/WorkBuddy/resources/app.asar.unpacked/node_modules/koffi/build/koffi/musl_x64/koffi.node
 	opt/WorkBuddy/resources/app.asar.unpacked/node_modules/node-pty/build/Release/pty.node
 	opt/WorkBuddy/resources/app.asar.unpacked/resources/extensions/workbuddy-baas-v2/node_modules/esbuild/bin/esbuild
 	opt/WorkBuddy/resources/app.asar.unpacked/resources/extensions/workbuddy-baas-v2/node_modules/esbuild/node_modules/@esbuild/linux-x64/bin/esbuild
@@ -93,7 +96,8 @@ QA_PREBUILT="
 	opt/WorkBuddy/resources/runtime/python/lib/python3.13/lib-dynload/_dbm.cpython-313-x86_64-linux-gnu.so
 	opt/WorkBuddy/resources/runtime/python/lib/python3.13/lib-dynload/_tkinter.cpython-313-x86_64-linux-gnu.so
 	opt/WorkBuddy/resources/runtime/python/lib/thread3.0.4/libtcl9thread3.0.4.so
-	opt/WorkBuddy/workbuddy"
+	opt/WorkBuddy/workbuddy
+"
 
 src_unpack() {
 	mkdir -p "${S}" || die
@@ -113,6 +117,11 @@ src_install() {
 	local dest="/opt/WorkBuddy"
 	dodir "${dest}"
 	cp -a "${S}/opt/WorkBuddy/." "${ED}${dest}/" || die
+
+	# Drop foreign-ABI prebuilt ELFs: this profile cannot load them and their
+	# NEEDED entries (foreign loader / libc) are unresolvable; x64 variants remain.
+	rm -f "${ED}${dest}/resources/app.asar.unpacked/node_modules/@lydell/node-pty-linux-arm64/prebuilds/linux-arm64/pty.node" || die
+	rm -f "${ED}${dest}/resources/app.asar.unpacked/node_modules/koffi/build/koffi/musl_x64/koffi.node" || die
 
 	# Electron/Chromium setuid sandbox
 	fperms 4711 "${dest}/chrome-sandbox"
