@@ -1,6 +1,6 @@
 - Reponame: **`gentoo-zh`**
 
-(The last generation time: 2026-12-14 02:54:09 CST)
+(The last generation time: 2026-12-14 03:18:57 CST)
 
 ### Packages
 
@@ -444,7 +444,7 @@
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  dev-util/hunk-bin                                     | 0.25.0             |            | https://www.hunk.dev/                                                      | Review-first terminal diff viewer for agent-authored changesets
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
- dev-util/jcode-bin                                    | 1.6.1              |            | https://github.com/1jehuang/jcode                                          | Coding agent CLI for Claude, ChatGPT and other model providers (prebuilt binary)
+ dev-util/jcode-bin                                    | 1.7.0              |            | https://github.com/1jehuang/jcode                                          | Coding agent CLI for Claude, ChatGPT and other model providers (prebuilt binary)
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  dev-util/jetbrains-toolbox                            | 3.10.0.90010       |            | https://www.jetbrains.com/toolbox-app/                                     | Manage all your JetBrains Projects and Tools
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
@@ -721,7 +721,7 @@
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  media-video/wiliwili                                  | 1.6.0-r1           |            | https://www.xfangfang.cn/wiliwili/                                         | 跨平台第三方B站客户端
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
- net-analyzer/cfspeedtest-bin                          | 2.3.1              |            | https://github.com/code-inflation/cfspeedtest                              | Unofficial CLI for speed.cloudflare.com
+ net-analyzer/cfspeedtest-bin                          | 2.3.2              |            | https://github.com/code-inflation/cfspeedtest                              | Unofficial CLI for speed.cloudflare.com
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  net-analyzer/dstp                                     | 0.4.23-r1          |            | https://github.com/ycd/dstp                                                | Run common networking tests against any site
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
