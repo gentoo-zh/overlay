@@ -7,7 +7,4 @@
 	<longdescription lang="en">
 		WorkBuddy Desktop - AI Agent Desktop Application
 	</longdescription>
-	<upstream>
-		<remote-id type="website">https://www.workbuddy.cn</remote-id>
-	</upstream>
 </pkgmetadata>
