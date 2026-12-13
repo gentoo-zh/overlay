@@ -1,0 +1,18 @@
+From: LHQDecimy <leihaoqing1112@163.com>
+Subject: [PATCH] find_qq: prefer the distribution's qq wrapper
+
+Gentoo's net-im/tencent-qq installs /usr/bin/qq, which applies the flags from
+~/.config/qq-flags.conf and optionally starts QQ inside bubblewrap.  Prefer it
+over /opt/QQ/qq, so that the wrapper is not bypassed.
+
+--- a/linuxqq-wayland-fix.in
++++ b/linuxqq-wayland-fix.in
+@@ -72,6 +72,8 @@
+         echo "$QQ_WAYLAND_FIX_QQ"
+     elif command -v linuxqq >/dev/null 2>&1; then
+         command -v linuxqq
++    elif command -v qq >/dev/null 2>&1 && [[ -x /opt/QQ/qq ]]; then
++        command -v qq
+     elif [[ -x /opt/QQ/qq ]]; then
+         echo /opt/QQ/qq
+     else
