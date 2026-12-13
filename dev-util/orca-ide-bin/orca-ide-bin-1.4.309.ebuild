@@ -68,6 +68,7 @@ QA_PREBUILT="
 	opt/${PN}/resources/node_modules/@transcribe-cpp/linux-*/lib*.so
 	opt/${PN}/resources/node_modules/node-pty/build/Release/pty.node
 	opt/${PN}/resources/orcad-template/targets/linux-*/bin/orca-provider-exec
+	opt/${PN}/resources/orcad-template/targets/linux-*/bin/orca-terminal-host
 	opt/${PN}/resources/orcad-template/targets/linux-*/node_modules/@parcel/watcher/watcher.node
 	opt/${PN}/resources/orcad-template/targets/linux-*/node_modules/node-pty/build/Release/journal-file-lock
 	opt/${PN}/resources/orcad-template/targets/linux-*/node_modules/node-pty/build/Release/pty.node
