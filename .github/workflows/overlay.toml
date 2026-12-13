@@ -3394,6 +3394,14 @@ prefix = "v"
 exclude_regex = ".*alpha.*|.*beta.*|.*rc.*"
 github_account = ["zakkaus", "gouwazi"]
 
+["x11-terms/sumie"]
+source = "github"
+github = "Zakkaus/sumie"
+use_latest_release = true
+prefix = "v"
+github_account = "zakkaus"
+deps = "rust"
+
 ["x11-terms/termius"]
 source = "jq"
 url = "https://formulae.brew.sh/api/cask/termius.json"
