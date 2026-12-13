@@ -3,19 +3,17 @@
 
 EAPI=8
 
-inherit optfeature
+inherit optfeature toolchain-funcs
 
 DESCRIPTION="Wayland fixes for the Linux QQ client (screen sharing, clipboard, screenshots)"
 HOMEPAGE="https://github.com/SHORiN-KiWATA/linuxqq-wayland-fix"
 SRC_URI="https://github.com/SHORiN-KiWATA/linuxqq-wayland-fix/archive/refs/tags/v${PV}.tar.gz -> ${P}.tar.gz"
 
-S="${WORKDIR}/${P}"
-
 LICENSE="MIT"
 SLOT="0"
-KEYWORDS="~amd64"
+KEYWORDS="~amd64 ~arm64"
 
-CDEPEND="
+COMMON_DEPEND="
 	dev-libs/glib:2
 	dev-libs/wayland
 	virtual/zlib:=
@@ -23,12 +21,12 @@ CDEPEND="
 "
 
 RDEPEND="
-	${CDEPEND}
+	${COMMON_DEPEND}
 	net-im/tencent-qq
 	x11-misc/xdg-utils
 "
 DEPEND="
-	${CDEPEND}
+	${COMMON_DEPEND}
 	media-libs/libpulse
 	media-video/pipewire
 "
@@ -42,6 +40,10 @@ PATCHES=(
 	"${FILESDIR}/0002-Makefile-respect-LDFLAGS-for-qq-screenshot-helper.patch"
 )
 
+src_configure() {
+	tc-export CC PKG_CONFIG
+}
+
 src_compile() {
 	emake VERSION="${PV}" PREFIX="${EPREFIX}/usr"
 }
@@ -54,6 +56,8 @@ src_install() {
 		PREFIX="${EPREFIX}/usr" \
 		VERSION="${PV}" \
 		install
+
+	rm -r "${ED}"/usr/share/licenses || die
 }
 
 pkg_postinst() {
