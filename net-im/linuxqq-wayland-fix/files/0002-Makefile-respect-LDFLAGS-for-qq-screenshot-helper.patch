@@ -1,0 +1,18 @@
+From: LHQDecimy <leihaoqing1112@163.com>
+Subject: [PATCH] Makefile: pass LDFLAGS when linking qq-screenshot-helper
+
+The qq-screenshot-helper link command is the only one in the Makefile
+that omits $(LDFLAGS), so Portage's QA check flags it as built without
+respecting LDFLAGS.  Pass LDFLAGS like the other link commands do.
+
+--- a/Makefile
++++ b/Makefile
+@@ -83,7 +83,7 @@
+ # KDE 截图 helper：替 QQ 调 KWin ScreenShot2（kde 模式）或 portal 截图（portal 模式）；
+ # 配套 .desktop 声明受限接口（KWin 按 exe 路径鉴权）
+ $(SHOT_HELPER): src/qq-screenshot-helper.c
+-	$(CC) $(CPPFLAGS) $(CFLAGS) -Wall -Wextra $(SS_CFLAGS) -o $@ $< $(SS_LIBS) -lz
++	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -Wall -Wextra $(SS_CFLAGS) -o $@ $< $(SS_LIBS) -lz
+ 
+ $(SHOT_HELPER_DESKTOP): $(SHOT_HELPER_DESKTOP).in
+ 	sed -e 's|@LIBEXECDIR@|$(LIBEXECDIR)|g' $< > $@

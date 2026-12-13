@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>leihaoqing1112@163.com</email>
+		<name>LHQDecimy</name>
+	</maintainer>
+	<longdescription lang="en">
+		linuxqq-wayland-fix injects LD_PRELOAD libraries into the Linux QQ
+		client to fix screen sharing, clipboard, screenshots, voice messages
+		and other issues under Wayland.
+	</longdescription>
+	<upstream>
+		<remote-id type="github">SHORiN-KiWATA/linuxqq-wayland-fix</remote-id>
+	</upstream>
+</pkgmetadata>

@@ -2448,6 +2448,13 @@ method = "GET"
 regex = 'com.alibabainc.dingtalk_(.*)_amd64.deb'
 github_account = "gouwazi"
 
+["net-im/linuxqq-wayland-fix"]
+source = "github"
+github = "SHORiN-KiWATA/linuxqq-wayland-fix"
+use_latest_release = true
+prefix = "v"
+github_account = "lhqdecimy"
+
 # live package only
 #["net-im/luoxu"]
 
