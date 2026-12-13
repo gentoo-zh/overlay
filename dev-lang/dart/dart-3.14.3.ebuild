@@ -3,7 +3,7 @@
 
 EAPI=8
 
-LLVM_COMPAT=( {20..22} )
+LLVM_COMPAT=( {20..23} )
 LLVM_OPTIONAL=1
 
 inherit unpacker ninja-utils llvm-r2 toolchain-funcs check-reqs
@@ -22,13 +22,15 @@ S="${WORKDIR}/dart-sdk-${PV}"
 LICENSE="BSD"
 SLOT="0"
 KEYWORDS="-* ~amd64"
-CHECKREQS_DISK_BUILD="15G"
 
 IUSE="clang"
 REQUIRED_USE="clang? ( ${LLVM_REQUIRED_USE} )"
 
 BDEPEND="
-	>=dev-lang/dart-bootstrap-3.14.0
+	|| (
+		dev-lang/dart
+		dev-lang/dart-bootstrap
+	)
 	dev-build/gn
 	dev-build/ninja
 	dev-vcs/git
@@ -41,8 +43,6 @@ BDEPEND="
 	)
 "
 
-QA_FLAGS_IGNORED="usr/lib/dart/bin/snapshots/.*\.snapshot"
-
 PATCHES=(
 	"${FILESDIR}/${PN}-3.10.2-fix_toolchain_prefix.patch"
 	"${FILESDIR}/${PN}-3.14.0-use_system_clang.patch"
@@ -51,6 +51,9 @@ PATCHES=(
 	"${FILESDIR}/${PN}-3.12.2-no-werror.patch"
 	"${FILESDIR}/${PN}-3.13.0-fix-gcc-linker-plugin.patch"
 )
+
+CHECKREQS_DISK_BUILD="15G"
+QA_FLAGS_IGNORED="usr/lib/dart/bin/snapshots/.*\.snapshot"
 
 pkg_setup() {
 	use clang && llvm-r2_pkg_setup
@@ -62,7 +65,13 @@ src_prepare() {
 	mkdir -pv .git/logs
 	touch .git/logs/HEAD
 
-	ln -sfv "${BROOT}"/usr/lib/dart-bootstrap tools/sdks/dart-sdk
+	if has_version -b dev-lang/dart; then
+		einfo "Build with $(best_version -b dev-lang/dart)"
+		ln -sf "${BROOT}/usr/lib/dart" tools/sdks/dart-sdk
+	else
+		einfo "Build with $(best_version -b dev-lang/dart-bootstrap)"
+		ln -sf "${BROOT}/usr/lib/dart-bootstrap" tools/sdks/dart-sdk
+	fi
 
 	# needed by tools/build.py
 	# ln -sfv /usr/bin/gn buildtools/gn
@@ -81,7 +90,6 @@ src_configure() {
 	mygnargs+=( "is_clang=$(usex clang true false)" )
 	mygnargs+=( 'is_debug=false' )
 	mygnargs+=( 'is_release=true' )
-	mygnargs+=( 'dart_platform_sdk=false' )
 	mygnargs+=( 'verify_sdk_hash=false' )
 	# Install the unstripped binaries and leave stripping to Portage.
 	mygnargs+=( 'stripped_binary_prefix=""' )
