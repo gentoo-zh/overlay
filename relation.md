@@ -1,6 +1,6 @@
 - Reponame: **`gentoo-zh`**
 
-(The last generation time: 2026-12-12 23:13:24 CST)
+(The last generation time: 2026-12-13 16:46:39 CST)
 
 ### Packages
 
@@ -757,6 +757,15 @@
                                                        | 9.0.0.261201001    |            |                                                                            |
    dev-util/execstack                                  | 0_pre20130503-r1   | BD         | https://people.redhat.com/jakub/prelink/                                   | set the executable stack flag of ELF binaries and libraries
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
+ net-im/linuxqq-wayland-fix                            | 0.2.32             |            | https://github.com/SHORiN-KiWATA/linuxqq-wayland-fix                       | Wayland fixes for the Linux QQ client (screen sharing, clipboard, screenshots)
+                                                       | 9999               |            |                                                                            |
+   net-im/tencent-qq                                   | 3.2.35_p261103-r1  | RD         | https://im.qq.com/index/#/linux                                            | The new version of the official linux-qq
+                                                       | 3.2.36_p261202-r1  |            |                                                                            |
+     virtual/loong-ow-compat                           | 0                  | RD         |                                                                            | Virtual for LoongArch old-world compatibility
+       app-emulation/liblol                            | 0.1.10             | RD         | https://liblol.aosc.io                                                     | LoongArch old-world ABI compatibility layer from AOSC OS
+                                                       | 0.1.12             |            |                                                                            |
+     x11-misc/flatpak-xdg-utils                        | 1.0.6              | RD         | https://github.com/flatpak/flatpak-xdg-utils                               | Utilities for containerized apps to launch programs outside the container
+-------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  net-im/luoxu                                          | 9999               |            | https://github.com/lilydjwg/luoxu                                          | A Telegram userbot to index Chinese and Japanese group contents
    acct-group/luoxu                                    | 0                  | RD         |                                                                            | Group for net-im/luoxu
    acct-user/luoxu                                     | 0                  | RD         |                                                                            | User for net-im/luoxu
@@ -767,13 +776,6 @@
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  net-im/telegram-desktop                               | 7.4.7              |            | https://desktop.telegram.org                                               | Official desktop client for Telegram
                                                        | 7.5.3              |            |                                                                            |
--------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
- net-im/tencent-qq                                     | 3.2.35_p261103-r1  |            | https://im.qq.com/index/#/linux                                            | The new version of the official linux-qq
-                                                       | 3.2.36_p261202-r1  |            |                                                                            |
-   virtual/loong-ow-compat                             | 0                  | RD         |                                                                            | Virtual for LoongArch old-world compatibility
-     app-emulation/liblol                              | 0.1.10             | RD         | https://liblol.aosc.io                                                     | LoongArch old-world ABI compatibility layer from AOSC OS
-                                                       | 0.1.12             |            |                                                                            |
-   x11-misc/flatpak-xdg-utils                          | 1.0.6              | RD         | https://github.com/flatpak/flatpak-xdg-utils                               | Utilities for containerized apps to launch programs outside the container
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  net-im/vesktop-bin                                    | 1.7.2              |            | https://github.com/Vencord/Vesktop                                         | Discord Desktop with Vencord preinstalled
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
