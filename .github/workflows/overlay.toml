@@ -2434,6 +2434,13 @@ github = "natesales/q"
 use_latest_tag = true
 prefix = "v"
 
+["net-im/64gram-bin"]
+source = "github"
+github = "TDesktop-x64/tdesktop"
+use_latest_release = true
+prefix = "v"
+github_account = "zakkaus"
+
 ["net-im/ayugram-desktop"]
 source = "github"
 github = "AyuGram/AyuGramDesktop"
