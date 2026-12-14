@@ -1,6 +1,6 @@
 - Reponame: **`gentoo-zh`**
 
-(The last generation time: 2026-12-14 08:51:08 CST)
+(The last generation time: 2026-12-14 11:09:40 CST)
 
 ### Packages
 
@@ -749,6 +749,8 @@
  net-dns/dnsmasq-china-list                            | 9999               |            | https://github.com/felixonmars/dnsmasq-china-list                          | Chinese-specific configuration to improve your favorite DNS server
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  net-dns/q                                             | 0.19.12            |            | https://github.com/natesales/q                                             | A tiny command line DNS client with support for UDP, TCP, DoT, DoH, DoQ and ODoH
+-------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
+ net-im/64gram-bin                                     | 1.2.16             |            | https://github.com/TDesktop-x64/tdesktop                                   | Unofficial Telegram Desktop client with extra features (binary package)
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  net-im/ayugram-desktop                                | 7.2.9              |            | https://github.com/AyuGram/AyuGramDesktop                                  | Desktop Telegram client with good customization and Ghost mode
                                                        | 9999               |            |                                                                            |
