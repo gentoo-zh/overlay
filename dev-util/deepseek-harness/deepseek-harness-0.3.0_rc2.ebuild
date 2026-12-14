@@ -18,12 +18,13 @@ SRC_URI="
 # The vendored node_modules only carries the linux-x64 native packages;
 # fetch their arm64 counterparts from the npm registry.
 ARM64_PACKAGES=(
+	@deepseek-ai/libreoffice-kit-linux-arm64-glibc:0.2.4
 	@deepseek-ai/node-addon-system-linux-arm64:0.1.2
 	@img/sharp-libvips-linux-arm64:1.3.4
 	@img/sharp-linux-arm64:0.35.5
 	@koromix/koffi-linux-arm64:3.1.1
 	@vscode/ripgrep-linux-arm64:1.18.0
-	node-addon-require-builtin-linux-arm64-gnu:0.1.9
+	node-addon-require-builtin-linux-arm64-gnu:0.1.10
 	sherpa-onnx-linux-arm64:1.13.8
 )
 for _p in "${ARM64_PACKAGES[@]}"; do
@@ -41,7 +42,7 @@ unset _p _n _v _f
 
 S="${WORKDIR}/package"
 
-LICENSE="MIT"
+LICENSE="MIT MPL-2.0"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64"
 RESTRICT="strip"
@@ -52,7 +53,15 @@ QA_PREBUILT="
 	usr/lib64/node_modules/@deepseek-ai/dsh/node_modules/*
 "
 
-RDEPEND=">=net-libs/nodejs-24.9"
+RDEPEND="
+	virtual/zlib:0/1
+	|| (
+		>=net-libs/nodejs-26.13.1
+		( >=net-libs/nodejs-24.22.3 <net-libs/nodejs-25 )
+	)
+"
+
+BDEPEND="dev-util/patchelf"
 
 src_unpack() {
 	unpack ${PN}-${MY_PV}.tgz ${PN}-${MY_PV}-node_modules.tar.xz
@@ -75,6 +84,10 @@ src_prepare() {
 	default
 	local arch=x64 other=arm64
 	use arm64 && { arch=arm64; other=x64; }
+	# sherpa-onnx ships its libraries alongside the addon.
+	patchelf --set-rpath '$ORIGIN' \
+		"node_modules/sherpa-onnx-linux-${arch}/sherpa-onnx.node" || die
+
 	# Keep only the node-pty prebuilds for this arch.
 	rm -rf "${S}"/node_modules/node-pty/prebuilds/win32-* \
 		"${S}"/node_modules/node-pty/prebuilds/darwin-* \
@@ -99,10 +112,12 @@ src_install() {
 
 	fperms +x "${install_dir}/lib/bin.js"
 
-	if use amd64; then
-		fperms +x "${install_dir}/node_modules/@vscode/ripgrep-linux-x64/bin/rg"
-		fperms +x "${install_dir}/node_modules/@deepseek-ai/node-addon-system-linux-x64/bin/landlock-run"
-	fi
+	local arch=x64
+	use arm64 && arch=arm64
+	local modules="${install_dir}/node_modules"
+	fperms +x "${modules}/@vscode/ripgrep-linux-${arch}/bin/rg" \
+		"${modules}/@deepseek-ai/node-addon-system-linux-${arch}/bin/landlock-run" \
+		"${modules}/@deepseek-ai/libreoffice-kit-linux-${arch}-glibc/bin/dsoffice"
 
 	dosym -r "${install_dir}/lib/bin.js" /usr/bin/dsh
 }
