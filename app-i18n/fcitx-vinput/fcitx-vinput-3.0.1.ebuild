@@ -5,20 +5,21 @@ EAPI=8
 
 inherit cmake udev xdg
 
-# Upstream project (and thus the release tarball and install path) is named
-# fcitx5-vinput; the package is fcitx-vinput to match the other fcitx addons.
-MY_PN="fcitx5-vinput"
+# Upstream renamed the project to vinput in 3.0 (the source tarball, project
+# name and install paths follow); the package stays fcitx-vinput to match the
+# other fcitx addons.
+MY_PN="vinput"
 MY_P="${MY_PN}-${PV}"
 
 # Prebuilt sherpa-onnx runtime shared libraries bundled by upstream. The
 # project links against these and installs them privately under
-# /usr/lib*/fcitx5-vinput. Keep in sync with scripts/sherpa-onnx-vars.sh.
+# /usr/lib*/vinput. Keep in sync with scripts/sherpa-onnx-vars.sh.
 SHERPA_PV=2.0.3
 
 DESCRIPTION="Voice input addon for Fcitx5 with local sherpa-onnx ASR and LLM postprocess"
-HOMEPAGE="https://github.com/fcitx5-vinput/fcitx5-vinput"
+HOMEPAGE="https://github.com/vinput-universe/vinput"
 SRC_URI="
-	https://github.com/fcitx5-vinput/${MY_PN}/releases/download/v${PV}/${MY_P}.tar.gz
+	https://github.com/vinput-universe/${MY_PN}/releases/download/v${PV}/${MY_P}.tar.gz
 	https://github.com/k2-fsa/sherpa-onnx/releases/download/v${SHERPA_PV}/sherpa-onnx-v${SHERPA_PV}-linux-x64-shared-no-tts.tar.bz2
 	arm64? (
 		https://github.com/k2-fsa/sherpa-onnx/releases/download/v${SHERPA_PV}/sherpa-onnx-v${SHERPA_PV}-linux-aarch64-shared-cpu.tar.bz2
@@ -26,7 +27,7 @@ SRC_URI="
 "
 S="${WORKDIR}/${MY_P}"
 
-# fcitx5-vinput: GPL-3; bundled sherpa-onnx: Apache-2.0; bundled onnxruntime
+# vinput: GPL-3; bundled sherpa-onnx: Apache-2.0; bundled onnxruntime
 # and the silero VAD model (data/vad/silero_vad.onnx): MIT.
 # Header-only libraries vendored in 3rdparty/: CLI11 (BSD), readerwriterqueue
 # (BSD-2, ZLIB), scope-lite (Boost-1.0), tl-expected (CC0-1.0), the rest MIT.
@@ -36,7 +37,7 @@ KEYWORDS="~amd64 ~arm64"
 IUSE="systemd test"
 
 # Bundled prebuilt sherpa-onnx/onnxruntime shared libraries.
-QA_PREBUILT="usr/lib*/fcitx5-vinput/*"
+QA_PREBUILT="usr/lib*/vinput/*"
 RESTRICT="strip !test? ( test )"
 
 # The daemon needs sd-bus. Build it against libsystemd on systemd systems
@@ -60,7 +61,7 @@ BDEPEND="
 "
 
 PATCHES=(
-	"${FILESDIR}"/${PN}-2.5.0-sdbus-provider.patch
+	"${FILESDIR}"/${PN}-3.0.1-sdbus-provider.patch
 )
 
 src_prepare() {
