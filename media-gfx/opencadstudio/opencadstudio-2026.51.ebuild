@@ -5,13 +5,13 @@ EAPI=8
 
 RUST_MIN_VER="1.99.0"
 
-BIM_DRAWING_CRATES="https://github.com/OpenAEC-Foundation/open-bim-drawing;ebd7900cfc43a042a75a3447d309b2c12f3a895a;open-bim-drawing-%commit%/crates"
-ICED_COMMIT="e93fabf5630df105f1ed6a33af2d6c59ac18af4b"
+BIM_DRAWING_CRATES="https://github.com/OpenAEC-Foundation/open-bim-drawing;0d2fc6999b4a003f6f028332c9f51f77e48f4e61;open-bim-drawing-%commit%/crates"
+ICED_COMMIT="0f01b1598037c2b92c48d7f2da952728222640ce"
 SOLIDCORE_CRATES="https://github.com/tangency-labs/solidcore;f607981467a73a0d2858946322e35db7d9c547e5;solidcore-%commit%/crates"
-WINIT_GIT="https://github.com/iced-rs/winit;05b8ff17a06562f0a10bb46e6eaacbe2a95cb5ed"
+WINIT_GIT="https://github.com/HakanSeven12/winit;de4ce85bb064fe7aa471134a60d9375b6fd39b0c"
 
 declare -A GIT_CRATES=(
-	[acadrust]="https://github.com/hakanaktt/acadrust;a5276862ad93bd522ed52679bb3f2974e3b2985b"
+	[acadrust]="https://github.com/hakanaktt/acadrust;5dc5c6c06044574681f76afb4304b209883e667b"
 	[bim-drawing]="${BIM_DRAWING_CRATES}/bim-drawing"
 	[bim-drawing-ifc]="${BIM_DRAWING_CRATES}/bim-drawing-ifc"
 	[cad-values]="${SOLIDCORE_CRATES}/cad-values"
@@ -19,7 +19,7 @@ declare -A GIT_CRATES=(
 	[dpi]="${WINIT_GIT};winit-%commit%/dpi"
 	[iced_aw]="https://github.com/HakanSeven12/iced_aw;cf24e6498265ed6a5f91a8c5b0c92734c0c4c925"
 	[ifccad]="https://github.com/OpenAEC-Foundation/ifccad;d9bc5b2da2d48d587d351cdb2575fdb71ba28610"
-	[opencaddocument]="https://github.com/HakanSeven12/opencaddocument;2b9c8db176d2c5145f3eebc1358a75ab90df0cd1"
+	[opencaddocument]="https://github.com/HakanSeven12/opencaddocument;def3ebf3ee8da55578233f18ef2c4e818d7124f6"
 	[opencadgraph]="https://github.com/HakanSeven12/opencadgraph;5e4dc20c50d1280bed312598fb757ecf71513b54"
 	[solidcore]="${SOLIDCORE_CRATES}/solidcore"
 	[solidcore-convert]="${SOLIDCORE_CRATES}/solidcore-convert"
@@ -38,7 +38,7 @@ HOMEPAGE="https://github.com/HakanSeven12/OpenCADStudio"
 SRC_URI="
 	https://github.com/HakanSeven12/OpenCADStudio/archive/refs/tags/v${PV}.tar.gz -> ${P}.gh.tar.gz
 	https://github.com/HakanSeven12/iced/archive/${ICED_COMMIT}.tar.gz -> iced-${ICED_COMMIT}.gh.tar.gz
-	https://github.com/tbiorgm/gentoo-deps/releases/download/${P}/${P}-crates.tar.xz
+	https://github.com/gentoo-zh/gentoo-deps/releases/download/${P}/${P}-crates.tar.xz
 	${CARGO_CRATE_URIS}
 "
 S="${WORKDIR}/OpenCADStudio-${PV}"
@@ -87,18 +87,18 @@ BDEPEND="
 	)
 "
 
-QA_FLAGS_IGNORED="usr/bin/OpenCADStudio"
-
 PATCHES=( "${FILESDIR}/${PN}-plugin-abi-lockfile.patch" )
 
 src_prepare() {
 	default
 
-	# Point upstream's two Cargo patch tables at the unpacked iced fork.
+	# Point upstream's Cargo patch tables at the unpacked iced and winit forks.
 	local iced="${WORKDIR}/iced-${ICED_COMMIT}"
+	local winit="${WORKDIR}/winit-${WINIT_GIT#*;}"
 	sed -E -i \
 		-e "s@^iced = .*${ICED_COMMIT}.*@iced = { path = \"${iced}\" }@" \
 		-e "s@^iced_([a-z_]+) = .*${ICED_COMMIT}.*@iced_\\1 = { path = \"${iced}/\\1\" }@" \
+		-e "s@^winit = .*${WINIT_GIT#*;}.*@winit = { path = \"${winit}\" }@" \
 		Cargo.toml || die
 
 	# Cargo uses local paths, but the plugin ABI fingerprint needs the upstream Git source.

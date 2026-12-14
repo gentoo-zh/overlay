@@ -54,8 +54,6 @@ BDEPEND="
 	)
 "
 
-QA_FLAGS_IGNORED="usr/bin/OpenCADStudio"
-
 src_unpack() {
 	git-r3_src_unpack
 	cd "${S}" || die
