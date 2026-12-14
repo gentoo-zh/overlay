@@ -6,7 +6,7 @@ ETYPE="sources"
 K_WANT_GENPATCHES="base extras"
 K_SECURITY_UNSUPPORTED="1"
 CJKTTY_PV="6.18.63"
-K_GENPATCHES_VER="74"
+K_GENPATCHES_VER="77"
 
 inherit kernel-2 cjktty
 detect_version
