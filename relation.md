@@ -1,6 +1,6 @@
 - Reponame: **`gentoo-zh`**
 
-(The last generation time: 2026-12-15 04:28:31 CST)
+(The last generation time: 2026-12-15 04:30:40 CST)
 
 ### Packages
 
@@ -1065,15 +1065,7 @@
                                                        | 7.3.6              |            |                                                                            |
                                                        | 7.3.7              |            |                                                                            |
                                                        | 7.3.8              |            |                                                                            |
-   sys-kernel/xanmod-sources                           | 7.2.13             | RD         | https://xanmod.org                                                         | Full XanMod source, including the Gentoo patchset, cjktty and other patches
-                                                       | 7.2.14             |            |                                                                            |
-                                                       | 7.3.1              |            |                                                                            |
-                                                       | 7.3.3              |            |                                                                            |
-                                                       | 7.3.4              |            |                                                                            |
-                                                       | 7.3.5              |            |                                                                            |
-                                                       | 7.3.6              |            |                                                                            |
-                                                       | 7.3.7              |            |                                                                            |
-                                                       | 7.3.8              |            |                                                                            |
+   sys-kernel/xanmod-sources                           | 7.3.8              | RD         | https://xanmod.org                                                         | Full XanMod source, including the Gentoo patchset, cjktty and other patches
                                                        | 7.3.9              |            |                                                                            |
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  virtual/v2ray-domain-list-community                   | 0                  |            |                                                                            | Virtual for v2ray-domain-list-community
