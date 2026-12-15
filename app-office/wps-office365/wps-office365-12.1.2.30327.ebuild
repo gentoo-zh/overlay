@@ -13,9 +13,9 @@ DESCRIPTION="WPS Office (WPS 365 edition), the Chinese office productivity suite
 HOMEPAGE="https://www.wps.cn/product/wpslinux/"
 
 SRC_URI="
-	amd64? ( https://pubwps-wps365-obs.wpscdn.cn/download/Linux/${MY_PV}/wps-office_${PV}.AK.preread.sw.365_807309_amd64.deb -> ${PN}_${PV}_amd64.deb )
-	arm64? ( https://pubwps-wps365-obs.wpscdn.cn/download/Linux/${MY_PV}/wps-office_${PV}.AK.preread.sw.365_807310_arm64.deb -> ${PN}_${PV}_arm64.deb )
-	loong? ( https://pubwps-wps365-obs.wpscdn.cn/download/Linux/${MY_PV}/wps-office_${PV}.AK.preread.sw.365_807316_loongarch64.deb -> ${PN}_${PV}_loongarch64.deb )
+	amd64? ( https://pubwps-wps365-obs.wpscdn.cn/download/Linux/${MY_PV}/wps-office_${PV}.AK.preread.sw.365_873354_amd64.deb -> ${PN}_${PV}_amd64.deb )
+	arm64? ( https://pubwps-wps365-obs.wpscdn.cn/download/Linux/${MY_PV}/wps-office_${PV}.AK.preread.sw.365_873366_arm64.deb -> ${PN}_${PV}_arm64.deb )
+	loong? ( https://pubwps-wps365-obs.wpscdn.cn/download/Linux/${MY_PV}/wps-office_${PV}.AK.preread.sw.365_873339_loongarch64.deb -> ${PN}_${PV}_loongarch64.deb )
 "
 
 S="${WORKDIR}"
