@@ -1,6 +1,17 @@
+From: Gentoo CachyOS overlay
+Subject: [PATCH] rebase hardened patchset on Linux 7.3.8
+
+genpatches 1510_fs-enable-link-security-restrictions-by-default.patch already
+sets the fs.protected_* sysctls, so the hardened patch's fs/namei.c hunk no
+longer matches the tree it applies to. Keep the hardened intent (fifos and
+regular raise to 2) and fold in genpatches' existing symlinks/hardlinks
+defaults, which are identical to the hardened values.
+Upstream: kernel-patches@60397cf2e2c4ea91f97213d9afaa78f9d76c5505/7.3/misc/0001-hardened.patch
+Apply to a copy of the pinned upstream patch, not the kernel tree.
+
 --- a/hardened.patch
 +++ b/hardened.patch
-@@ -712,10 +712,10 @@
+@@ -710,10 +710,10 @@
   		path_put(&last->link);
   }
   

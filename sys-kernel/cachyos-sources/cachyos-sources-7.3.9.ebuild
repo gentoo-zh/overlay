@@ -8,13 +8,13 @@ EXTRAVERSION="-cachyos"
 K_NOSETEXTRAVERSION="1"
 
 # Pin patch and config inputs so Manifest checks cover exact upstream bytes.
-CACHYOS_PATCHES_COMMIT="333b9269015584d1b31f75af9e23d838d7b3d0fe"
-CACHYOS_CONFIGS_COMMIT="4a8d2ec8509d0da7d5fd5293f42251ea99d5ea3c"
+CACHYOS_PATCHES_COMMIT="8b1a1999cac379873bd087c607e10c2bff203ff0"
+CACHYOS_CONFIGS_COMMIT="d3958a095d3f47300935d96ec5dab6f5f39bdefc"
 CACHYOS_PR="$(( ${PR#r} + 1 ))"
 
 # Genpatches support - apply base and extras patches on top of CachyOS tarball
 K_WANT_GENPATCHES="base extras"
-K_GENPATCHES_VER="12"
+K_GENPATCHES_VER="11"
 
 # Exclude kernel version upgrade patches (10xx_linux-*.patch)
 # CachyOS tarball already includes the latest point release
@@ -26,8 +26,8 @@ UNIPATCH_EXCLUDE="10 2700"
 K_NO_VERSION_CHECK="1"
 K_SECURITY_UNSUPPORTED="1"
 
-ZFS_COMMIT="71a9f9578616a90c3c14bb59629fb4d31bfd68d1"
-CJKTTY_PV="7.2"
+ZFS_COMMIT="ee9e4c47d2e1693b5c74ddceda8b528be3870b73"
+CJKTTY_PV="7.3.4"
 CKV="$(ver_cut 1-3)"
 CACHYOS_SERIES="$(ver_cut 1-2)"
 CACHYOS_PATCH_URI="https://github.com/CachyOS/kernel-patches/raw/${CACHYOS_PATCHES_COMMIT}/${CACHYOS_SERIES}"
@@ -73,8 +73,8 @@ SRC_URI+="
 			-> ${CACHYOS_PATCH_PREFIX}-prjc.patch
 	)
 	muqss? (
-		${CACHYOS_PATCH_URI}/sched/0001-muqss-cachy.patch
-			-> ${CACHYOS_PATCH_PREFIX}-muqss.patch
+		https://github.com/ckolivas/linux/commit/4ceaa4d07af63d9d495f4cbb570547feb39d1236.patch
+			-> linux-ck-4ceaa4d07af63d9d495f4cbb570547feb39d1236-muqss.patch
 	)
 	rt? (
 		${CACHYOS_PATCH_URI}/misc/0001-rt-i915.patch
@@ -95,8 +95,6 @@ SRC_URI+="
 			-> ${CACHYOS_CONFIG_PREFIX}-hardened-config
 	)
 	deckify? (
-		${CACHYOS_PATCH_URI}/sched/0001-bore-cachy.patch
-			-> ${CACHYOS_PATCH_PREFIX}-bore.patch
 		${CACHYOS_PATCH_URI}/misc/0001-acpi-call.patch
 			-> ${CACHYOS_PATCH_PREFIX}-acpi-call.patch
 		${CACHYOS_PATCH_URI}/misc/0001-handheld.patch
@@ -107,7 +105,7 @@ SRC_URI+="
 	${CACHYOS_PATCH_URI}/misc/dkms-clang.patch
 		-> ${CACHYOS_PATCH_PREFIX}-dkms-clang.patch
 	aufs? (
-		${CACHYOS_PATCH_URI}/misc/0001-aufs-7.2-merge-v20260914.patch
+		${CACHYOS_PATCH_URI}/misc/0001-aufs-7.3-merge-v20260914.patch
 			-> ${CACHYOS_PATCH_PREFIX}-aufs.patch
 	)
 	kernel-builtin-zfs? (
@@ -119,8 +117,8 @@ SRC_URI+="
 LICENSE+=" kernel-builtin-zfs? ( BSD-2 CDDL GPL-3 MIT )"
 KEYWORDS="~amd64"
 IUSE+="
-	+bore bmq pds muqss rt rt-bore eevdf
-	server deckify aufs kcfi cachyos-hardened cjk
+	+bore bmq pds muqss cachyos-hardened rt rt-bore eevdf
+	server deckify aufs kcfi +rust cjk
 	+autofdo +propeller
 	+llvm-lto-thin llvm-lto-full llvm-lto-thin-dist llvm-lto-none
 	kernel-builtin-zfs
@@ -132,20 +130,11 @@ IUSE+="
 	+mnative mzen4
 "
 
-# Scheduler patch compatibility for 7.2.11:
-# - PRJC-LFBMQ has no 7.2 patch family
-# - bare BORE targets vanilla fair.c, not CachyOS's POC/scheduler preimage
-# - bore-cachy needs the 7.2.10 task_ipi_mask rebase (unchanged by 7.2.11);
-#   genpatches-7.2-12 applies it at fuzz 0.
-# - PRJC needs the cpuset preimage rollback, the 7.2.9 context rebase, the
-#   7.2.11 comment rebase and the futex helpers.
-# - hardened: fs/namei.c hunk collides with genpatches-12's sysctl
-#   defaults; the 7.2.10 rebase patch rewrites it unchanged in 7.2.11.
-# - deckify uses the official handheld update at patch pin 333b9269.
-# - MuQSS uses the existing 7.2.10 comment rebase without PRJC cpuset rollback.
+# PRJC-LFBMQ has no 7.3 patch family
+# The hardened variant pins LTO_NONE in its upstream config.
 REQUIRED_USE+="
-	^^ ( bore bmq pds muqss rt rt-bore eevdf cachyos-hardened )
-	deckify? ( bore )
+	^^ ( bore bmq pds muqss cachyos-hardened rt rt-bore eevdf )
+	cachyos-hardened? ( llvm-lto-none )
 	propeller? ( !llvm-lto-full !llvm-lto-none )
 	autofdo? ( || ( llvm-lto-thin llvm-lto-full llvm-lto-thin-dist ) )
 	kernel-builtin-zfs? ( !kcfi )
@@ -159,7 +148,12 @@ REQUIRED_USE+="
 "
 
 RDEPEND+="
-	dev-util/pahole
+	rust? (
+		>=dev-util/bindgen-0.72.1
+		|| ( >=dev-lang/rust-bin-1.85.0[rust-src] >=dev-lang/rust-1.85.0[rust-src] )
+	)
+	llvm-lto-none? ( dev-util/pahole )
+	!llvm-lto-none? ( dev-util/pahole-cachyos )
 	autofdo? ( dev-util/perf[libpfm] )
 	!llvm-lto-none? (
 		llvm-core/clang
@@ -188,13 +182,7 @@ RDEPEND+="
 _set_hztick_rate() {
 	local hertz=$1
 
-	if use muqss; then
-		scripts/config \
-			-d HZ_100_NODEF -d HZ_250_NODEF -d HZ_300_NODEF \
-			-d HZ_500_NODEF -d HZ_600_NODEF -d HZ_750_NODEF \
-			-d HZ_1000_NODEF -e "HZ_${hertz}_NODEF" \
-			--set-val HZ "${hertz}" || die
-	elif [[ ${hertz} == 300 ]]; then
+	if [[ ${hertz} == 300 ]]; then
 		scripts/config -e HZ_300 --set-val HZ 300 || die
 	else
 		scripts/config -d HZ_300 -e "HZ_${hertz}" --set-val HZ "${hertz}" || die
@@ -240,39 +228,32 @@ src_prepare() {
 	# https://github.com/Szowisz/CachyOS-kernels/issues/35
 	eapply "${FILESDIR}/6.19.0/misc/0002-fix-autofdo-propeller-lto-thin-dist.patch"
 
-	if use bore || use rt-bore || use deckify || use cachyos-hardened; then
-		cp "${patches_prefix}-bore.patch" "${T}/bore.patch" || die
-		eapply --fuzz=0 -d "${T}" -- "${FILESDIR}/cachyos-sources-7.2.10-bore-rebase.patch"
-		eapply --fuzz=0 -- "${T}/bore.patch"
+	# Point the kernel build at dev-util/pahole-cachyos (merged-CU
+	# --lang_exclude fixes for Rust + LTO + BTF).
+	eapply "${FILESDIR}/cachyos-sources-pahole-cachyos.patch"
+
+	if use bore || use rt-bore || use cachyos-hardened; then
+		eapply --fuzz=0 -- "${patches_prefix}-bore.patch"
 	elif use muqss; then
-		cp "${patches_prefix}-muqss.patch" "${T}/scheduler.patch" || die
-		eapply --fuzz=0 -d "${T}" -- "${FILESDIR}/cachyos-sources-7.2.10-muqss-comment-rebase.patch"
+		cp "${DISTDIR}/linux-ck-4ceaa4d07af63d9d495f4cbb570547feb39d1236-muqss.patch" "${T}/scheduler.patch" || die
+		eapply --fuzz=0 -d "${T}" -- "${FILESDIR}/cachyos-sources-7.3.0-muqss-rebase.patch"
 		eapply --fuzz=0 -- "${T}/scheduler.patch"
 	elif use bmq || use pds; then
-		eapply "${FILESDIR}/cachyos-sources-7.2.3-revert-empty-cpuset-floor.patch"
-		cp "${patches_prefix}-prjc.patch" "${T}/prjc.patch" || die
-		eapply --fuzz=0 -d "${T}" -- "${FILESDIR}/cachyos-sources-7.2.9-prjc-rebase.patch"
-		mv "${T}/prjc.patch" "${T}/scheduler.patch" || die
-		eapply --fuzz=0 -d "${T}" -- "${FILESDIR}/cachyos-sources-7.2.11-prjc-comment-rebase.patch"
-		eapply --fuzz=0 -- "${T}/scheduler.patch"
-		eapply --fuzz=0 -- "${FILESDIR}/cachyos-sources-prjc-futex-schedule.patch"
-	fi
-
-	if use cachyos-hardened; then
-		# hardened: fs/namei.c hunk collides with genpatches-12's sysctl
-		# defaults; rebase the patch file, then apply at fuzz 0.
-		cp "${patches_prefix}-hardened.patch" "${T}/hardened.patch" || die
-		eapply --fuzz=0 -d "${T}" -- "${FILESDIR}/cachyos-sources-7.2.10-hardened-rebase.patch"
-		eapply --fuzz=0 -- "${T}/hardened.patch"
+		eapply --fuzz=0 -- "${patches_prefix}-prjc.patch"
 	fi
 
 	if use rt || use rt-bore; then
 		eapply "${patches_prefix}-rt-i915.patch"
 	fi
 
+	if use cachyos-hardened; then
+		cp "${patches_prefix}-hardened.patch" "${T}/hardened.patch" || die
+		eapply --fuzz=0 -d "${T}" -- "${FILESDIR}/cachyos-sources-7.3.8-hardened-rebase.patch"
+		eapply --fuzz=0 -- "${T}/hardened.patch"
+	fi
+
 	if use deckify; then
 		eapply "${patches_prefix}-acpi-call.patch"
-
 		eapply --fuzz=0 -- "${patches_prefix}-handheld.patch"
 	fi
 
@@ -319,13 +300,12 @@ src_prepare() {
 	elif use pds; then
 		scripts/config -e SCHED_ALT -d SCHED_BMQ -e SCHED_PDS || die
 	elif use muqss; then
-		scripts/config -e SCHED_MUQSS -e MUQSS_IOTIME || die
+		# POC is included by fair.c, which MuQSS does not build.
+		scripts/config -e SCHED_MUQSS -d SCHED_POC_SELECTOR || die
 	elif use rt; then
 		scripts/config -e PREEMPT_RT || die
 	elif use rt-bore; then
 		scripts/config -e SCHED_BORE -e PREEMPT_RT || die
-	elif use eevdf; then
-		scripts/config -e SCHED_POC_SELECTOR || die
 	fi
 
 	if use deckify; then
@@ -360,7 +340,7 @@ src_prepare() {
 		scripts/config -e CFI -e CFI_AUTO_DEFAULT || die
 	else
 		# https://github.com/openzfs/zfs/issues/15911
-		scripts/config -d CFI -d CFI_CLANG -e CFI_PERMISSIVE || die
+		scripts/config -d CFI -e CFI_PERMISSIVE || die
 	fi
 
 	### Select LLVM level
@@ -378,10 +358,17 @@ src_prepare() {
 			-e LTO_NONE || die
 	fi
 
-	if use llvm-lto-none; then
+	if use rust; then
 		scripts/config --set-str DRM_PANIC_SCREEN qr_code -e DRM_PANIC_SCREEN_QR_CODE \
 			--set-str DRM_PANIC_SCREEN_QR_CODE_URL "https://panic.archlinux.org/panic_report#" \
 			--set-val DRM_PANIC_SCREEN_QR_VERSION 40 || die
+	else
+		# Upstream hardened ships without Binder; the main config uses the Rust
+		# Binder, so fall back to the C implementation only there.
+		scripts/config -d RUST -d ANDROID_BINDER_IPC_RUST || die
+		if ! use cachyos-hardened; then
+			scripts/config -e ANDROID_BINDER_IPC -e ANDROID_BINDERFS || die
+		fi
 	fi
 
 	if use hz-ticks-100; then
@@ -406,46 +393,20 @@ src_prepare() {
 		scripts/config -d CPU_FREQ_DEFAULT_GOV_SCHEDUTIL -e CPU_FREQ_DEFAULT_GOV_PERFORMANCE || die
 	fi
 
-	if use muqss; then
-		if use tickrate-periodic; then
-			scripts/config \
-				-e HZ_PERIODIC_NODEF -d NO_HZ_IDLE_NODEF -d NO_HZ_FULL_NODEF \
-				-d NO_HZ_IDLE -d NO_HZ_FULL -d NO_HZ -d NO_HZ_COMMON \
-				-e HZ_PERIODIC || die
-		elif use tickrate-idle; then
-			scripts/config \
-				-d HZ_PERIODIC_NODEF -e NO_HZ_IDLE_NODEF -d NO_HZ_FULL_NODEF \
-				-d HZ_PERIODIC -d NO_HZ_FULL -e NO_HZ_IDLE -e NO_HZ -e NO_HZ_COMMON || die
-		elif use tickrate-full; then
-			scripts/config \
-				-d HZ_PERIODIC_NODEF -d NO_HZ_IDLE_NODEF -e NO_HZ_FULL_NODEF \
-				-d HZ_PERIODIC -d NO_HZ_IDLE -d CONTEXT_TRACKING_FORCE \
-				-e NO_HZ_FULL -e NO_HZ -e NO_HZ_COMMON -e CONTEXT_TRACKING || die
-		fi
-	elif use tickrate-periodic; then
+	if use tickrate-periodic; then
 		scripts/config -d NO_HZ_IDLE -d NO_HZ_FULL -d NO_HZ -d NO_HZ_COMMON -e HZ_PERIODIC || die
 	elif use tickrate-idle; then
 		scripts/config -d HZ_PERIODIC -d NO_HZ_FULL -e NO_HZ_IDLE -e NO_HZ -e NO_HZ_COMMON || die
 	elif use tickrate-full; then
 		scripts/config \
 			-d HZ_PERIODIC -d NO_HZ_IDLE -d CONTEXT_TRACKING_FORCE \
-			-e NO_HZ_FULL_NODEF -e NO_HZ_FULL -e NO_HZ -e NO_HZ_COMMON \
+			-e NO_HZ_FULL -e NO_HZ -e NO_HZ_COMMON \
 			-e CONTEXT_TRACKING || die
 	fi
 
 	if ! use rt && ! use rt-bore; then
 		scripts/config -e PREEMPT_DYNAMIC || die
-		if use muqss; then
-			if use preempt-full; then
-				scripts/config \
-					-d PREEMPT_NONE_NODEF -d PREEMPT_VOLUNTARY_NODEF \
-					-e PREEMPT_NODEF -d PREEMPT_LAZY_NODEF || die
-			elif use preempt-lazy; then
-				scripts/config \
-					-d PREEMPT_NONE_NODEF -d PREEMPT_VOLUNTARY_NODEF \
-					-d PREEMPT_NODEF -e PREEMPT_LAZY_NODEF || die
-			fi
-		elif use preempt-full; then
+		if use preempt-full; then
 			scripts/config -e PREEMPT -d PREEMPT_LAZY || die
 		elif use preempt-lazy; then
 			scripts/config -d PREEMPT -e PREEMPT_LAZY || die
@@ -547,8 +508,8 @@ pkg_setup() {
 
 	ewarn ""
 	ewarn "${PN} is *not* supported by the Gentoo Kernel Project in any way."
-	ewarn "Report ebuild and kernel problems to https://github.com/Szowisz/CachyOS-kernels."
-	ewarn "Report kernel problems to the CachyOS project, if you sure it's due to upstream."
+	ewarn "Report ebuild issues to https://github.com/gentoo-zh/overlay."
+	ewarn "Report confirmed upstream kernel issues to the CachyOS project."
 	ewarn "Do *not* open bugs in Gentoo's bugzilla. Thank you."
 	ewarn ""
 
