@@ -1,6 +1,6 @@
 - Reponame: **`gentoo-zh`**
 
-(The last generation time: 2026-12-15 20:37:21 CST)
+(The last generation time: 2026-12-15 21:17:29 CST)
 
 ### Packages
 
@@ -1043,8 +1043,11 @@
                                                        | 7.3.8              |            |                                                                            |
                                                        | 7.3.9              |            |                                                                            |
    sys-kernel/gentoo-cjk-kernel-bin                    | 6.12.121           | RD         | https://github.com/gentoo-zh/cjktty-patches                                | Pre-built distribution kernel with the cjktty patch for CJK on the console
+                                                       | 6.12.122           |            |                                                                            |
                                                        | 6.18.67            |            |                                                                            |
+                                                       | 6.18.68            |            |                                                                            |
                                                        | 7.3.8              |            |                                                                            |
+                                                       | 7.3.9              |            |                                                                            |
    sys-kernel/gentoo-cjk-sources                       | 6.12.121           | RD         | https://github.com/gentoo-zh/cjktty-patches                                | Gentoo kernel sources with the cjktty patch for CJK text on the console
                                                        | 6.12.122           |            |                                                                            |
                                                        | 6.18.67            |            |                                                                            |
