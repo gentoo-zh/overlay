@@ -6,10 +6,10 @@ EAPI=8
 inherit desktop unpacker xdg
 
 DESCRIPTION="A multi-platform proxy client based on ClashMeta"
-HOMEPAGE="https://github.com/chen08209/FlClash"
+HOMEPAGE="https://github.com/concord-net/FlClash"
 SRC_URI="
-	amd64? ( https://github.com/chen08209/FlClash/releases/download/v${PV}/FlClash-${PV}-linux-amd64.deb )
-	arm64? ( https://github.com/chen08209/FlClash/releases/download/v${PV}/FlClash-${PV}-linux-arm64.deb )
+	amd64? ( https://github.com/concord-net/FlClash/releases/download/v${PV}/FlClash-${PV}-linux-amd64.deb )
+	arm64? ( https://github.com/concord-net/FlClash/releases/download/v${PV}/FlClash-${PV}-linux-arm64.deb )
 "
 S="${WORKDIR}"
 
@@ -44,6 +44,7 @@ RDEPEND="
 
 QA_PRESTRIPPED="
 	/opt/FlClash/FlClashCore
+	/opt/FlClash/libconcord_tsnet.so
 	/opt/FlClash/lib/libapp.so
 	/opt/FlClash/lib/librust_api.so
 	/opt/FlClash/lib/libflutter_linux_gtk.so
@@ -51,7 +52,9 @@ QA_PRESTRIPPED="
 
 QA_PREBUILT="
 	opt/FlClash/FlClash
+	opt/FlClash/FlClashCore
 	opt/FlClash/FlClashHelperService
+	opt/FlClash/libconcord_tsnet.so
 	opt/FlClash/lib/*
 "
 
@@ -72,6 +75,7 @@ src_install() {
 	doins opt/FlClash/FlClashCore
 	doins opt/FlClash/FlClash
 	doins opt/FlClash/FlClashHelperService
+	doins opt/FlClash/libconcord_tsnet.so
 	doins opt/FlClash/manifest.json
 	doins -r opt/FlClash/lib
 	doins -r opt/FlClash/data
@@ -80,8 +84,10 @@ src_install() {
 	fperms +x /opt/FlClash/FlClash
 	fperms +x /opt/FlClash/FlClashHelperService
 
-	# the helper verifies FlClashCore against the sha256 in manifest.json
+	# the helper verifies FlClashCore against the sha256 in manifest.json,
+	# and FlClashCore verifies libconcord_tsnet.so against its embedded sha256
 	dostrip -x /opt/FlClash/FlClashCore
+	dostrip -x /opt/FlClash/libconcord_tsnet.so
 
 	dosym ../../opt/FlClash/FlClash /usr/bin/FlClash
 }
