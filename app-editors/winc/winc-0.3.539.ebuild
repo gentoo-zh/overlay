@@ -9,7 +9,10 @@ RUST_MIN_VER="1.89.0"
 inherit cargo desktop optfeature toolchain-funcs xdg
 
 DESCRIPTION="A lighter, faster desktop code editor"
-HOMEPAGE="https://github.com/DEEIX-AI/Winc https://winc.si"
+HOMEPAGE="
+	https://github.com/DEEIX-AI/Winc
+	https://winc.si
+"
 SRC_URI="
 	https://github.com/DEEIX-AI/Winc/archive/refs/tags/v${PV}.tar.gz -> ${P}.tar.gz
 	https://github.com/gentoo-zh/gentoo-deps/releases/download/${P}/${P}-crates.tar.xz
