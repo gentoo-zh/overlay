@@ -1,6 +1,6 @@
 - Reponame: **`gentoo-zh`**
 
-(The last generation time: 2026-12-16 03:23:31 CST)
+(The last generation time: 2026-12-16 03:47:45 CST)
 
 ### Packages
 
@@ -268,7 +268,7 @@
  app-office/wps-office                                 | 11.1.0.11719-r2    |            | https://www.wps.cn/product/wpslinux/                                       | WPS Office is an office productivity suite, Here is the Chinese version
                                                        | 12.1.2.30327       |            |                                                                            |
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
- app-office/wps-office365                              | 12.1.2.29183       |            | https://www.wps.cn/product/wpslinux/                                       | WPS Office (WPS 365 edition), the Chinese office productivity suite
+ app-office/wps-office365                              | 12.1.2.30327       |            | https://www.wps.cn/product/wpslinux/                                       | WPS Office (WPS 365 edition), the Chinese office productivity suite
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  app-office/wps-office365-edu                          | 12.1.2.25882       |            | https://www.wps.cn/product/wpslinux/                                       | WPS Office (WPS 365 Education edition), the Chinese office productivity suite
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
