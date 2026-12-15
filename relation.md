@@ -1,6 +1,6 @@
 - Reponame: **`gentoo-zh`**
 
-(The last generation time: 2026-12-16 01:50:25 CST)
+(The last generation time: 2026-12-16 02:51:56 CST)
 
 ### Packages
 
@@ -174,7 +174,7 @@
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  app-i18n/libime-jyutping                              | 1.0.19             |            | https://github.com/fcitx/libime-jyutping                                   | A library make use of libime to implement jyutping input method
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
- app-i18n/lunar                                        | 2.2_p10            |            | https://packages.debian.org/unstable/utils/lunar                           | Chinese Lunar Calendar conversion utility
+ app-i18n/lunar                                        | 2.2_p11            |            | https://packages.debian.org/unstable/utils/lunar                           | Chinese Lunar Calendar conversion utility
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  app-i18n/rime-ice                                     | 9999               |            | https://github.com/iDvel/rime-ice                                          | Rime ICE - A long-term maintained simplified Chinese Rime schema
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
