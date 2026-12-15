@@ -8,13 +8,13 @@ EXTRAVERSION="-cachyos"
 K_NOSETEXTRAVERSION="1"
 
 # Pin patch and config inputs so Manifest checks cover exact upstream bytes.
-CACHYOS_PATCHES_COMMIT="0551280ade71e606d7df08ca56e4af83c0daf9e5"
-CACHYOS_CONFIGS_COMMIT="a40c5eaf93b2477a2b252f0d66d0e02f2df8a47b"
+CACHYOS_PATCHES_COMMIT="8b1a1999cac379873bd087c607e10c2bff203ff0"
+CACHYOS_CONFIGS_COMMIT="d3958a095d3f47300935d96ec5dab6f5f39bdefc"
 CACHYOS_PR="$(( ${PR#r} + 1 ))"
 
 # Genpatches support - apply base and extras patches on top of CachyOS tarball
 K_WANT_GENPATCHES="base extras"
-K_GENPATCHES_VER="76"
+K_GENPATCHES_VER="77"
 
 # Exclude kernel version upgrade patches (10xx_linux-*.patch)
 # CachyOS tarball already includes the latest point release
