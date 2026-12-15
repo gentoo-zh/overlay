@@ -76,6 +76,7 @@ CDEPEND="
 		wmma? ( >=sci-libs/rocWMMA-${ROCM_VERSION} )
 	)
 	cuda? ( dev-util/nvidia-cuda-toolkit:= )
+	vulkan? ( media-libs/shaderc )
 "
 DEPEND="${CDEPEND}
 	opencl? ( dev-util/opencl-headers )
@@ -85,9 +86,10 @@ RDEPEND="${CDEPEND}
 	opencl? ( dev-libs/opencl-icd-loader )
 	vulkan? ( media-libs/vulkan-loader )
 "
-BDEPEND="
-	vulkan? ( media-libs/shaderc )
-"
+
+PATCHES=(
+	"${FILESDIR}/${PN}-system-shaderc.patch"
+)
 
 pkg_setup() {
 	[[ ${MERGE_TYPE} != binary ]] && use openmp && tc-check-openmp
@@ -157,6 +159,9 @@ src_configure() {
 		-DGGML_VULKAN="$(usex vulkan)"
 
 		-DGGML_NATIVE=OFF
+
+		# Use system media-libs/shaderc
+		-DGGML_VULKAN_SHADERC_SYSTEM=ON
 	)
 
 	if [[ ${ARCH} = "amd64" ]]; then
