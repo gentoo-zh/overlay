@@ -1,6 +1,6 @@
 - Reponame: **`gentoo-zh`**
 
-(The last generation time: 2026-12-15 18:54:04 CST)
+(The last generation time: 2026-12-15 20:37:21 CST)
 
 ### Packages
 
@@ -337,6 +337,9 @@
  dev-java/oraclejdk-bin                                | 8.391              |            | https://www.oracle.com/java/                                               | Oracle's Java SE Development Kit
                                                        | 21.0.1-r1          |            |                                                                            |
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
+ dev-lang/dart                                         | 3.14.3             |  D, BD, RD | https://dart.dev                                                           | The Dart SDK
+   dev-lang/dart-bootstrap                             | 3.14.0             | BD         | https://dart.dev                                                           | Binary bootstrap package for dev-lang/dart
+-------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  dev-lang/koka-bin                                     | 3.2.9-r1           |            | https://github.com/koka-lang/koka                                          | A Functional Language with Effect Types and Handlers
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  dev-libs/lunar-calendar                               | 3.0.1-r1           |            | https://github.com/yetist/lunar-calendar                                   | a gtk+ calendar widget for chinese lunar library
@@ -428,8 +431,6 @@
  dev-util/deepseek-harness                             | 0.3.0_rc2          |            | https://github.com/deepseek-ai/deepseek-harness                            | DeepSeek Harness: an agent harness by DeepSeek AI (dsh CLI)
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  dev-util/fvm                                          | 4.3.2              |            | https://github.com/btwld/fvm                                               | Flutter Version Management
-   dev-lang/dart                                       | 3.14.3             |  D, RD     | https://dart.dev                                                           | The Dart SDK
-     dev-lang/dart-bootstrap                           | 3.14.0             | BD         | https://dart.dev                                                           | Binary bootstrap package for dev-lang/dart
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  dev-util/gemini-cli                                   | 0.73.0             |            | https://github.com/google-gemini/gemini-cli                                | Gemini CLI - a command-line AI workflow tool by Google
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
