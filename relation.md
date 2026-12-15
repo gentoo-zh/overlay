@@ -1,6 +1,6 @@
 - Reponame: **`gentoo-zh`**
 
-(The last generation time: 2026-12-16 01:49:40 CST)
+(The last generation time: 2026-12-16 01:50:25 CST)
 
 ### Packages
 
@@ -180,7 +180,7 @@
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  app-i18n/typeless                                     | 2.5.0              |            | https://www.typeless.com/                                                  | AI voice dictation for desktop applications
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
- app-i18n/zh-autoconvert                               | 0.3.16_p11         |            | https://packages.debian.org/stable/source/zh-autoconvert                   | Chinese HZ/GB/BIG5/UNI/UTF7/UTF8 encodings auto-converter
+ app-i18n/zh-autoconvert                               | 0.3.16_p12         |            | https://packages.debian.org/stable/source/zh-autoconvert                   | Chinese HZ/GB/BIG5/UNI/UTF7/UTF8 encodings auto-converter
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  app-misc/agy-switch-bin                               | 4.10.20            |            | https://github.com/anglee0323/agy-switch                                   | Local Antigravity account switching and usage dashboard
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
