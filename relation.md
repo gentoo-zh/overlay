@@ -1,6 +1,6 @@
 - Reponame: **`gentoo-zh`**
 
-(The last generation time: 2026-12-16 01:14:43 CST)
+(The last generation time: 2026-12-16 01:15:48 CST)
 
 ### Packages
 
@@ -192,7 +192,7 @@
    dev-python/qasync                                   | 0.28.0             | RD         | https://github.com/CabbageDevelopment/qasync                               | Implementation of the asyncio (PEP 3156) event-loop with Qt
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  app-misc/cc-switch                                    | 3.20.4             |            | https://github.com/farion1231/cc-switch                                    | All-in-One Assistant for Claude Code, Codex & Gemini CLI
-                                                       | 4.0.54             |            |                                                                            |
+                                                       | 4.0.56             |            |                                                                            |
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  app-misc/cc-switch-bin                                | 3.20.4-r1          |            | https://github.com/farion1231/cc-switch                                    | All-in-one manager for Claude Code, Codex, Gemini CLI, OpenCode, and OpenClaw
                                                        | 4.0.56             |            |                                                                            |
@@ -760,7 +760,7 @@
                                                        | 9.0.0.261201001    |            |                                                                            |
    dev-util/execstack                                  | 0_pre20130503-r1   | BD         | https://people.redhat.com/jakub/prelink/                                   | set the executable stack flag of ELF binaries and libraries
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
- net-im/linuxqq-wayland-fix                            | 0.2.35             |            | https://github.com/SHORiN-KiWATA/linuxqq-wayland-fix                       | Wayland fixes for the Linux QQ client (screen sharing, clipboard, screenshots)
+ net-im/linuxqq-wayland-fix                            | 0.2.36             |            | https://github.com/SHORiN-KiWATA/linuxqq-wayland-fix                       | Wayland fixes for the Linux QQ client (screen sharing, clipboard, screenshots)
                                                        | 9999               |            |                                                                            |
    net-im/tencent-qq                                   | 3.2.35_p261103-r1  | RD         | https://im.qq.com/index/#/linux                                            | The new version of the official linux-qq
                                                        | 3.2.36_p261202-r1  |            |                                                                            |
