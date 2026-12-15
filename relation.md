@@ -1,6 +1,6 @@
 - Reponame: **`gentoo-zh`**
 
-(The last generation time: 2026-12-16 02:52:54 CST)
+(The last generation time: 2026-12-16 02:57:34 CST)
 
 ### Packages
 
@@ -337,7 +337,7 @@
  dev-java/oraclejdk-bin                                | 8.391              |            | https://www.oracle.com/java/                                               | Oracle's Java SE Development Kit
                                                        | 21.0.1-r1          |            |                                                                            |
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
- dev-lang/dart                                         | 3.14.3             |  D, BD, RD | https://dart.dev                                                           | The Dart SDK
+ dev-lang/dart                                         | 3.14.4             |  D, BD, RD | https://dart.dev                                                           | The Dart SDK
    dev-lang/dart-bootstrap                             | 3.14.0             | BD         | https://dart.dev                                                           | Binary bootstrap package for dev-lang/dart
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  dev-lang/koka-bin                                     | 3.2.9-r1           |            | https://github.com/koka-lang/koka                                          | A Functional Language with Effect Types and Handlers
