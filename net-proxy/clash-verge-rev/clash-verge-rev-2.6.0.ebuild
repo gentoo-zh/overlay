@@ -9,14 +9,14 @@ CRATES="
 "
 
 declare -A GIT_CRATES=(
-	[clash_verge_service_ipc]='https://github.com/clash-verge-rev/clash-verge-service-ipc;3ed29700b093190b5e7addcaa892e77f172af544;clash-verge-service-ipc-%commit%'
-	[muda]='https://github.com/wonfen/muda;547de49352791653fbdfa785f20f3c7ece8468e2;muda-%commit%'
-	[sysproxy]='https://github.com/clash-verge-rev/sysproxy-rs;89ad876a0942c049ae72e1472f9fc3ed62023c5e;sysproxy-rs-%commit%'
-	[tauri-plugin-mihomo]='https://github.com/clash-verge-rev/tauri-plugin-mihomo;7a03d16f4d39b1bb885b7babe66b9e153e34b615;tauri-plugin-mihomo-%commit%'
-	[tracing-estuary]='https://github.com/Tunglies/tracing-estuary;dbfce033fa4cff8f936f3e7c2282af1277546f3c;tracing-estuary-%commit%'
+	[clash_verge_service_ipc]='https://github.com/clash-verge-rev/clash-verge-service-ipc;3e06ff153e9cb19ae20e0a61f861b371d3f7b2aa;clash-verge-service-ipc-%commit%'
+	[sysproxy]='https://github.com/clash-verge-rev/sysproxy-rs;995ad8130bc6b9c5afb6ee46196dc60111baae76;sysproxy-rs-%commit%'
+	[tauri-plugin-mihomo]='https://github.com/clash-verge-rev/tauri-plugin-mihomo;43648f00f599762d7db96179d6737046cbf293b4;tauri-plugin-mihomo-%commit%'
+	[tracing-estuary]='https://github.com/Tunglies/tracing-estuary;14c3a1e98a21f19b70a92cbe9a7a731cdfea612d;tracing-estuary-%commit%'
+	[tristr]='https://github.com/Tunglies/tristr;d849e5cff47a570849c2e1bada0a2b6481cf3378;tristr-%commit%'
 )
 
-RUST_MIN_VER="1.99"
+RUST_MIN_VER="1.100"
 inherit cargo desktop dot-a xdg
 
 DESCRIPTION="GUI client based on Tauri for tailored proxy experience"
@@ -34,11 +34,11 @@ SRC_URI="
 	${WEB_URI}/${P}/${P}-web.tar.xz
 "
 # Use macthing commit from git crates
-SERVICE_COMMIT="3ed29700b093190b5e7addcaa892e77f172af544"
+SERVICE_COMMIT="3e06ff153e9cb19ae20e0a61f861b371d3f7b2aa"
 SERVICE_P="clash-verge-service-ipc-${SERVICE_COMMIT}"
 # the service pins its own sysproxy checkout, on the .git URL the app's
 # GIT_CRATES entry cannot cover
-SERVICE_SYSPROXY_COMMIT="89ad876a0942c049ae72e1472f9fc3ed62023c5e"
+SERVICE_SYSPROXY_COMMIT="2c9d0a538052aac6e44ad413156a6e848da262b9"
 SRC_URI+="
 	${DEPS_URI}/${SERVICE_P}/${SERVICE_P}-crates.tar.xz
 	https://github.com/clash-verge-rev/sysproxy-rs/archive/${SERVICE_SYSPROXY_COMMIT}.tar.gz
@@ -48,9 +48,9 @@ SRC_URI+=" ${CARGO_CRATE_URIS}"
 LICENSE="GPL-3"
 # Dependent crate licenses
 LICENSE+="
-	Apache-2.0 Apache-2.0-with-LLVM-exceptions BSD Boost-1.0 CC0-1.0
-	CDLA-Permissive-2.0 GPL-3 ISC MIT MPL-2.0 MPL-2.0 Unicode-3.0
-	WTFPL-2 ZLIB BZIP2
+	Apache-2.0 Apache-2.0-with-LLVM-exceptions BSD-2 BSD Boost-1.0
+	CC0-1.0 CDLA-Permissive-2.0 GPL-3 ISC MIT MPL-2.0 Unicode-3.0
+	Unlicense WTFPL-2 ZLIB BZIP2
 "
 SLOT="0"
 KEYWORDS="~amd64 ~arm64"
@@ -79,16 +79,8 @@ BDEPEND="
 	sys-apps/moreutils
 "
 
-PATCHES=(
-	"${FILESDIR}"/${PN}-2.5.7-openrc-detection.patch
-)
-
 src_prepare() {
 	default
-
-	pushd "${WORKDIR}/${SERVICE_P}" >/dev/null || die
-	eapply "${FILESDIR}"/${PN}-2.5.7-openrc-installer.patch
-	popd >/dev/null || die
 
 	# FIXME: tempfile or moreutils?
 	#jq ... "${S}/package.json" > tmp.json && mv tmp.json "${S}/package.json" || die
@@ -100,13 +92,13 @@ src_prepare() {
 	mv -v "${WORKDIR}/dist" "${S}/" || die
 
 	local sysproxy="${WORKDIR}/sysproxy-rs-${SERVICE_SYSPROXY_COMMIT}"
-	sed -i "s|^sysproxy = { git = .*|sysproxy = { path = \"${sysproxy}\", default-features = false }|" \
+	sed -i "s|^sysproxy = { git = .*|sysproxy = { path = \"${sysproxy}\", \
+default-features = false, features = [\"serde\"] }|" \
 		"${WORKDIR}/${SERVICE_P}/Cargo.toml" || die
 
-	# replace upstream's muda crate substitution with ours
-	local dep
-	dep=$(grep "^muda" "${ECARGO_HOME}"/config.toml || die)
-	sed -i "/\[patch\.crates-io\]/,\$s;^muda.*$;${dep};" Cargo.toml || die
+	# git override of the optional perf-harness dependency, unused here;
+	# the registry release is in the crates tarball
+	sed -i '/^\[patch\.crates-io\]$/,/^$/d' Cargo.toml || die
 }
 
 src_compile() {
