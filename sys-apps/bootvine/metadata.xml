@@ -8,7 +8,4 @@
 	<upstream>
 		<remote-id type="codeberg">wvhulle/bootvine</remote-id>
 	</upstream>
-	<use>
-		<flag name="openrc">Build support for watching OpenRC boot jobs</flag>
-	</use>
 </pkgmetadata>

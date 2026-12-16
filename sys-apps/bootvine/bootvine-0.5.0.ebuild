@@ -25,8 +25,9 @@ LICENSE+="
 SLOT="0"
 KEYWORDS="~amd64"
 
-IUSE="+openrc systemd"
-REQUIRED_USE="|| ( systemd openrc )"
+# The binary is built for exactly one init system; both features together do
+# not compile. OpenRC is the choice without the systemd flag.
+IUSE="systemd"
 
 # rustc takes LDFLAGS via cargo.eclass's RUSTFLAGS but not the full CFLAGS set,
 # so the binary would otherwise trip portage's "Files built without respecting
@@ -34,10 +35,7 @@ REQUIRED_USE="|| ( systemd openrc )"
 QA_FLAGS_IGNORED="usr/bin/bootvine"
 
 src_configure() {
-	local myfeatures=(
-		$(usev systemd)
-		$(usev openrc)
-	)
+	local myfeatures=( $(usex systemd systemd openrc) )
 
 	# Upstream defaults to the systemd feature; drop it so the feature list
 	# above alone decides the wiring.
@@ -47,8 +45,8 @@ src_configure() {
 src_install() {
 	cargo_src_install
 
-	local systemd_files="${WORKDIR}/${PN}/bootvine-systemd-link/system-files"
-	local openrc_files="${WORKDIR}/${PN}/bootvine-openrc-link/system-files"
+	local systemd_files="${WORKDIR}/${PN}/bootvine-systemd/system-files"
+	local openrc_files="${WORKDIR}/${PN}/bootvine-openrc/system-files"
 
 	if use systemd; then
 		systemd_dounit "${systemd_files}"/systemd/bootvine.service
@@ -60,9 +58,7 @@ src_install() {
 		# units into the initramfs, so it is meaningless without the feature.
 		exeinto /usr/lib/dracut/modules.d/90bootvine
 		doexe "${systemd_files}"/dracut/90bootvine/module-setup.sh
-	fi
-
-	if use openrc; then
+	else
 		doinitd "${openrc_files}"/openrc/bootvine
 	fi
 }
@@ -72,8 +68,8 @@ src_test() {
 	# The systemd feature belongs to bootvine, so every tested member must be
 	# selected in one invocation for the feature to resolve.
 	if use systemd; then
-		cargo_src_test -p bootvine -p bootvine-screen -p bootvine-openrc-link -p bootvine-systemd-link --
+		cargo_src_test -p bootvine -p bootvine-screen -p bootvine-service-manager -p bootvine-openrc -p bootvine-systemd --
 	else
-		cargo_src_test -p bootvine -p bootvine-screen -p bootvine-openrc-link --
+		cargo_src_test -p bootvine -p bootvine-screen -p bootvine-service-manager -p bootvine-openrc --
 	fi
 }
