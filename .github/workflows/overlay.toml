@@ -1927,6 +1927,12 @@ use_latest_release = true
 prefix = "v"
 autobump = true
 
+["media-fonts/Jigmo"]
+source = "regex"
+url = "https://kamichikoichi.github.io/jigmo/"
+regex = 'Jigmo-(\d{8})\.zip'
+github_account = "NoahAcco"
+
 ["media-fonts/kose-font"]
 source = "github"
 github = "lxgw/kose-font"
