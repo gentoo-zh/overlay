@@ -1,6 +1,6 @@
 - Reponame: **`gentoo-zh`**
 
-(The last generation time: 2026-12-18 09:39:35 CST)
+(The last generation time: 2026-12-19 00:29:43 CST)
 
 ### Packages
 
@@ -407,7 +407,7 @@
    dev-python/darkdetect                               | 0.8.0-r1           | RD         | https://github.com/albertosottile/darkdetect                               | Detect OS dark mode from Python
    dev-python/pysidesix-frameless-window               | 0.8.2              | RD         | https://github.com/zhiyiYo/PyQt-Frameless-Window                           | Cross-platform frameless window for PySide6
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
- dev-python/uv-bin                                     | 0.13.17            |            | https://github.com/astral-sh/uv                                            | An extremely fast Python package and project manager, written in Rust
+ dev-python/uv-bin                                     | 0.14.0             |            | https://github.com/astral-sh/uv                                            | An extremely fast Python package and project manager, written in Rust
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  dev-ruby/filelock                                     | 1.1.1              |            | https://github.com/sheerun/filelock                                        | Heavily tested, but simple filelocking solution using flock command
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
