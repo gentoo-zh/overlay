@@ -2831,9 +2831,6 @@ use_latest_release = true
 prefix = "v"
 github_account = "st0nie"
 
-# upstream archived
-#["net-proxy/daed"]
-
 ["net-proxy/doona"]
 source = "github"
 github = "Zakkaus/doona"
