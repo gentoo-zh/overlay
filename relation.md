@@ -1,6 +1,6 @@
 - Reponame: **`gentoo-zh`**
 
-(The last generation time: 2026-12-19 07:48:57 CST)
+(The last generation time: 2026-12-19 07:53:54 CST)
 
 ### Packages
 
@@ -883,6 +883,8 @@
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  net-proxy/Xray                                        | 26.11.9            |            | https://xtls.github.io/                                                    | Xray, Penetrates Everything. Also the best v2ray-core, with XTLS support
                                                        | 9999               |            |                                                                            |
+   app-alternatives/v2ray-geoip                        | 0-r2               |  D, RD     |                                                                            | symlink for v2ray-geoip
+   app-alternatives/v2ray-geosite                      | 0-r2               |  D, BD, RD |                                                                            | symlink for v2ray-geosite
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  net-proxy/bore                                        | 0.6.0              |            | https://github.com/ekzhang/bore                                            | bore is a simple CLI tool for making tunnels to localhost
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
@@ -899,13 +901,6 @@
  net-proxy/dae                                         | 1.1.0              |            | https://github.com/daeuniverse/dae                                         | A lightweight and high-performance transparent proxy solution based on eBPF
                                                        | 2.1.3              |            |                                                                            |
                                                        | 9999               |            |                                                                            |
--------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
- net-proxy/daed                                        | 1.27.0-r1          |            | https://github.com/daeuniverse/daed                                        | A Modern Dashboard For dae
-                                                       | 9999               |            |                                                                            |
-   app-alternatives/v2ray-geoip                        | 0-r2               |  D, RD     |                                                                            | symlink for v2ray-geoip
-   app-alternatives/v2ray-geosite                      | 0-r2               |  D, BD, RD |                                                                            | symlink for v2ray-geosite
-   sys-apps/pnpm                                       | 11.25.0            | BD         | https://pnpm.io                                                            | Fast, disk space efficient package manager
-                                                       | 12.29.0            |            |                                                                            |
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  net-proxy/doona                                       | 0.1.0_rc8          |            | https://github.com/Zakkaus/doona                                           | Web UI for the daeuniverse engines
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
@@ -1000,6 +995,9 @@
  sys-apps/mdp                                          | 9999               |            | https://github.com/visit1985/mdp                                           | A command-line based markdown presentation tool
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  sys-apps/pacman-mirrorlist                            | 20260610           |            | https://archlinux.org/mirrorlist/                                          | Repository list for Archlinux's binary package manager
+-------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
+ sys-apps/pnpm                                         | 11.25.0            |            | https://pnpm.io                                                            | Fast, disk space efficient package manager
+                                                       | 12.29.0            |            |                                                                            |
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  sys-apps/pnpm-bin                                     | 12.29.0            |            | https://pnpm.io                                                            | Fast, disk space efficient package manager
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
