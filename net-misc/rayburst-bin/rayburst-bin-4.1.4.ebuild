@@ -23,6 +23,7 @@ KEYWORDS="-* ~amd64 ~arm64"
 RDEPEND="
 	dev-libs/glib:2
 	dev-libs/libayatana-appindicator
+	media-libs/gstreamer:1.0
 	net-libs/libsoup:3.0
 	net-libs/webkit-gtk:4.1
 	sys-apps/dbus
@@ -33,7 +34,11 @@ RDEPEND="
 "
 
 RESTRICT="strip"
-QA_PREBUILT="usr/bin/aria2-next usr/bin/${MY_PN}*"
+QA_PREBUILT="
+	usr/bin/aria2-next
+	usr/bin/${MY_PN}*
+	usr/lib/Rayburst/gstreamer-1.0/*.so
+"
 
 src_install() {
 	dobin usr/bin/{aria2-next,${MY_PN},${MY_PN}-browser-launcher}
