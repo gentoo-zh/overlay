@@ -9,7 +9,7 @@ CHROMIUM_LANGS="af am ar bg bn ca cs da de el en-GB es es-419 et fa fi fil fr gu
 
 inherit chromium-2 desktop optfeature pax-utils xdg
 
-MY_BUILD="6477684595884032"
+MY_BUILD="6194469217894400"
 ICON_COMMIT="8182e2d354c6b096e544f24b3ea8fcfb5e73d699"
 
 DESCRIPTION="Google Antigravity multi-agent orchestration platform"
@@ -100,13 +100,13 @@ src_prepare() {
 
 src_install() {
 	cd "${PN}" || die
-	pax-mark m antigravity
+	pax-mark m antigravity-app
 
 	mkdir -p "${ED}/opt/${PN}" || die
 	cp -r . "${ED}/opt/${PN}" || die
 	fperms 4711 /opt/${PN}/chrome-sandbox
 
-	dosym -r /opt/${PN}/antigravity /usr/bin/antigravity
+	dosym -r /opt/${PN}/antigravity-app /usr/bin/antigravity
 
 	local exec_extra_flags=()
 	if use wayland; then
