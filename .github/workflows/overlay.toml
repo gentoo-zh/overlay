@@ -671,6 +671,12 @@ use_latest_tag = true
 prefix = "v"
 github_account = ["ArchFeh", "gouwazi"]
 
+["app-misc/hollywood"]
+source = "github"
+github = "dustinkirkland/hollywood"
+use_latest_release=true
+github_account = "hllRGB"
+
 ["app-misc/joshuto"]
 source = "github"
 github = "kamiyaa/joshuto"
