@@ -1,6 +1,6 @@
 - Reponame: **`gentoo-zh`**
 
-(The last generation time: 2026-12-19 00:29:43 CST)
+(The last generation time: 2026-12-19 00:39:38 CST)
 
 ### Packages
 
@@ -571,7 +571,7 @@
  kde-misc/plasma-applet-netspeed-widget                | 3.1                |            | https://store.kde.org/p/998895/                                            | Plasma 5 widget that displays the currently used network bandwidth
                                                        | 9999               |            |                                                                            |
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
- kde-misc/plasma-ions-china                            | 0.1.3              |            | https://github.com/arenekosreal/plasma-ions-china                          | A collection of plasma weather ions for Chinese users
+ kde-misc/plasma-ions-china                            | 0.1.4              |            | https://github.com/arenekosreal/plasma-ions-china                          | A collection of plasma weather ions for Chinese users
                                                        | 9999               |            |                                                                            |
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  mail-client/proton-mail-bin                           | 1.16.1             |            | https://proton.me/mail                                                     | Proton official desktop application for Proton Mail and Proton Calendar
