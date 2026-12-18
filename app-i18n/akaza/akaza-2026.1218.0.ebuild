@@ -3,7 +3,7 @@
 
 EAPI=8
 
-RUST_MIN_VER="1.92.0"
+RUST_MIN_VER="1.93.1"
 
 inherit cargo
 
@@ -29,6 +29,9 @@ DEPEND="
 	app-i18n/ibus
 	dev-libs/glib:2
 	gui-libs/gtk:4
+	x11-libs/cairo
+	x11-libs/gdk-pixbuf:2
+	x11-libs/pango
 "
 RDEPEND="${DEPEND}"
 BDEPEND="virtual/pkgconfig"
