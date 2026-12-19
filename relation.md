@@ -1,6 +1,6 @@
 - Reponame: **`gentoo-zh`**
 
-(The last generation time: 2026-12-20 05:06:05 CST)
+(The last generation time: 2026-12-20 05:07:09 CST)
 
 ### Packages
 
@@ -1032,8 +1032,8 @@
                                                        | 7.3.9-r100         |            |                                                                            |
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  virtual/linux-sources                                 | 3-r13              |            |                                                                            | Virtual for Linux kernel sources
-   sys-kernel/cachyos-sources                          | 6.18.68            | RD         | https://cachyos.org                                                        | Archlinux kernel based on different schedulers and performance improvements
-                                                       | 7.3.9              |            |                                                                            |
+   sys-kernel/cachyos-sources                          | 6.18.68-r1         | RD         | https://cachyos.org                                                        | Archlinux kernel based on different schedulers and performance improvements
+                                                       | 7.3.9-r1           |            |                                                                            |
      dev-util/pahole-cachyos                           | 1.32               | RD         | https://git.kernel.org/pub/scm/devel/pahole/pahole.git/                    | pahole/DWARF utilities with CachyOS merged-CU lang_exclude fixes
    sys-kernel/gentoo-cjk-kernel                        | 6.12.121           | RD         | https://github.com/gentoo-zh/cjktty-patches                                | Distribution kernel with the cjktty patch for CJK text on the console
                                                        | 6.12.122           |            |                                                                            |
