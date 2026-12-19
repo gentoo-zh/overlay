@@ -15,12 +15,14 @@
 		<flag name="grpc">Build with standard gRPC support</flag>
 		<flag name="dhcp">Build with DHCP support</flag>
 		<flag name="wireguard">Build with WireGuard support</flag>
+		<flag name="ikev2">Build with IKEv2 support</flag>
+		<flag name="sstp">Build with SSTP support</flag>
 		<flag name="utls">Build with uTLS support for TLS outbound</flag>
 		<flag name="acme">Build with ACME TLS certificate issuer support</flag>
 		<flag name="clash-api">Build with Clash API support</flag>
 		<flag name="v2ray-api">Build with V2Ray API support</flag>
 		<flag name="gvisor">Build with gVisor support</flag>
-		<flag name="tor">Build with embedded Tor support</flag>
+		<flag name="tor">Enable with Tor support</flag>
 		<flag name="tailscale">Build with Tailscale support</flag>
 		<flag name="ccm">Build with Claude Code Multiplexer service support</flag>
 		<flag name="ocm">Build with OpenAI Codex Multiplexer service support</flag>
