@@ -33,10 +33,10 @@ KEYWORDS="~amd64 ~arm64 ~riscv"
 # Follow: https://sing-box.sagernet.org/installation/build-from-source/#build-tags
 # In upstream versions, `naive` is enabled by default, but in Gentoo's downstream versions, it is disabled by default.
 IUSE="
-	+acme +ccm +clash-api +cloudflared +dhcp grpc +gvisor naive +ocm
-	+openconnect +openvpn +quic +tailscale tor +usbip +utls v2ray-api
-	+wireguard
+	+acme +clash-api +cloudflared +dhcp grpc +gvisor naive +openconnect
+	+openvpn +quic +tailscale tor +usbip +utls v2ray-api +wireguard
 "
+REQUIRED_USE="tailscale? ( gvisor )"
 
 RDEPEND="
 	acct-group/${PN}
@@ -45,16 +45,15 @@ RDEPEND="
 BDEPEND=">=dev-lang/go-1.26.0"
 
 src_compile() {
-	local mytags
+	# Keep the original x/net HTTP/2 implementation with Go 1.27 and later.
+	local mytags="http2legacy,"
 	use acme && mytags+="with_acme,"
-	use ccm && mytags+="with_ccm,"
 	use clash-api && mytags+="with_clash_api,"
 	use cloudflared && mytags+="with_cloudflared,"
 	use dhcp && mytags+="with_dhcp,"
 	use grpc && mytags+="with_grpc,"
 	use gvisor && mytags+="with_gvisor,"
 	use naive && mytags+="with_purego,with_naive_outbound,"
-	use ocm && mytags+="with_ocm,"
 	use openconnect && mytags+="with_openconnect,"
 	use openvpn && mytags+="with_openvpn,"
 	use quic && mytags+="with_quic,"
