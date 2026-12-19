@@ -8,9 +8,9 @@ EXTRAVERSION="-cachyos"
 K_NOSETEXTRAVERSION="1"
 
 # Pin patch and config inputs so Manifest checks cover exact upstream bytes.
-CACHYOS_PATCHES_COMMIT="8b1a1999cac379873bd087c607e10c2bff203ff0"
-CACHYOS_CONFIGS_COMMIT="d3958a095d3f47300935d96ec5dab6f5f39bdefc"
-CACHYOS_PR="$(( ${PR#r} + 1 ))"
+CACHYOS_PATCHES_COMMIT="3fb94332113005a051a58b3e0e03700e088ae128"
+CACHYOS_CONFIGS_COMMIT="4f3651a47961a4d28771126da4c99ee94907e771"
+CACHYOS_TAGREL="1"
 
 # Genpatches support - apply base and extras patches on top of CachyOS tarball
 K_WANT_GENPATCHES="base extras"
@@ -41,7 +41,7 @@ inherit check-reqs kernel-2 optfeature cjktty
 detect_version
 
 # Override KERNEL_URI to use CachyOS pre-patched tarball
-KERNEL_URI="https://github.com/CachyOS/linux/releases/download/cachyos-${CKV}-${CACHYOS_PR}/cachyos-${CKV}-${CACHYOS_PR}.tar.gz"
+KERNEL_URI="https://github.com/CachyOS/linux/releases/download/cachyos-${CKV}-${CACHYOS_TAGREL}/cachyos-${CKV}-${CACHYOS_TAGREL}.tar.gz"
 
 # S is set by detect_version to linux-${KV_FULL}, we'll rename the directory in src_unpack
 # Disable kernel-2.eclass's automatic kernel.org incremental patches
@@ -117,7 +117,7 @@ IUSE+="
 "
 
 # The release tarball contains neither BORE nor PRJC; config symbols alone
-# do not install a scheduler. Rebase the pinned scheduler patches onto the
+# do not install a scheduler. Rebase the pinned PRJC patches onto the
 # stable kernel's PID lifetime and fair-scheduler backports.
 # LTS keeps EEVDF as its default; optional patches never affect that path.
 REQUIRED_USE+="
@@ -175,8 +175,8 @@ _set_hztick_rate() {
 # Override kernel-2.eclass universal_unpack to handle CachyOS pre-patched tarball
 universal_unpack() {
 	cd "${WORKDIR}" || die
-	unpack "cachyos-${CKV}-${CACHYOS_PR}.tar.gz"
-	mv "cachyos-${CKV}-${CACHYOS_PR}" "${S}" || die
+	unpack "cachyos-${CKV}-${CACHYOS_TAGREL}.tar.gz"
+	mv "cachyos-${CKV}-${CACHYOS_TAGREL}" "${S}" || die
 	cd "${S}" || die
 }
 
@@ -216,9 +216,7 @@ src_prepare() {
 	eapply "${FILESDIR}/cachyos-sources-pahole-cachyos.patch"
 
 	if use bore || use rt-bore || use cachyos-hardened; then
-		cp "${patches_prefix}-bore.patch" "${T}/bore.patch" || die
-		eapply --fuzz=0 -d "${T}" -- "${FILESDIR}/cachyos-sources-6.18.55-bore-rebase.patch"
-		eapply --fuzz=0 -- "${T}/bore.patch"
+		eapply --fuzz=0 -- "${patches_prefix}-bore.patch"
 	elif use bmq || use pds || use bmq-lfbmq; then
 		local prjc=prjc
 		use bmq-lfbmq && prjc=prjc-lfbmq
@@ -472,12 +470,13 @@ pkg_postinst() {
 		ewarn "See kernel-build.sh in the installed kernel source tree for an example."
 	fi
 	if use autofdo || use propeller; then
-		ewarn "AutoFDO/Propeller are enabled in Kconfig, but they only apply profile-guided"
-		ewarn "optimization when you pass a profile at build time:"
-		ewarn "  AutoFDO:   CLANG_AUTOFDO_PROFILE=/path/to/profile.afdo"
-		ewarn "  Propeller: CLANG_PROPELLER_PROFILE_PREFIX=/path/to/propeller"
-		ewarn "Without a profile, CONFIG_PROPELLER_CLANG still adds"
-		ewarn "-fbasic-block-address-map / --lto-basic-block-address-map (codegen change, no gain)."
+		ewarn "Pass profiles to make when building these sources:"
+		use autofdo && ewarn "  CLANG_AUTOFDO_PROFILE=/path/to/profile.afdo"
+		if use propeller; then
+			ewarn "  CLANG_PROPELLER_PROFILE_PREFIX=/path/to/propeller"
+			ewarn "  Requires both propeller_cc_profile.txt and propeller_ld_profile.txt in /path/to."
+		fi
+		ewarn "Omit the profiles for a training build."
 		ewarn "Guide: https://cachyos.org/blog/2411-kernel-autofdo"
 		ewarn "Example: https://github.com/xz-dev/kernel-autofdo-container"
 	fi
