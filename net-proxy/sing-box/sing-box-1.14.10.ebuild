@@ -41,6 +41,7 @@ REQUIRED_USE="tailscale? ( gvisor )"
 RDEPEND="
 	acct-group/${PN}
 	acct-user/${PN}
+	tor? ( net-vpn/tor )
 "
 BDEPEND=">=dev-lang/go-1.26.0"
 
@@ -58,7 +59,6 @@ src_compile() {
 	use openvpn && mytags+="with_openvpn,"
 	use quic && mytags+="with_quic,"
 	use tailscale && mytags+="with_tailscale,"
-	use tor && mytags+="with_embedded_tor,"
 	use usbip && mytags+="with_usbip,"
 	use utls && mytags+="with_utls,"
 	use v2ray-api && mytags+="with_v2ray_api,"
