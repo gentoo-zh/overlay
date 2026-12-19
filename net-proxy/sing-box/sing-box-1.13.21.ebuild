@@ -40,6 +40,7 @@ IUSE="
 RDEPEND="
 	acct-group/${PN}
 	acct-user/${PN}
+	tor? ( net-vpn/tor )
 "
 
 src_compile() {
@@ -53,7 +54,6 @@ src_compile() {
 	use clash-api && mytags+="with_clash_api,"
 	use v2ray-api && mytags+="with_v2ray_api,"
 	use gvisor && mytags+="with_gvisor,"
-	use tor && mytags+="with_embedded_tor,"
 	use tailscale && mytags+="with_tailscale,"
 	use ccm && mytags+="with_ccm,"
 	use ocm && mytags+="with_ocm,"
