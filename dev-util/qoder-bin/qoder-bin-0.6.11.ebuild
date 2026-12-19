@@ -32,6 +32,7 @@ RDEPEND="
 	dev-libs/nss
 	media-libs/alsa-lib
 	media-libs/mesa[opengl]
+	net-misc/curl
 	net-print/cups
 	sys-apps/dbus
 	virtual/udev
