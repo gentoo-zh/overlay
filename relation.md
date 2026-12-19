@@ -1,6 +1,6 @@
 - Reponame: **`gentoo-zh`**
 
-(The last generation time: 2026-12-19 14:15:32 CST)
+(The last generation time: 2026-12-19 14:16:49 CST)
 
 ### Packages
 
@@ -357,7 +357,7 @@
    dev-python/conda-libmamba-solver                    | 26.12.0            |  D, RD     | https://github.com/conda/conda-libmamba-solver                             | The libmamba based solver for conda
      dev-util/mamba                                    | 2.5.0-r4           | RD         | https://github.com/mamba-org/mamba                                         | The Fast Cross-Platform Package Manager
        dev-cpp/reproc                                  | 14.2.8             |  D, RD     | https://github.com/DaanDeMeyer/reproc                                      | A cross-platform (C99/C++11) process library
-       sys-libs/libsolv                                | 0.7.41             |  D, RD     | https://github.com/openSUSE/libsolv                                        | Library for solving packages and reading repositories
+       sys-libs/libsolv                                | 0.7.42             |  D, RD     | https://github.com/openSUSE/libsolv                                        | Library for solving packages and reading repositories
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  dev-python/conda-package-handling                     | 2.5.0              |            | https://github.com/conda/conda-package-handling                            | Create and extract conda packages of various formats
                                                        | 2.6.0              |            |                                                                            |
@@ -445,7 +445,7 @@
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  dev-util/hunk-bin                                     | 0.26.0             |            | https://www.hunk.dev/                                                      | Review-first terminal diff viewer for agent-authored changesets
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
- dev-util/jcode-bin                                    | 1.10.0             |            | https://github.com/1jehuang/jcode                                          | Coding agent CLI for Claude, ChatGPT and other model providers (prebuilt binary)
+ dev-util/jcode-bin                                    | 1.11.0             |            | https://github.com/1jehuang/jcode                                          | Coding agent CLI for Claude, ChatGPT and other model providers (prebuilt binary)
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  dev-util/jetbrains-toolbox                            | 3.10.1.90348       |            | https://www.jetbrains.com/toolbox-app/                                     | Manage all your JetBrains Projects and Tools
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
