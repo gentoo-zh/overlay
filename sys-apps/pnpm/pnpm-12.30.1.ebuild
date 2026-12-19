@@ -70,8 +70,9 @@ src_compile() {
 }
 
 src_install() {
-	# The workspace root is a virtual manifest and cargo install takes no -p.
-	cargo_src_install --path pnpm/crates/cli
+	# cargo install would rebuild most of the workspace: the bitfields crate
+	# tracks a ../README.md that it does not ship, so it is always dirty.
+	dobin "$(cargo_target_dir)/pnpm"
 
 	# The executable resolves its own path, so an alias cannot be a symlink.
 	make_wrapper pn pnpm
