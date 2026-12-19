@@ -36,6 +36,7 @@ IUSE="
 	+openvpn +quic +sstp +tailscale tor +usbip +utls v2ray-api +wireguard
 "
 
+RDEPEND="tor? ( net-vpn/tor )"
 BDEPEND=">=dev-lang/go-1.26.11"
 
 src_compile() {
@@ -53,7 +54,6 @@ src_compile() {
 	use quic && mytags+="with_quic,"
 	use sstp && mytags+="with_sstp,"
 	use tailscale && mytags+="with_tailscale,"
-	use tor && mytags+="with_embedded_tor,"
 	use usbip && mytags+="with_usbip,"
 	use utls && mytags+="with_utls,"
 	use v2ray-api && mytags+="with_v2ray_api,"
