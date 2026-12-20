@@ -1,6 +1,6 @@
 - Reponame: **`gentoo-zh`**
 
-(The last generation time: 2026-12-20 14:30:00 CST)
+(The last generation time: 2026-12-20 14:36:20 CST)
 
 ### Packages
 
@@ -1029,7 +1029,6 @@
                                                        | 6.18.68-r100       |            |                                                                            |
                                                        | 6.18.69-r100       |            |                                                                            |
                                                        | 7.3.10-r100        |            |                                                                            |
-                                                       | 7.3.8-r100         |            |                                                                            |
                                                        | 7.3.9-r100         |            |                                                                            |
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  virtual/linux-sources                                 | 3-r13              |            |                                                                            | Virtual for Linux kernel sources
@@ -1053,7 +1052,7 @@
                                                        | 7.3.9              |            |                                                                            |
    sys-kernel/liquorix-sources                         | 7.3.8              | RD         | https://liquorix.net/                                                      | Liquorix kernel is best one for desktop, multimedia and gaming workloads
                                                        | 7.3.9              |            |                                                                            |
-   sys-kernel/xanmod-kernel                            | 7.3.8              | RD         | https://www.kernel.org/                                                    | XanMod kernel built with Gentoo patches and cjktty
+   sys-kernel/xanmod-kernel                            | 7.3.10             | RD         | https://www.kernel.org/                                                    | XanMod kernel built with Gentoo patches and cjktty
                                                        | 7.3.9              |            |                                                                            |
    sys-kernel/xanmod-sources                           | 7.3.10             | RD         | https://xanmod.org                                                         | Full XanMod source, including the Gentoo patchset, cjktty and other patches
                                                        | 7.3.9              |            |                                                                            |
