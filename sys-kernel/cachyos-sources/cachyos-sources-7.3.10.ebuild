@@ -8,13 +8,13 @@ EXTRAVERSION="-cachyos"
 K_NOSETEXTRAVERSION="1"
 
 # Pin patch and config inputs so Manifest checks cover exact upstream bytes.
-CACHYOS_PATCHES_COMMIT="3fb94332113005a051a58b3e0e03700e088ae128"
-CACHYOS_CONFIGS_COMMIT="4f3651a47961a4d28771126da4c99ee94907e771"
+CACHYOS_PATCHES_COMMIT="fa940361a8192a92a08a0b5199deb06b26955265"
+CACHYOS_CONFIGS_COMMIT="710dbc14993dfc7f4f643fa0b0bf270d0e792cd9"
 CACHYOS_TAGREL="1"
 
 # Genpatches support - apply base and extras patches on top of CachyOS tarball
 K_WANT_GENPATCHES="base extras"
-K_GENPATCHES_VER="77"
+K_GENPATCHES_VER="12"
 
 # Exclude kernel version upgrade patches (10xx_linux-*.patch)
 # CachyOS tarball already includes the latest point release
@@ -27,13 +27,13 @@ K_NO_VERSION_CHECK="1"
 K_SECURITY_UNSUPPORTED="1"
 
 ZFS_COMMIT="ee9e4c47d2e1693b5c74ddceda8b528be3870b73"
-CJKTTY_PV="6.18.63"
+CJKTTY_PV="7.3.4"
 CKV="$(ver_cut 1-3)"
 CACHYOS_SERIES="$(ver_cut 1-2)"
 CACHYOS_PATCH_URI="https://github.com/CachyOS/kernel-patches/raw/${CACHYOS_PATCHES_COMMIT}/${CACHYOS_SERIES}"
 CACHYOS_CONFIG_URI="https://github.com/CachyOS/linux-cachyos/raw/${CACHYOS_CONFIGS_COMMIT}"
 CACHYOS_PATCH_PREFIX="cachyos-kernel-patches-${CACHYOS_PATCHES_COMMIT}-${CACHYOS_SERIES}"
-CACHYOS_CONFIG_PREFIX="linux-cachyos-lts-${CACHYOS_CONFIGS_COMMIT}"
+CACHYOS_CONFIG_PREFIX="linux-cachyos-${CACHYOS_CONFIGS_COMMIT}"
 
 inherit check-reqs kernel-2 optfeature cjktty
 
@@ -58,7 +58,7 @@ HOMEPAGE="
 SRC_URI+="
 	${KERNEL_URI}
 	${GENPATCHES_URI}
-	${CACHYOS_CONFIG_URI}/linux-cachyos-lts/config
+	${CACHYOS_CONFIG_URI}/linux-cachyos/config
 		-> ${CACHYOS_CONFIG_PREFIX}-config
 	bore? (
 		${CACHYOS_PATCH_URI}/sched/0001-bore-cachy.patch
@@ -72,15 +72,9 @@ SRC_URI+="
 		${CACHYOS_PATCH_URI}/sched/0001-prjc-cachy.patch
 			-> ${CACHYOS_PATCH_PREFIX}-prjc.patch
 	)
-	bmq-lfbmq? (
-		${CACHYOS_PATCH_URI}/sched/0001-prjc-cachy-lfbmq.patch
-			-> ${CACHYOS_PATCH_PREFIX}-prjc-lfbmq.patch
-	)
-	cachyos-hardened? (
-		${CACHYOS_PATCH_URI}/sched/0001-bore-cachy.patch
-			-> ${CACHYOS_PATCH_PREFIX}-bore.patch
-		${CACHYOS_PATCH_URI}/misc/0001-hardened.patch
-			-> ${CACHYOS_PATCH_PREFIX}-hardened.patch
+	muqss? (
+		https://github.com/ckolivas/linux/commit/4ceaa4d07af63d9d495f4cbb570547feb39d1236.patch
+			-> linux-ck-4ceaa4d07af63d9d495f4cbb570547feb39d1236-muqss.patch
 	)
 	rt? (
 		${CACHYOS_PATCH_URI}/misc/0001-rt-i915.patch
@@ -92,8 +86,28 @@ SRC_URI+="
 		${CACHYOS_PATCH_URI}/misc/0001-rt-i915.patch
 			-> ${CACHYOS_PATCH_PREFIX}-rt-i915.patch
 	)
+	cachyos-hardened? (
+		${CACHYOS_PATCH_URI}/sched/0001-bore-cachy.patch
+			-> ${CACHYOS_PATCH_PREFIX}-bore.patch
+		${CACHYOS_PATCH_URI}/misc/0001-hardened.patch
+			-> ${CACHYOS_PATCH_PREFIX}-hardened.patch
+		${CACHYOS_CONFIG_URI}/linux-cachyos-hardened/config
+			-> ${CACHYOS_CONFIG_PREFIX}-hardened-config
+	)
+	deckify? (
+		${CACHYOS_PATCH_URI}/misc/0001-acpi-call.patch
+			-> ${CACHYOS_PATCH_PREFIX}-acpi-call.patch
+		${CACHYOS_PATCH_URI}/misc/0001-handheld.patch
+			-> ${CACHYOS_PATCH_PREFIX}-handheld.patch
+		${CACHYOS_CONFIG_URI}/linux-cachyos-deckify/config
+			-> ${CACHYOS_CONFIG_PREFIX}-deckify-config
+	)
 	${CACHYOS_PATCH_URI}/misc/dkms-clang.patch
 		-> ${CACHYOS_PATCH_PREFIX}-dkms-clang.patch
+	aufs? (
+		${CACHYOS_PATCH_URI}/misc/0001-aufs-7.3-merge-v20260914.patch
+			-> ${CACHYOS_PATCH_PREFIX}-aufs.patch
+	)
 	kernel-builtin-zfs? (
 		https://github.com/cachyos/zfs/archive/${ZFS_COMMIT}.tar.gz
 			-> zfs-${ZFS_COMMIT}.tar.gz
@@ -103,25 +117,23 @@ SRC_URI+="
 LICENSE+=" kernel-builtin-zfs? ( BSD-2 CDDL GPL-3 MIT )"
 KEYWORDS="~amd64"
 IUSE+="
-	bore bmq pds bmq-lfbmq cachyos-hardened rt rt-bore +eevdf
-	kcfi cjk
-	autofdo propeller
-	llvm-lto-thin llvm-lto-full llvm-lto-thin-dist +llvm-lto-none
+	+bore bmq pds muqss cachyos-hardened rt rt-bore eevdf
+	server deckify aufs kcfi +rust cjk
+	+autofdo +propeller
+	+llvm-lto-thin llvm-lto-full llvm-lto-thin-dist llvm-lto-none
 	kernel-builtin-zfs
 	hz-ticks-100 hz-ticks-250 hz-ticks-300 hz-ticks-500 hz-ticks-600 hz-ticks-750 +hz-ticks-1000
 	+per-gov tickrate-periodic tickrate-idle +tickrate-full +preempt-full preempt-lazy
 	+o3 os debug +bbr3
-	+hugepage-always hugepage-madvise
+	hugepage-always hugepage-madvise
 	mgeneric mgeneric-v1 mgeneric-v2 mgeneric-v3 mgeneric-v4
 	+mnative mzen4
 "
 
-# The release tarball contains neither BORE nor PRJC; config symbols alone
-# do not install a scheduler. Rebase the pinned PRJC patches onto the
-# stable kernel's PID lifetime and fair-scheduler backports.
-# LTS keeps EEVDF as its default; optional patches never affect that path.
+# PRJC-LFBMQ has no 7.3 patch family
+# The hardened variant pins LTO_NONE in its upstream config.
 REQUIRED_USE+="
-	^^ ( bore bmq pds bmq-lfbmq cachyos-hardened rt rt-bore eevdf )
+	^^ ( bore bmq pds muqss cachyos-hardened rt rt-bore eevdf )
 	cachyos-hardened? ( llvm-lto-none )
 	propeller? ( !llvm-lto-full !llvm-lto-none )
 	autofdo? ( || ( llvm-lto-thin llvm-lto-full llvm-lto-thin-dist ) )
@@ -131,12 +143,17 @@ REQUIRED_USE+="
 	^^ ( tickrate-periodic tickrate-idle tickrate-full )
 	^^ ( preempt-full preempt-lazy )
 	?? ( o3 os debug )
-	^^ ( hugepage-always hugepage-madvise )
+	?? ( hugepage-always hugepage-madvise )
 	?? ( mgeneric mgeneric-v1 mgeneric-v2 mgeneric-v3 mgeneric-v4 mnative mzen4 )
 "
 
 RDEPEND+="
-	dev-util/pahole-cachyos
+	rust? (
+		>=dev-util/bindgen-0.72.1
+		|| ( >=dev-lang/rust-bin-1.85.0[rust-src] >=dev-lang/rust-1.85.0[rust-src] )
+	)
+	llvm-lto-none? ( dev-util/pahole )
+	!llvm-lto-none? ( dev-util/pahole-cachyos )
 	autofdo? ( dev-util/perf[libpfm] )
 	!llvm-lto-none? (
 		llvm-core/clang
@@ -217,39 +234,40 @@ src_prepare() {
 
 	if use bore || use rt-bore || use cachyos-hardened; then
 		eapply --fuzz=0 -- "${patches_prefix}-bore.patch"
-	elif use bmq || use pds || use bmq-lfbmq; then
-		local prjc=prjc
-		use bmq-lfbmq && prjc=prjc-lfbmq
-		cp "${patches_prefix}-${prjc}.patch" "${T}/${prjc}.patch" || die
-		eapply --fuzz=0 -d "${T}" -- "${FILESDIR}/cachyos-sources-6.18.55-${prjc}-rebase.patch"
-		eapply --fuzz=0 -d "${T}" -- "${FILESDIR}/cachyos-sources-6.18.65-${prjc}-rebase.patch"
-		if use bmq-lfbmq; then
-			eapply --fuzz=0 -d "${T}" -- "${FILESDIR}/cachyos-sources-6.18.66-prjc-lfbmq-rebase.patch"
-		fi
-		eapply --fuzz=0 -- "${T}/${prjc}.patch"
-		if ! use bmq-lfbmq; then
-			eapply --fuzz=0 -- "${FILESDIR}/cachyos-sources-6.18.66-prjc-idle-rq.patch"
-		fi
-		eapply --fuzz=0 -- "${FILESDIR}/cachyos-sources-6.18.55-prjc-blk-plug.patch"
-		eapply --fuzz=0 -- "${FILESDIR}/cachyos-sources-prjc-futex-schedule.patch"
-		eapply --fuzz=0 -- "${FILESDIR}/cachyos-sources-6.18.55-prjc-mm-cid.patch"
-	fi
-
-	if use cachyos-hardened; then
-		cp "${patches_prefix}-hardened.patch" "${T}/hardened.patch" || die
-		eapply --fuzz=0 -d "${T}" -- "${FILESDIR}/cachyos-sources-6.18.55-hardened-rebase.patch"
-		eapply --fuzz=0 -d "${T}" -- "${FILESDIR}/cachyos-sources-6.18.64-hardened-rebase.patch"
-		eapply --fuzz=0 -d "${T}" -- "${FILESDIR}/cachyos-sources-6.18.65-hardened-rebase.patch"
-		eapply --fuzz=0 -d "${T}" -- "${FILESDIR}/cachyos-sources-6.18.66-hardened-rebase.patch"
-		eapply --fuzz=0 -- "${T}/hardened.patch"
-		eapply --fuzz=0 -- "${FILESDIR}/cachyos-sources-6.18.55-hardened-canary-stub.patch"
+	elif use muqss; then
+		cp "${DISTDIR}/linux-ck-4ceaa4d07af63d9d495f4cbb570547feb39d1236-muqss.patch" "${T}/scheduler.patch" || die
+		eapply --fuzz=0 -d "${T}" -- "${FILESDIR}/cachyos-sources-7.3.0-muqss-rebase.patch"
+		eapply --fuzz=0 -- "${T}/scheduler.patch"
+	elif use bmq || use pds; then
+		eapply --fuzz=0 -- "${patches_prefix}-prjc.patch"
 	fi
 
 	if use rt || use rt-bore; then
 		eapply "${patches_prefix}-rt-i915.patch"
 	fi
 
-	cp "${configs_prefix}-config" .config || die
+	if use cachyos-hardened; then
+		cp "${patches_prefix}-hardened.patch" "${T}/hardened.patch" || die
+		eapply --fuzz=0 -d "${T}" -- "${FILESDIR}/cachyos-sources-7.3.8-hardened-rebase.patch"
+		eapply --fuzz=0 -- "${T}/hardened.patch"
+	fi
+
+	if use deckify; then
+		eapply "${patches_prefix}-acpi-call.patch"
+		eapply --fuzz=0 -- "${patches_prefix}-handheld.patch"
+	fi
+
+	if use aufs; then
+		eapply "${patches_prefix}-aufs.patch"
+	fi
+
+	if use deckify; then
+		cp "${configs_prefix}-deckify-config" .config || die
+	elif use cachyos-hardened; then
+		cp "${configs_prefix}-hardened-config" .config || die
+	else
+		cp "${configs_prefix}-config" .config || die
+	fi
 
 	if use kcfi || use propeller || ! use llvm-lto-none; then
 		eapply "${patches_prefix}-dkms-clang.patch"
@@ -264,7 +282,11 @@ src_prepare() {
 	# Keep source directory and kernel release on kernel-2.eclass's revision suffix.
 	echo "${KV_FULL#${PV}}" > localversion.20-pkgname || die
 
-	scripts/config -e CACHY || die
+	if use server; then
+		scripts/config -d CACHY || die
+	else
+		scripts/config -e CACHY || die
+	fi
 
 	if use cjk; then
 		scripts/config --keep-case -e FONT_CJK_16x16 || die
@@ -273,14 +295,44 @@ src_prepare() {
 
 	if use bore || use cachyos-hardened; then
 		scripts/config -e SCHED_BORE || die
-	elif use bmq || use bmq-lfbmq; then
+	elif use bmq; then
 		scripts/config -e SCHED_ALT -e SCHED_BMQ || die
 	elif use pds; then
 		scripts/config -e SCHED_ALT -d SCHED_BMQ -e SCHED_PDS || die
+	elif use muqss; then
+		# POC is included by fair.c, which MuQSS does not build.
+		scripts/config -e SCHED_MUQSS -d SCHED_POC_SELECTOR || die
 	elif use rt; then
 		scripts/config -e PREEMPT_RT || die
 	elif use rt-bore; then
 		scripts/config -e SCHED_BORE -e PREEMPT_RT || die
+	fi
+
+	if use deckify; then
+		scripts/config -e ACPI_CALL || die
+	fi
+
+	if use aufs; then
+		scripts/config -m AUFS_FS || die
+	fi
+
+	if use deckify; then
+		# Upstream handheld config knobs from linux-cachyos-deckify prepare()
+		scripts/config \
+			-d RCU_LAZY_DEFAULT_OFF \
+			-e AMD_PRIVATE_COLOR \
+			-m SENSORS_STEAMDECK \
+			-m MFD_STEAMDECK \
+			-m SND_SOC_AW87XXX \
+			-m HID_ASUS_ALLY \
+			-m HID_LENOVO_GO \
+			-m HID_LENOVO_GO_S \
+			-m ZOTAC_ZONE_HID \
+			-m LEDS_STEAMDECK \
+			-m LEDS_VALVE \
+			-m ZOTAC_ZONE_PLATFORM \
+			-m EXTCON_STEAMDECK \
+			-m HID_MSI || die
 	fi
 
 	### Enable KCFI
@@ -288,7 +340,7 @@ src_prepare() {
 		scripts/config -e CFI -e CFI_AUTO_DEFAULT || die
 	else
 		# https://github.com/openzfs/zfs/issues/15911
-		scripts/config -d CFI -d CFI_CLANG -e CFI_PERMISSIVE || die
+		scripts/config -d CFI -e CFI_PERMISSIVE || die
 	fi
 
 	### Select LLVM level
@@ -306,10 +358,17 @@ src_prepare() {
 			-e LTO_NONE || die
 	fi
 
-	if use llvm-lto-none; then
+	if use rust; then
 		scripts/config --set-str DRM_PANIC_SCREEN qr_code -e DRM_PANIC_SCREEN_QR_CODE \
 			--set-str DRM_PANIC_SCREEN_QR_CODE_URL "https://panic.archlinux.org/panic_report#" \
 			--set-val DRM_PANIC_SCREEN_QR_VERSION 40 || die
+	else
+		# Upstream hardened ships without Binder; the main config uses the Rust
+		# Binder, so fall back to the C implementation only there.
+		scripts/config -d RUST -d ANDROID_BINDER_IPC_RUST || die
+		if ! use cachyos-hardened; then
+			scripts/config -e ANDROID_BINDER_IPC -e ANDROID_BINDERFS || die
+		fi
 	fi
 
 	if use hz-ticks-100; then
@@ -341,7 +400,7 @@ src_prepare() {
 	elif use tickrate-full; then
 		scripts/config \
 			-d HZ_PERIODIC -d NO_HZ_IDLE -d CONTEXT_TRACKING_FORCE \
-			-e NO_HZ_FULL_NODEF -e NO_HZ_FULL -e NO_HZ -e NO_HZ_COMMON \
+			-e NO_HZ_FULL -e NO_HZ -e NO_HZ_COMMON \
 			-e CONTEXT_TRACKING || die
 	fi
 
@@ -391,10 +450,11 @@ src_prepare() {
 			-e DEFAULT_FQ || die
 	fi
 
-	if use hugepage-always; then
-		scripts/config -d TRANSPARENT_HUGEPAGE_MADVISE -e TRANSPARENT_HUGEPAGE_ALWAYS || die
-	elif use hugepage-madvise; then
+	# Follow the upstream variant default unless a THP mode is selected.
+	if use hugepage-madvise || { use server && ! use hugepage-always; }; then
 		scripts/config -d TRANSPARENT_HUGEPAGE_ALWAYS -e TRANSPARENT_HUGEPAGE_MADVISE || die
+	else
+		scripts/config -d TRANSPARENT_HUGEPAGE_MADVISE -e TRANSPARENT_HUGEPAGE_ALWAYS || die
 	fi
 
 	for march_flag in "${march_flags[@]}"; do
@@ -441,6 +501,11 @@ pkg_pretend() {
 }
 
 pkg_setup() {
+	if use muqss; then
+		ewarn "USE=muqss disables sched_ext (CONFIG_SCHED_CLASS_EXT)."
+		ewarn "SCX schedulers cannot take over, even if the loader reports them as running."
+	fi
+
 	ewarn ""
 	ewarn "${PN} is *not* supported by the Gentoo Kernel Project in any way."
 	ewarn "Report ebuild issues to https://github.com/gentoo-zh/overlay."
