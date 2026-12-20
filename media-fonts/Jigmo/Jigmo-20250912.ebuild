@@ -5,7 +5,7 @@ EAPI=8
 
 inherit font
 
-DESCRIPTION="A free, open-source font containing kanji characters"
+DESCRIPTION="A Mincho-style kanji font"
 HOMEPAGE="https://kamichikoichi.github.io/jigmo/"
 SRC_URI="https://kamichikoichi.github.io/jigmo/${P}.zip"
 S="${WORKDIR}"
