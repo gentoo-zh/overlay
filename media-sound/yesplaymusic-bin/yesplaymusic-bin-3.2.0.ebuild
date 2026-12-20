@@ -3,7 +3,7 @@
 
 EAPI=8
 
-inherit desktop xdg
+inherit desktop optfeature xdg
 
 DESCRIPTION="Desktop music player with a plugin system"
 HOMEPAGE="https://github.com/qier222/YesPlayMusic"
@@ -11,42 +11,36 @@ SRC_URI="https://github.com/qier222/YesPlayMusic/releases/download/v${PV}/YesPla
 
 S="${WORKDIR}/YesPlayMusic-${PV}-linux-x64"
 
-LICENSE="MIT"
+LICENSE="GPL-3"
+# Dependent module licenses
+LICENSE+=" Apache-2.0 BSD BSD-2 LGPL-2.1 MIT OFL-1.1"
 SLOT="0"
 KEYWORDS="-* ~amd64"
 
 RESTRICT="strip"
 
+# The libraries are loaded with dlopen.
 RDEPEND="
 	sys-libs/glibc
-	app-accessibility/at-spi2-core:2
 	dev-libs/glib:2
-	dev-libs/wayland
+	>=gui-libs/gtk-4.14:4
 	media-libs/fontconfig
 	media-libs/harfbuzz
-	media-libs/libepoxy
 	media-video/mpv:0[libmpv]
-	net-libs/libsoup:3.0
-	net-libs/webkit-gtk:4.1
 	x11-libs/cairo
 	x11-libs/gdk-pixbuf:2
-	x11-libs/gtk+:3
 	x11-libs/pango
 "
 
-QA_PREBUILT="
-	opt/YesPlayMusic/yesplaymusic
-	opt/YesPlayMusic/yesplaymusic-web-sign-in
-	opt/YesPlayMusic/lib/*.so
-"
+QA_PREBUILT="usr/bin/yesplaymusic"
 
 src_install() {
-	insinto /opt/YesPlayMusic
-	doins -r data lib
-	exeinto /opt/YesPlayMusic
-	doexe yesplaymusic yesplaymusic-web-sign-in
-	dosym -r /opt/YesPlayMusic/yesplaymusic /usr/bin/yesplaymusic
-
+	dobin yesplaymusic
 	domenu yesplaymusic.desktop
 	newicon -s 512 yesplaymusic.png yesplaymusic.png
+}
+
+pkg_postinst() {
+	xdg_pkg_postinst
+	optfeature "web sign-in" net-libs/webkit-gtk:6
 }
