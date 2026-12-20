@@ -1,6 +1,6 @@
 - Reponame: **`gentoo-zh`**
 
-(The last generation time: 2026-12-21 02:18:07 CST)
+(The last generation time: 2026-12-21 04:52:09 CST)
 
 ### Packages
 
@@ -1048,7 +1048,7 @@
    sys-kernel/gentoo-cjk-sources                       | 6.12.122           | RD         | https://github.com/gentoo-zh/cjktty-patches                                | Gentoo kernel sources with the cjktty patch for CJK text on the console
                                                        | 6.12.123           |            |                                                                            |
                                                        | 6.18.68            |            |                                                                            |
-                                                       | 6.18.69            |            |                                                                            |
+                                                       | 6.18.70            |            |                                                                            |
                                                        | 7.3.10             |            |                                                                            |
                                                        | 7.3.9              |            |                                                                            |
    sys-kernel/liquorix-sources                         | 7.3.8              | RD         | https://liquorix.net/                                                      | Liquorix kernel is best one for desktop, multimedia and gaming workloads
