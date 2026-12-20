@@ -1,6 +1,6 @@
 - Reponame: **`gentoo-zh`**
 
-(The last generation time: 2026-12-20 05:24:46 CST)
+(The last generation time: 2026-12-20 11:54:50 CST)
 
 ### Packages
 
@@ -1024,10 +1024,11 @@
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  sys-process/witr                                      | 0.4.0              |            | https://github.com/pranshuparmar/witr                                      | Trace any process, port, container, or file back to what started it
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
- virtual/dist-kernel                                   | 6.12.121-r100      |            |                                                                            | Virtual to depend on any Distribution Kernel
-                                                       | 6.12.122-r100      |            |                                                                            |
-                                                       | 6.18.67-r100       |            |                                                                            |
+ virtual/dist-kernel                                   | 6.12.122-r100      |            |                                                                            | Virtual to depend on any Distribution Kernel
+                                                       | 6.12.123-r100      |            |                                                                            |
                                                        | 6.18.68-r100       |            |                                                                            |
+                                                       | 6.18.69-r100       |            |                                                                            |
+                                                       | 7.3.10-r100        |            |                                                                            |
                                                        | 7.3.8-r100         |            |                                                                            |
                                                        | 7.3.9-r100         |            |                                                                            |
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
@@ -1035,17 +1036,14 @@
    sys-kernel/cachyos-sources                          | 6.18.68-r1         | RD         | https://cachyos.org                                                        | Archlinux kernel based on different schedulers and performance improvements
                                                        | 7.3.9-r1           |            |                                                                            |
      dev-util/pahole-cachyos                           | 1.32               | RD         | https://git.kernel.org/pub/scm/devel/pahole/pahole.git/                    | pahole/DWARF utilities with CachyOS merged-CU lang_exclude fixes
-   sys-kernel/gentoo-cjk-kernel                        | 6.12.121           | RD         | https://github.com/gentoo-zh/cjktty-patches                                | Distribution kernel with the cjktty patch for CJK text on the console
-                                                       | 6.12.122           |            |                                                                            |
-                                                       | 6.18.67            |            |                                                                            |
+   sys-kernel/gentoo-cjk-kernel                        | 6.12.122           | RD         | https://github.com/gentoo-zh/cjktty-patches                                | Distribution kernel with the cjktty patch for CJK text on the console
+                                                       | 6.12.123           |            |                                                                            |
                                                        | 6.18.68            |            |                                                                            |
-                                                       | 7.3.8              |            |                                                                            |
+                                                       | 6.18.69            |            |                                                                            |
+                                                       | 7.3.10             |            |                                                                            |
                                                        | 7.3.9              |            |                                                                            |
-   sys-kernel/gentoo-cjk-kernel-bin                    | 6.12.121           | RD         | https://github.com/gentoo-zh/cjktty-patches                                | Pre-built distribution kernel with the cjktty patch for CJK on the console
-                                                       | 6.12.122           |            |                                                                            |
-                                                       | 6.18.67            |            |                                                                            |
+   sys-kernel/gentoo-cjk-kernel-bin                    | 6.12.122           | RD         | https://github.com/gentoo-zh/cjktty-patches                                | Pre-built distribution kernel with the cjktty patch for CJK on the console
                                                        | 6.18.68            |            |                                                                            |
-                                                       | 7.3.8              |            |                                                                            |
                                                        | 7.3.9              |            |                                                                            |
    sys-kernel/gentoo-cjk-sources                       | 6.12.122           | RD         | https://github.com/gentoo-zh/cjktty-patches                                | Gentoo kernel sources with the cjktty patch for CJK text on the console
                                                        | 6.12.123           |            |                                                                            |
