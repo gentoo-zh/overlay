@@ -1,6 +1,6 @@
 - Reponame: **`gentoo-zh`**
 
-(The last generation time: 2026-12-21 04:52:09 CST)
+(The last generation time: 2026-12-21 04:53:18 CST)
 
 ### Packages
 
@@ -1029,6 +1029,7 @@
                                                        | 6.12.123-r100      |            |                                                                            |
                                                        | 6.18.68-r100       |            |                                                                            |
                                                        | 6.18.69-r100       |            |                                                                            |
+                                                       | 6.18.70-r100       |            |                                                                            |
                                                        | 7.3.10-r100        |            |                                                                            |
                                                        | 7.3.9-r100         |            |                                                                            |
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
@@ -1040,6 +1041,7 @@
                                                        | 6.12.123           |            |                                                                            |
                                                        | 6.18.68            |            |                                                                            |
                                                        | 6.18.69            |            |                                                                            |
+                                                       | 6.18.70            |            |                                                                            |
                                                        | 7.3.10             |            |                                                                            |
                                                        | 7.3.9              |            |                                                                            |
    sys-kernel/gentoo-cjk-kernel-bin                    | 6.12.122           | RD         | https://github.com/gentoo-zh/cjktty-patches                                | Pre-built distribution kernel with the cjktty patch for CJK on the console
