@@ -1,6 +1,6 @@
 - Reponame: **`gentoo-zh`**
 
-(The last generation time: 2026-12-20 20:03:19 CST)
+(The last generation time: 2026-12-20 20:04:21 CST)
 
 ### Packages
 
@@ -576,7 +576,7 @@
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  mail-client/proton-mail-bin                           | 1.16.1             |            | https://proton.me/mail                                                     | Proton official desktop application for Proton Mail and Proton Calendar
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
- media-fonts/Jigmo                                     | 20250912           |            | https://kamichikoichi.github.io/jigmo/                                     | A free, open-source font containing kanji characters
+ media-fonts/Jigmo                                     | 20250912           |            | https://kamichikoichi.github.io/jigmo/                                     | A Mincho-style kanji font
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  media-fonts/Plangothic                                | 2.9.5795           |            | https://github.com/Fitzgerald-Porthmouth-Koenigsegg/Plangothic_Project     | 遍黑体项目（Plangothic Project）
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
