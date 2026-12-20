@@ -15,7 +15,7 @@ PATCHSET=linux-gentoo-patches-7.3.8
 # forked to git.gentoo.org:fork/fedora/kernel
 CONFIG_VER=7.3.5-gentoo
 GENTOO_CONFIG_P=gentoo-kernel-config-g19
-SHA256SUM_DATE=20261206
+SHA256SUM_DATE=20261219
 # Debian kconfig commit from:
 # https://salsa.debian.org/kernel-team/linux/-/tree/debian/latest/debian/
 DEBIAN_COMMIT=d9d0c4f7eab1b424d98882928f7bf655b355234d
