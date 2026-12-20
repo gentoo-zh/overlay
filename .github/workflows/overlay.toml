@@ -2616,6 +2616,13 @@ use_latest_release = true
 prefix = "et-v"
 github_account = "xz-dev"
 
+["net-misc/eve-ng-integration"]
+source = "github"
+github = "SmartFinn/eve-ng-integration"
+use_latest_release = true
+prefix = "v"
+github_account = "NoahAcco"
+
 ["net-misc/flyctl-bin"]
 source = "github"
 github = "superfly/flyctl"
