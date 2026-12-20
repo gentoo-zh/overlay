@@ -1,6 +1,6 @@
 - Reponame: **`gentoo-zh`**
 
-(The last generation time: 2026-12-21 04:53:18 CST)
+(The last generation time: 2026-12-21 06:03:50 CST)
 
 ### Packages
 
@@ -1045,7 +1045,10 @@
                                                        | 7.3.10             |            |                                                                            |
                                                        | 7.3.9              |            |                                                                            |
    sys-kernel/gentoo-cjk-kernel-bin                    | 6.12.122           | RD         | https://github.com/gentoo-zh/cjktty-patches                                | Pre-built distribution kernel with the cjktty patch for CJK on the console
+                                                       | 6.12.123           |            |                                                                            |
                                                        | 6.18.68            |            |                                                                            |
+                                                       | 6.18.69            |            |                                                                            |
+                                                       | 7.3.10             |            |                                                                            |
                                                        | 7.3.9              |            |                                                                            |
    sys-kernel/gentoo-cjk-sources                       | 6.12.122           | RD         | https://github.com/gentoo-zh/cjktty-patches                                | Gentoo kernel sources with the cjktty patch for CJK text on the console
                                                        | 6.12.123           |            |                                                                            |
