@@ -1,6 +1,6 @@
 - Reponame: **`gentoo-zh`**
 
-(The last generation time: 2026-12-21 06:03:50 CST)
+(The last generation time: 2026-12-21 14:44:29 CST)
 
 ### Packages
 
@@ -1048,6 +1048,7 @@
                                                        | 6.12.123           |            |                                                                            |
                                                        | 6.18.68            |            |                                                                            |
                                                        | 6.18.69            |            |                                                                            |
+                                                       | 6.18.70            |            |                                                                            |
                                                        | 7.3.10             |            |                                                                            |
                                                        | 7.3.9              |            |                                                                            |
    sys-kernel/gentoo-cjk-sources                       | 6.12.122           | RD         | https://github.com/gentoo-zh/cjktty-patches                                | Gentoo kernel sources with the cjktty patch for CJK text on the console
