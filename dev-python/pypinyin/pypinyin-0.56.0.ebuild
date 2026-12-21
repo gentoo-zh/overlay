@@ -26,8 +26,9 @@ distutils_enable_tests pytest
 
 src_prepare() {
 	distutils-r1_src_prepare
-	sed -i '/^universal=1$/d' setup.cfg || die
-	sed -i '/License ::/d' setup.py || die
+	# metadata lives in pyproject.toml; these only conflict with it
+	rm setup.py setup.cfg || die
+	sed -i -e '/License ::/d' -e 's/^license = {text = "MIT"}$/license = "MIT"/' pyproject.toml || die
 	sed -i -e '/--cov/d' pytest.ini || die
 }
 
