@@ -1,6 +1,6 @@
 - Reponame: **`gentoo-zh`**
 
-(The last generation time: 2026-12-21 15:34:55 CST)
+(The last generation time: 2026-12-21 15:43:08 CST)
 
 ### Packages
 
@@ -906,7 +906,7 @@
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  net-proxy/doona                                       | 0.1.0_rc8          |            | https://github.com/Zakkaus/doona                                           | Web UI for the daeuniverse engines
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
- net-proxy/flclash-bin                                 | 0.9.6              |            | https://github.com/concord-net/FlClash                                     | A multi-platform proxy client based on ClashMeta
+ net-proxy/flclash-bin                                 | 0.9.7              |            | https://github.com/concord-net/FlClash                                     | A multi-platform proxy client based on ClashMeta
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  net-proxy/honk                                        | 0.1.0_beta7        |            | https://github.com/daeuniverse/honk                                        | Transparent proxy based on eBPF, inspired by dae and sing-box
                                                        | 9999               |            |                                                                            |
