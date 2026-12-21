@@ -46,7 +46,7 @@ QA_PRESTRIPPED="
 	/opt/FlClash/FlClashCore
 	/opt/FlClash/libconcord_tsnet.so
 	/opt/FlClash/lib/libapp.so
-	/opt/FlClash/lib/librust_api.so
+	/opt/FlClash/lib/libnative.so
 	/opt/FlClash/lib/libflutter_linux_gtk.so
 "
 
@@ -67,7 +67,7 @@ src_prepare() {
 }
 
 src_install() {
-	domenu usr/share/applications/FlClash.desktop
+	domenu usr/share/applications/com.follow.clash.desktop
 	doicon -s 128 usr/share/icons/hicolor/128x128/apps/FlClash.png
 	doicon -s 256 usr/share/icons/hicolor/256x256/apps/FlClash.png
 
