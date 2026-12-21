@@ -1,6 +1,6 @@
 - Reponame: **`gentoo-zh`**
 
-(The last generation time: 2026-12-21 15:43:08 CST)
+(The last generation time: 2026-12-21 16:24:11 CST)
 
 ### Packages
 
@@ -645,7 +645,7 @@
  media-gfx/opencadstudio                               | 2026.51            |            | https://github.com/HakanSeven12/OpenCADStudio                              | 2D drafting and 3D modeling application with native DWG and DXF support
                                                        | 9999               |            |                                                                            |
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
- media-gfx/opencadstudio-bin                           | 2026.51            |            | https://www.opencadstudio.com/                                             | 2D drafting and 3D CAD editor with native DWG and DXF support
+ media-gfx/opencadstudio-bin                           | 2026.52            |            | https://www.opencadstudio.com/                                             | 2D drafting and 3D CAD editor with native DWG and DXF support
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  media-gfx/scangearmp                                  | 2.4.10-r2          |            | https://www.canon.com                                                      | Driver and utility package for Canon scanners
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
