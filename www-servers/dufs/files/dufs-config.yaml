@@ -14,7 +14,7 @@ allow-all: false
 allow-upload: true
 allow-delete: true
 allow-search: true
-allow-symlink: false
+external-symlinks: false
 allow-archive: true
 enable-cors: false
 render-index: true

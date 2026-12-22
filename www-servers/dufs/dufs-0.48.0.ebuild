@@ -3,7 +3,7 @@
 
 EAPI=8
 
-RUST_MIN_VER="1.87.0"
+RUST_MIN_VER="1.89.0"
 
 inherit cargo systemd shell-completion
 
@@ -16,7 +16,7 @@ SRC_URI="
 
 LICENSE="|| ( Apache-2.0 MIT )"
 # Dependent crate licenses
-LICENSE+=" Apache-2.0 BSD ISC MIT MPL-2.0 Unicode-DFS-2016"
+LICENSE+=" Apache-2.0 BSD CDLA-Permissive-2.0 ISC MIT Unicode-3.0 ZLIB"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64 ~riscv"
 
@@ -58,4 +58,14 @@ src_install() {
 	dobashcomp "completions/${PN}"
 	dofishcomp "completions/${PN}.fish"
 	dozshcomp "completions/_${PN}"
+}
+
+pkg_postinst() {
+	local v
+	for v in ${REPLACING_VERSIONS}; do
+		if ver_test "${v}" -lt 0.48.0; then
+			ewarn "allow-symlink was renamed to external-symlinks. dufs refuses to start"
+			ewarn "with the old key, so update your files in ${EROOT}/etc/${PN}."
+		fi
+	done
 }
