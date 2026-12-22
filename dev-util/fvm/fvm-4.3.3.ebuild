@@ -17,6 +17,8 @@ LICENSE="MIT"
 SLOT="0"
 KEYWORDS="~amd64"
 
+QA_FLAGS_IGNORED="usr/lib.*/fvm\.snapshot"
+
 RDEPEND="dev-lang/dart"
 DEPEND="${RDEPEND}"
 
