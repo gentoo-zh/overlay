@@ -1,6 +1,6 @@
 - Reponame: **`gentoo-zh`**
 
-(The last generation time: 2026-12-22 16:31:40 CST)
+(The last generation time: 2026-12-22 16:32:32 CST)
 
 ### Packages
 
@@ -430,7 +430,7 @@
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  dev-util/deepseek-harness                             | 0.3.0_rc4          |            | https://github.com/deepseek-ai/deepseek-harness                            | DeepSeek Harness: an agent harness by DeepSeek AI (dsh CLI)
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
- dev-util/fvm                                          | 4.3.2              |            | https://github.com/btwld/fvm                                               | Flutter Version Management
+ dev-util/fvm                                          | 4.3.3              |            | https://github.com/btwld/fvm                                               | Flutter Version Management
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  dev-util/gemini-cli                                   | 0.74.1             |            | https://github.com/google-gemini/gemini-cli                                | Gemini CLI - a command-line AI workflow tool by Google
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
@@ -468,7 +468,7 @@
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  dev-util/opencode-desktop-bin                         | 2.6.6              |            | https://opencode.ai                                                        | Desktop application for the OpenCode AI coding agent
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
- dev-util/orca-ide-bin                                 | 1.4.316            |            | https://orca.dev                                                           | AI agent IDE for orchestrating coding agents in parallel worktrees
+ dev-util/orca-ide-bin                                 | 1.4.318            |            | https://orca.dev                                                           | AI agent IDE for orchestrating coding agents in parallel worktrees
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  dev-util/osc                                          | 1.28.0             |            | https://github.com/openSUSE/osc                                            | The Command Line Interface to work with an Open Build Service
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
@@ -762,7 +762,7 @@
                                                        | 9.0.0.261201001    |            |                                                                            |
    dev-util/execstack                                  | 0_pre20130503-r1   | BD         | https://people.redhat.com/jakub/prelink/                                   | set the executable stack flag of ELF binaries and libraries
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
- net-im/linuxqq-wayland-fix                            | 0.2.41             |            | https://github.com/SHORiN-KiWATA/linuxqq-wayland-fix                       | Wayland fixes for the Linux QQ client (screen sharing, clipboard, screenshots)
+ net-im/linuxqq-wayland-fix                            | 0.2.42             |            | https://github.com/SHORiN-KiWATA/linuxqq-wayland-fix                       | Wayland fixes for the Linux QQ client (screen sharing, clipboard, screenshots)
                                                        | 9999               |            |                                                                            |
    net-im/tencent-qq                                   | 3.2.35_p261103-r1  | RD         | https://im.qq.com/index/#/linux                                            | The new version of the official linux-qq
                                                        | 3.2.36_p261202-r1  |            |                                                                            |
@@ -782,7 +782,7 @@
  net-im/telegram-desktop                               | 7.4.7              |            | https://desktop.telegram.org                                               | Official desktop client for Telegram
                                                        | 7.5.3              |            |                                                                            |
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
- net-im/vesktop-bin                                    | 1.7.2              |            | https://github.com/Vencord/Vesktop                                         | Discord Desktop with Vencord preinstalled
+ net-im/vesktop-bin                                    | 1.7.3              |            | https://github.com/Vencord/Vesktop                                         | Discord Desktop with Vencord preinstalled
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  net-im/wechat                                         | 4.1.13.29          |            | https://linux.weixin.qq.com/                                               | Weixin for Linux
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
