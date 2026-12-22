@@ -74,6 +74,7 @@ QA_PREBUILT="
 	opt/${PN}/resources/orcad-template/targets/linux-*/node_modules/node-pty/build/Release/journal-file-lock
 	opt/${PN}/resources/orcad-template/targets/linux-*/node_modules/node-pty/build/Release/pty.node
 	opt/${PN}/resources/ripgrep/linux-*/rg
+	opt/${PN}/resources/runtime/bun-aot/orca-runtime
 "
 
 # Exclude remote SSH/WSL orcad-template target binaries (cross-arch and musl payloads)
