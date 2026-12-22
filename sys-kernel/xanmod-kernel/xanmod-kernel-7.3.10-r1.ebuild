@@ -18,12 +18,12 @@ inherit kernel-build toolchain-funcs llvm-r2 cjktty
 MY_P=linux-${PV%.*}
 # Note: to bump xanmod, check PATCHSET in sys-kernel/gentoo-kernel
 PATCHSET=linux-gentoo-patches-7.3.8
-XV="1"
+XV="2"
 
 SRC_URI+="
 	https://cdn.kernel.org/pub/linux/kernel/v$(ver_cut 1).x/${MY_P}.tar.xz
 	https://distfiles.gentoo.org/pub/proj/dist-kernel/patchsets/$(ver_cut 1-2)/${PATCHSET}.tar.xz
-	https://downloads.sourceforge.net/project/xanmod/releases/main/${PV}-xanmod1/patch-${PV}-xanmod1.xz
+	https://downloads.sourceforge.net/project/xanmod/releases/main/${PV}-xanmod2/patch-${PV}-xanmod2.xz
 "
 S=${WORKDIR}/${MY_P}
 LICENSE+=" GPL-2"
