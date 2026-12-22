@@ -1,6 +1,6 @@
 - Reponame: **`gentoo-zh`**
 
-(The last generation time: 2026-12-22 16:05:16 CST)
+(The last generation time: 2026-12-22 16:31:40 CST)
 
 ### Packages
 
@@ -535,7 +535,7 @@
  games-action/vintagestory                             | 1.19.8             |            | https://www.vintagestory.at/                                               | Uncompromising wilderness survival sandbox game (requires paid account)
                                                        | 1.20.12            |            |                                                                            |
                                                        | 1.21.6             |            |                                                                            |
-                                                       | 1.22.7             |            |                                                                            |
+                                                       | 1.22.8             |            |                                                                            |
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  games-arcade/osu-lazer-bin                            | 2026.1117.0        |            | https://osu.ppy.sh/                                                        | A free-to-win rhythm game. Rhythm is just a click away!
                                                        | 2026.1215.0        |            |                                                                            |
@@ -550,7 +550,7 @@
  games-server/vintagestory-server                      | 1.19.8             |            | https://www.vintagestory.at/                                               | Dedicated game server for Vintage Story
                                                        | 1.20.12            |            |                                                                            |
                                                        | 1.21.0             |            |                                                                            |
-                                                       | 1.22.7             |            |                                                                            |
+                                                       | 1.22.8             |            |                                                                            |
    acct-group/vintagestory                             | 0                  | RD         |                                                                            | User group for Vintage Story Server
    acct-user/vintagestory                              | 0                  | RD         |                                                                            | User for Vintage Story Server
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
