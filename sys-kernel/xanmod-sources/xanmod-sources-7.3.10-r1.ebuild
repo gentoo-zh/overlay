@@ -20,7 +20,7 @@ MY_P=linux-${PV%.*}
 DESCRIPTION="Full XanMod source, including the Gentoo patchset, cjktty and other patches"
 HOMEPAGE="https://xanmod.org"
 
-XANMOD_VERSION="1"
+XANMOD_VERSION="2"
 XANMOD_URI="https://downloads.sourceforge.net/project/xanmod/releases/main"
 OKV="${OKV}-xanmod"
 SRC_URI+="
