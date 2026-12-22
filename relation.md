@@ -1,6 +1,6 @@
 - Reponame: **`gentoo-zh`**
 
-(The last generation time: 2026-12-22 14:02:30 CST)
+(The last generation time: 2026-12-22 14:03:52 CST)
 
 ### Packages
 
@@ -1064,7 +1064,7 @@
                                                        | 7.3.9              |            |                                                                            |
    sys-kernel/xanmod-kernel                            | 7.3.10             | RD         | https://www.kernel.org/                                                    | XanMod kernel built with Gentoo patches and cjktty
                                                        | 7.3.9              |            |                                                                            |
-   sys-kernel/xanmod-sources                           | 7.3.10             | RD         | https://xanmod.org                                                         | Full XanMod source, including the Gentoo patchset, cjktty and other patches
+   sys-kernel/xanmod-sources                           | 7.3.10-r1          | RD         | https://xanmod.org                                                         | Full XanMod source, including the Gentoo patchset, cjktty and other patches
                                                        | 7.3.9              |            |                                                                            |
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  virtual/v2ray-domain-list-community                   | 0                  |            |                                                                            | Virtual for v2ray-domain-list-community
