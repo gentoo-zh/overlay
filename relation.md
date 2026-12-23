@@ -1,6 +1,6 @@
 - Reponame: **`gentoo-zh`**
 
-(The last generation time: 2026-12-23 20:36:48 CST)
+(The last generation time: 2026-12-23 23:49:11 CST)
 
 ### Packages
 
@@ -537,9 +537,9 @@
                                                        | 1.21.6             |            |                                                                            |
                                                        | 1.22.8             |            |                                                                            |
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
- games-arcade/osu-lazer-bin                            | 2026.1117.0        |            | https://osu.ppy.sh/                                                        | A free-to-win rhythm game. Rhythm is just a click away!
-                                                       | 2026.1215.0        |            |                                                                            |
+ games-arcade/osu-lazer-bin                            | 2026.1215.0        |            | https://osu.ppy.sh/                                                        | A free-to-win rhythm game. Rhythm is just a click away!
                                                        | 2026.1222.0        |            |                                                                            |
+                                                       | 2026.1223.1        |            |                                                                            |
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  games-emulation/onscripter-yuri                       | 0.7.6              |            | https://github.com/YuriSizuku/OnscripterYuri                               | An enhancement ONScripter project porting to many platforms, especially web
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
