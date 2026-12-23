@@ -181,6 +181,7 @@ CRATES="
 	serde@1.0.229
 	serde_core@1.0.229
 	serde_derive@1.0.229
+	serde_json@1.0.151
 	serde_json@1.0.157
 	serde_spanned@1.1.1
 	serde_spanned@1.1.3
@@ -289,33 +290,10 @@ inherit xdg cargo cmake python-any-r1 optfeature flag-o-matic
 DESCRIPTION="Official desktop client for Telegram"
 HOMEPAGE="https://desktop.telegram.org https://github.com/telegramdesktop/tdesktop"
 
-MY_P="tdesktop-${PV}"
-# Upstream has published no full tarball for this release
+MY_P="tdesktop-${PV}-full"
+# Pinned by the Cargo.lock of the widget helper
+REGRESS_COMMIT="7c02c03a8a8c2fbddb74c167f15c3875247ebb69"
 GIT_SOURCES=(
-	# Submodules of the tag, without those replaced by system libraries
-	"${MY_P}/cmake=desktop-app/cmake_helpers/6fec0adc6d362cc536d296443e74fabcf745951d"
-	"${MY_P}/Telegram/codegen=desktop-app/codegen/0696d380eceb19c64faeb3948f958c6bad655d04"
-	"${MY_P}/Telegram/lib_base=desktop-app/lib_base/dad404d9ddc6e43f8977a19bc7ca0fa79d238118"
-	"${MY_P}/Telegram/lib_crl=desktop-app/lib_crl/de724667d7bdfbf906f78fc405af1ee9f7723d49"
-	"${MY_P}/Telegram/lib_lottie=desktop-app/lib_lottie/4b1e7c89e79aaae3ffd010acbf93d40cb38b067f"
-	"${MY_P}/Telegram/lib_qr=desktop-app/lib_qr/6fdf60461444ba150e13ac36009c0ffce72c4c83"
-	"${MY_P}/Telegram/lib_rpl=desktop-app/lib_rpl/11b92f816e99bbe085641a61a6db917e49bdd22c"
-	"${MY_P}/Telegram/lib_spellcheck=desktop-app/lib_spellcheck/05f135f23546fc0ffa9453e39782463a3607c2b2"
-	"${MY_P}/Telegram/lib_storage=desktop-app/lib_storage/159bddb3ccea6a9008b3fc837df7a4ddbe12cc71"
-	"${MY_P}/Telegram/lib_tl=desktop-app/lib_tl/29746d31247c915a9ec870241399a9d103c39f87"
-	"${MY_P}/Telegram/lib_translate=desktop-app/lib_translate/b23983df9dd87b6993afdcefb48daf890beb545e"
-	"${MY_P}/Telegram/lib_ui=desktop-app/lib_ui/947266b0ffbc8624c20eac787cf7095fe4927530"
-	"${MY_P}/Telegram/lib_webrtc=desktop-app/lib_webrtc/02b424229c2a77e77a6dfe8a6ae9d21c8c57cbe2"
-	"${MY_P}/Telegram/lib_webview=desktop-app/lib_webview/e56d69e09908b4e41ebca99a6aeddb70bb10600e"
-	"${MY_P}/Telegram/ThirdParty/libprisma=desktop-app/libprisma/94640c63c20eacdf70e37e23198d9ab53c802ebd"
-	"${MY_P}/Telegram/ThirdParty/nova-safe=TelegramMessenger/nova-safe/a0d05eaabffd719627c9e7304604d60af04acb32"
-	"${MY_P}/Telegram/ThirdParty/patches=desktop-app/patches/76c76d462a1942d6fc82d7c41ead032b2719890e"
-	"${MY_P}/Telegram/ThirdParty/tgcalls=TelegramMessenger/tgcalls/dfd598e4397bd152e6a7910b535607a62de3abf6"
-	"${MY_P}/Telegram/ThirdParty/twidget=TelegramMessenger/twidget/7716f61d092ffeeae66565481c45456bd4688825"
-	"${MY_P}/Telegram/ThirdParty/widget-sandbox=TelegramMessenger/widget-sandbox/622dab155695d26588189033b751e893fe0b8318"
-	"${MY_P}/Telegram/ThirdParty/xdg-desktop-portal=flatpak/xdg-desktop-portal/23a76c392170dbbd26230f85ef56c3a57e52b857"
-	"${MY_P}/Telegram/ThirdParty/zxcvbn=tsyrogit/zxcvbn-c/4011582de2ee7885c8f29560f86716829cfdfd44"
-
 	# Pinned by Telegram/build/prepare/prepare.py
 	# tg_owt is built here and linked statically: a newer media-libs/tg_owt
 	# would break the other packages bound to it with :=
@@ -329,19 +307,22 @@ GIT_SOURCES=(
 	# Submodules of tg_owt, apart from abseil-cpp
 	"tg_owt/src/third_party/libsrtp=cisco/libsrtp/64e5ecf17f546428a3ecd23851489a959a8ba0dd"
 	"tg_owt/src/third_party/sframe/src=cisco/sframe/6a37f061f4eda0c6594c91ecf99b5ff498c8c124"
+
+	# Vendored by hand: GIT_CRATES would [patch] it with a path, which
+	# collides with nova-safe's own regress in the widget helper's lock
+	"cargo_home/gentoo/regress-0.12.0=UnigramDev/regress/${REGRESS_COMMIT}"
 )
 # Submodule of tg_owt
 LIBYUV_COMMIT="1e2e3a35993609da1d89ac170b907719d555f4b3"
 # Pinned by prepare.py, the whole archive is 286 MiB of speech models
-TINYASR_COMMIT="e034289132667fa8e87dd8d474a4dc59d447b2dc"
+TINYASR_COMMIT="bd8e59900de75a18ce1dc0041d6afb703a53c117"
 TINYASR_FILES=(
 	Cargo.toml
 	include/tinyasr.h
-	src/{compat,fbank,ffi,file,kernels,lib,model,no_std_runtime,onnx,par,pool,session,text,vad}.rs
+	src/{compat,fbank,ffi,file,kernels,lib,model,no_std_runtime,onnx,par,pool,session,text,tinypar,vad,zapformer}.rs
 )
 SRC_URI="
-	https://github.com/telegramdesktop/tdesktop/archive/refs/tags/v${PV}.tar.gz
-		-> ${MY_P}.tar.gz
+	https://github.com/telegramdesktop/tdesktop/releases/download/v${PV}/${MY_P}.tar.gz
 	https://gitlab.com/chromiumsrc/libyuv/-/archive/${LIBYUV_COMMIT}/libyuv-${LIBYUV_COMMIT}.tar.bz2
 	${CARGO_CRATE_URIS}
 "
@@ -479,6 +460,15 @@ src_unpack() {
 	done
 	mv -T "libyuv-${LIBYUV_COMMIT}" tg_owt/src/third_party/libyuv || die
 
+	echo '{"files":{}}' > "${ECARGO_VENDOR}/regress-0.12.0/.cargo-checksum.json" || die
+	cat >> "${ECARGO_HOME}/config.toml" <<-EOF || die
+
+		[source.regress]
+		git = "https://github.com/UnigramDev/regress"
+		rev = "${REGRESS_COMMIT}"
+		replace-with = "gentoo"
+	EOF
+
 	mkdir -p tinyasr/{include,src} || die
 	for x in "${TINYASR_FILES[@]}"; do
 		cp "${DISTDIR}/tinyasr-${TINYASR_COMMIT:0:10}-${x//\//-}" "tinyasr/${x}" || die
@@ -569,6 +559,11 @@ src_prepare() {
 		sed -e 's/QT_CONFIG(wayland_compositor_quick)/0/' \
 			-i Telegram/lib_webview/webview/platform/linux/webview_linux_compositor.h || die
 	fi
+
+	# Shut the CMake 4 QA checker up by removing unused CMakeLists files
+	rm cmake/external/glib/cppgir/expected-lite/example/CMakeLists.txt || die
+	rm cmake/external/glib/cppgir/expected-lite/test/CMakeLists.txt || die
+	rm cmake/external/glib/cppgir/expected-lite/CMakeLists.txt || die
 
 	cmake_src_prepare
 	CMAKE_USE_DIR="${WORKDIR}/tg_owt" BUILD_DIR="${WORKDIR}/tg_owt-build" \
