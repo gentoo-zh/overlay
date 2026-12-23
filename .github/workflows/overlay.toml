@@ -3303,6 +3303,14 @@ prefix = "1:"
 github_account = ["irort", "Zakkaus"]
 autobump = true
 
+["www-client/brave-origin-bin"]
+source = "aur"
+aur = "brave-origin-bin"
+strip_release = true
+prefix = "1:"
+github_account = "Zakkaus"
+autobump = true
+
 ["www-client/ungoogled-chromium-bin"]
 source = "github"
 github = "ungoogled-software/ungoogled-chromium-portablelinux"
