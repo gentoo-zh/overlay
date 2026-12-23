@@ -76,7 +76,7 @@ src_prepare() {
 src_install() {
 	exeinto "${DESTDIR}"
 	doexe obsidian obsidian-cli chrome-sandbox \
-		libEGL.so libffmpeg.so libGLESv2.so libvk_swiftshader.so
+		libffmpeg.so libvk_swiftshader.so
 
 	local optional
 	for optional in chrome_crashpad_handler libvulkan.so.1; do
