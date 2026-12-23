@@ -1,6 +1,6 @@
 - Reponame: **`gentoo-zh`**
 
-(The last generation time: 2026-12-24 02:59:08 CST)
+(The last generation time: 2026-12-24 03:00:17 CST)
 
 ### Packages
 
@@ -1032,7 +1032,9 @@
                                                        | 6.18.68-r100       |            |                                                                            |
                                                        | 6.18.69-r100       |            |                                                                            |
                                                        | 6.18.70-r100       |            |                                                                            |
+                                                       | 6.18.71-r100       |            |                                                                            |
                                                        | 7.3.10-r100        |            |                                                                            |
+                                                       | 7.3.11-r100        |            |                                                                            |
                                                        | 7.3.9-r100         |            |                                                                            |
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  virtual/linux-sources                                 | 3-r13              |            |                                                                            | Virtual for Linux kernel sources
@@ -1044,7 +1046,9 @@
                                                        | 6.18.68            |            |                                                                            |
                                                        | 6.18.69            |            |                                                                            |
                                                        | 6.18.70            |            |                                                                            |
+                                                       | 6.18.71            |            |                                                                            |
                                                        | 7.3.10             |            |                                                                            |
+                                                       | 7.3.11             |            |                                                                            |
                                                        | 7.3.9              |            |                                                                            |
    sys-kernel/gentoo-cjk-kernel-bin                    | 6.12.122           | RD         | https://github.com/gentoo-zh/cjktty-patches                                | Pre-built distribution kernel with the cjktty patch for CJK on the console
                                                        | 6.12.123           |            |                                                                            |
@@ -1082,6 +1086,8 @@
  www-client/adspower-global                            | 8.12.17            |            | https://www.adspower.com/                                                  | Antidetect browser for multi-account management
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  www-client/brave-bin                                  | 1.101.68           |            | https://brave.com/                                                         | Web browser that blocks ads and trackers by default
+-------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
+ www-client/brave-origin-bin                           | 1.101.68           |            | https://brave.com/origin/                                                  | Minimalist web browser from the makers of Brave
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  www-client/ungoogled-chromium-bin                     | 159.0.8154.112_p1  |            | https://ungoogled-software.github.io/                                      | Chromium without Google web services, tweaks to enhance privacy and more
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
