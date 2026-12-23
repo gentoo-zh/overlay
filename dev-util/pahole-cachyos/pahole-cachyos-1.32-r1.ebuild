@@ -63,6 +63,9 @@ src_configure() {
 		# sys-kernel/cachyos-*'s in-kernel pahole shim instead of
 		# competing for /usr/bin/pahole with dev-util/pahole.
 		-DCMAKE_INSTALL_PREFIX=/usr/libexec/pahole-cachyos
+		# Since the libraries are stored outside of the global RPATH, need to
+		# add a custom RPATH to all executables for them to work correctly
+		-DCMAKE_INSTALL_RPATH="${EPREFIX}/usr/libexec/pahole-cachyos/$(get_libdir)"
 	)
 	cmake_src_configure
 }
