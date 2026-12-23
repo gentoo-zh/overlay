@@ -1,6 +1,6 @@
 - Reponame: **`gentoo-zh`**
 
-(The last generation time: 2026-12-23 18:10:57 CST)
+(The last generation time: 2026-12-23 20:36:48 CST)
 
 ### Packages
 
@@ -1057,7 +1057,9 @@
                                                        | 6.12.123           |            |                                                                            |
                                                        | 6.18.68            |            |                                                                            |
                                                        | 6.18.70            |            |                                                                            |
+                                                       | 6.18.71            |            |                                                                            |
                                                        | 7.3.10             |            |                                                                            |
+                                                       | 7.3.11             |            |                                                                            |
                                                        | 7.3.9              |            |                                                                            |
                                                        | 7.4.0              |            |                                                                            |
    sys-kernel/liquorix-sources                         | 7.3.10             | RD         | https://liquorix.net/                                                      | Liquorix kernel is best one for desktop, multimedia and gaming workloads
