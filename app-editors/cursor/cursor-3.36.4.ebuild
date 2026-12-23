@@ -3,11 +3,11 @@
 
 EAPI=8
 
-CHROMIUM_LANGS="de en-GB es es-419 fr hu it ja ko pt-BR pt-PT ru sv tr zh-CN zh-TW"
+CHROMIUM_LANGS="de en-GB es es-419 fr hu it ja ko nl pt-BR pt-PT ru sv tr zh-CN zh-TW"
 
 inherit chromium-2 desktop optfeature pax-utils shell-completion unpacker xdg
 
-MY_COMMIT="5f33098fd15d430a926ed47b4670d4ee2d1ee805"
+MY_COMMIT="5bc9968f8fd296fb222e9752a5194c9ae05aa76c"
 
 DESCRIPTION="Cursor App - AI-first coding environment"
 HOMEPAGE="https://cursor.com/"
