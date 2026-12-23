@@ -1,6 +1,6 @@
 - Reponame: **`gentoo-zh`**
 
-(The last generation time: 2026-12-23 23:49:11 CST)
+(The last generation time: 2026-12-24 02:59:08 CST)
 
 ### Packages
 
@@ -1063,7 +1063,7 @@
                                                        | 7.3.9              |            |                                                                            |
                                                        | 7.4.0              |            |                                                                            |
    sys-kernel/liquorix-sources                         | 7.3.10             | RD         | https://liquorix.net/                                                      | Liquorix kernel is best one for desktop, multimedia and gaming workloads
-                                                       | 7.3.9              |            |                                                                            |
+                                                       | 7.3.11             |            |                                                                            |
    sys-kernel/xanmod-kernel                            | 7.3.10-r1          | RD         | https://www.kernel.org/                                                    | XanMod kernel built with Gentoo patches and cjktty
                                                        | 7.3.9              |            |                                                                            |
    sys-kernel/xanmod-sources                           | 7.3.10-r1          | RD         | https://xanmod.org                                                         | Full XanMod source, including the Gentoo patchset, cjktty and other patches
