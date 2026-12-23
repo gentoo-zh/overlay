@@ -1,6 +1,6 @@
 - Reponame: **`gentoo-zh`**
 
-(The last generation time: 2026-12-23 16:26:19 CST)
+(The last generation time: 2026-12-23 16:47:43 CST)
 
 ### Packages
 
@@ -110,7 +110,7 @@
  app-emulation/winetricks-zh                           | 20240105.1         |            | https://github.com/hillwoodroc/winetricks-zh/                              | windows applications setup wizard for Chinese wine users
                                                        | 99999999           |            |                                                                            |
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
- app-i18n/akaza                                        | 2026.1219.0        |            | https://github.com/akaza-im/akaza                                          | Yet another Japanese IME for IBus
+ app-i18n/akaza                                        | 2026.1222.1        |            | https://github.com/akaza-im/akaza                                          | Yet another Japanese IME for IBus
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  app-i18n/dvp                                          | 1.2.1-r1           |            | https://www.kaufmann.no/roland/dvorak/index.html                           | The kbd keymap for Programmer Dvorak
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
@@ -337,7 +337,7 @@
  dev-java/oraclejdk-bin                                | 8.391              |            | https://www.oracle.com/java/                                               | Oracle's Java SE Development Kit
                                                        | 21.0.1-r1          |            |                                                                            |
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
- dev-lang/dart                                         | 3.14.4             |  D, BD, RD | https://dart.dev                                                           | The Dart SDK
+ dev-lang/dart                                         | 3.14.5             |  D, BD, RD | https://dart.dev                                                           | The Dart SDK
    dev-lang/dart-bootstrap                             | 3.14.0             | BD         | https://dart.dev                                                           | Binary bootstrap package for dev-lang/dart
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  dev-lang/koka-bin                                     | 3.2.9-r1           |            | https://github.com/koka-lang/koka                                          | A Functional Language with Effect Types and Handlers
