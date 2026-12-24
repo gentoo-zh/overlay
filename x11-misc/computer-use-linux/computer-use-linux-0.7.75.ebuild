@@ -347,8 +347,10 @@ src_test() {
 		server::app_state_pid_scope_tests::app_state_keeps_pid_scope_when_window_lookup_fails
 		server::type_text_atspi_fallback_tests::a_two_group_keymap_refusal_types_through_atspi
 		server::tests::element_calls_naming_a_replaced_snapshot_send_nothing
+		server::tests::input_is_refused_when_the_target_loses_focus_before_it
 		server::tests::pointer_coordinate_backend_dispatch_is_safe
 		server::tests::stale_uinput_pointer_is_replaced
+		server::tests::typing_stops_when_the_target_loses_focus_in_the_middle
 		server::tests::uinput_monitor_gap_coordinate_gets_a_note
 		server::tests::uinput_scroll_sends_kernel_signed_wheel_without_ydotool
 		server::tests::untargeted_scroll_keeps_portal_start_error
@@ -389,6 +391,7 @@ src_test() {
 		atspi_tree_impl::tests::password_text_is_unverifiable_even_when_requested_text_is_bullets
 		atspi_tree_impl::tests::pid_roots_keep_all_toolkits_and_a_missing_pid_stays_empty
 		atspi_tree_impl::tests::qt_action_names_do_not_depend_on_localized_names
+		atspi_tree_impl::tests::table_headers_are_named_without_get_role_name
 		atspi_tree_impl::tests::text_snapshot_reads_selections_through_get_n_selections
 		gnome_extension::tests::system_migration_keeps_reload_warning_until_shell_changes_loaded_path
 		remote_desktop::eis_tests::gnome_fractional_pointer_reaches_full_eis_region
