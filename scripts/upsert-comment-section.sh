@@ -3,7 +3,7 @@
 # Several workflow runs share one bot comment, each owning one section of it.
 # An empty body file removes the section.
 set -euo pipefail
-SECTIONS=(pkgcheck elog)
+SECTIONS=(pkgcheck elog tatt)
 ATTEMPTS=4
 PAUSE=10
 
@@ -14,7 +14,7 @@ section=${4:?section}
 body_file=${5:?body-file}
 : "${HEAD_SHA:?}"
 case $section in
-    pkgcheck|elog) ;;
+    pkgcheck|elog|tatt) ;;
     *) echo "unknown section: $section" >&2; exit 1 ;;
 esac
 
