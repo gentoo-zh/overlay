@@ -5,6 +5,10 @@
 		<email>zakk@gentoozh.org</email>
 		<name>Zakk</name>
 	</maintainer>
+	<use>
+		<flag name="fcitx5">Enable support for <pkg>app-i18n/fcitx</pkg> 5</flag>
+		<flag name="ibus">Enable support for <pkg>app-i18n/ibus</pkg></flag>
+	</use>
 	<upstream>
 		<remote-id type="github">akaza-im/akaza</remote-id>
 	</upstream>
