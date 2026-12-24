@@ -9,20 +9,21 @@ CRATES="
 "
 
 declare -A GIT_CRATES=(
-	[http_req]='https://github.com/EasyTier/http_req;b10aa9fc0db3067cc3d2174683a87250b80a1ea9;http_req-%commit%'
-	[kcp-sys]='https://github.com/EasyTier/kcp-sys;94964794caaed5d388463137da59b97499619e5f;kcp-sys-%commit%'
+	[kcp-sys]='https://github.com/EasyTier/kcp-sys;a83d0952c4b0e9ebf64264f1ea50342141dd71ce;kcp-sys-%commit%'
+	[oauth2]='https://github.com/ramosbugs/oauth2-rs;89585f4a280afd7b285eaf1c9be0068874e03d22;oauth2-rs-%commit%/oauth2'
+	[openidconnect]='https://github.com/ramosbugs/openidconnect-rs;af14915667e259deb418a4ccb3f95ae751d42339;openidconnect-rs-%commit%'
 	[service-manager]='https://github.com/EasyTier/service-manager-rs;5eb28f7a686858eea4f4933534ed989d3b71dc2a;service-manager-rs-%commit%'
-	[smoltcp]='https://github.com/smoltcp-rs/smoltcp;0a926767a68bc88d5512afefa7529c5ecdade4ea;smoltcp-%commit%'
-	[thunk-rs]='https://github.com/easytier/thunk;cbbeec75a66b7b3cf0824ae890d9d06bcfb9d1f3;thunk-%commit%/thunk-rs'
-	[tun-easytier]='https://github.com/EasyTier/rust-tun;12378839e7985283df0e4fb536b7137230356db5;rust-tun-%commit%'
-	[windivert-sys]='https://github.com/EasyTier/windivert-rust;adcc56d1550f7b5377ec2b3429f413ee24a77375;windivert-rust-%commit%/windivert-sys'
-	[windivert]='https://github.com/EasyTier/windivert-rust;adcc56d1550f7b5377ec2b3429f413ee24a77375;windivert-rust-%commit%/windivert'
+	[thunk-rs]='https://github.com/EasyTier/thunk;cbbeec75a66b7b3cf0824ae890d9d06bcfb9d1f3;thunk-%commit%/thunk-rs'
+	[tokio-websockets]='https://github.com/EasyTier/tokio-websockets;dc9771c7c215882349c3cb328877550a3593df21;tokio-websockets-%commit%'
+	[tun-easytier]='https://github.com/EasyTier/rust-tun;43621f70b02c47086b40d34fdde997719668a6c0;rust-tun-%commit%'
+	[windivert-sys]='https://github.com/EasyTier/windivert-rust;3279353956cfe53408d6085f6caf3909a4253582;windivert-rust-%commit%/windivert-sys'
+	[windivert]='https://github.com/EasyTier/windivert-rust;3279353956cfe53408d6085f6caf3909a4253582;windivert-rust-%commit%/windivert'
 )
 
 LLVM_COMPAT=( {17..22} )
 RUST_MIN_VER="1.95"
 
-inherit cargo llvm-r2 systemd
+inherit cargo eapi9-ver llvm-r2 systemd
 
 DESCRIPTION="A full meshed p2p VPN"
 HOMEPAGE="https://github.com/EasyTier/EasyTier"
@@ -64,6 +65,9 @@ src_prepare() {
 	local _KCPSYS_COMMIT=`echo "${GIT_CRATES[kcp-sys]}" | awk -F';' '{print $2}'`
 	rm -rf "${WORKDIR}/kcp-sys-${_KCPSYS_COMMIT}"/kcp || die
 	ln -s "${WORKDIR}/kcp-${_KCP_COMMIT}" "${WORKDIR}/kcp-sys-${_KCPSYS_COMMIT}"/kcp || die
+	# cargo does not apply GIT_CRATES to the git source inside [patch.crates-io]
+	local _OAUTH2_COMMIT=$(echo "${GIT_CRATES[oauth2]}" | awk -F';' '{print $2}')
+	sed -i "/^oauth2 = /s|git = .*|path = \"${WORKDIR}/oauth2-rs-${_OAUTH2_COMMIT}/oauth2\" }|" Cargo.toml || die
 }
 
 src_configure() {
@@ -81,4 +85,14 @@ src_install() {
 	dobin "$(cargo_target_dir)/easytier-core"
 
 	einstalldocs
+}
+
+pkg_postinst() {
+	if ver_replacing -lt 2.7.0; then
+		ewarn "EasyTier 2.7 rejects some 2.6 settings and does not start with them:"
+		ewarn "  foreign_network_whitelist: rename it to relay_network_whitelist"
+		ewarn "  client_cidr and wg://host:port/CIDR: use named WireGuard clients"
+		ewarn "  --config-server with only a token: use the full server URL"
+		ewarn "See https://github.com/EasyTier/EasyTier/releases/tag/v2.7.0"
+	fi
 }
