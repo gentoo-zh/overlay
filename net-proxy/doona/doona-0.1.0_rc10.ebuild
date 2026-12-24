@@ -19,7 +19,7 @@ S="${WORKDIR}/${PN}"
 
 # The built files bundle npm packages, icons, palette images and a flag font under these licenses.
 LICENSE="
-	GPL-3 Apache-2.0 CC-BY-3.0 CC-BY-4.0 CC-BY-SA-4.0 CC0-1.0 ISC MIT public-domain
+	AGPL-3 GPL-3 Apache-2.0 CC-BY-3.0 CC-BY-4.0 CC-BY-SA-4.0 CC0-1.0 ISC MIT public-domain
 	fonts? ( OFL-1.1 )
 	lite? ( BSD OFL-1.1 )
 "
