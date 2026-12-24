@@ -1,0 +1,24 @@
+Build the eBPF objects with the system Rust and LLVM instead of the rustup nightly
+
+--- a/ci/ebpf-objects.sh
++++ b/ci/ebpf-objects.sh
+@@ -57,7 +57,7 @@ build() {
+         unset RUSTC RUSTFLAGS CARGO_ENCODED_RUSTFLAGS RUSTC_WORKSPACE_WRAPPER CLIPPY_ARGS
+         for key in $(env | sed -n 's/^\(CARGO_PROFILE_[A-Za-z0-9_]*\)=.*/\1/p'); do unset "$key"; done
+         export CARGO_TARGET_DIR="$root/$ebpf/target" CARGO_RESOLVER_LOCKFILE_PATH="$work/Cargo.lock"
+-        cargo "+$channel" build --release -Zbuild-std=core --target bpfel-unknown-none "$@"
++        cargo build --release --target bpfel-unknown-none "$@"
+     )
+     mkdir -p "$bundle"
+     staging=$(mktemp -d "$bundle/.build-XXXXXXXX")
+@@ -65,9 +65,7 @@ build() {
+     for entry in $objects; do
+         name=${entry%:*}; staged="$staging/$name"
+         if [ "$name" = honk-host ] && [ "$(wc -c < "$raw/$name")" -ge 32768 ]; then
+-            sysroot=$(rustc "+$channel" --print sysroot)
+-            host=$(rustc "+$channel" --print host-tuple)
+-            "$sysroot/lib/rustlib/$host/bin/llvm-objcopy" --strip-debug "$raw/$name" "$staged"
++            llvm-objcopy --strip-debug "$raw/$name" "$staged"
+         else
+             cp "$raw/$name" "$staged"
+         fi

@@ -3,8 +3,8 @@
 
 EAPI=8
 
-LLVM_COMPAT=( {22..23} )
-RUST_MIN_VER="1.98.0"
+LLVM_COMPAT=( 23 )
+RUST_MIN_VER="1.99.1"
 RUST_REQ_USE="llvm_targets_BPF(+),rust_sysroots_bpf(-)"
 RUST_NEEDS_LLVM=1
 
@@ -35,6 +35,11 @@ BDEPEND="
 		llvm-core/clang:${LLVM_SLOT}
 	')
 "
+
+PATCHES=(
+	"${FILESDIR}"/honk-0.1.0_beta8-once-default.patch
+	"${FILESDIR}"/honk-0.1.0_beta8-system-toolchain.patch
+)
 
 MINKV="6.12"
 
@@ -75,18 +80,8 @@ src_unpack() {
 src_configure() {
 	# aya-ebpf enables asm_experimental_arch on bpf targets
 	local -x RUSTC_BOOTSTRAP=1
-	pushd crates/honk-ebpf >/dev/null || die
-	cargo_env "${CARGO}" build --release --target bpfel-unknown-none \
-		|| die "eBPF build failed"
-	popd >/dev/null || die
-
-	# build.rs rebuilds the object with the pinned nightly unless this marker
-	# names the channel from rust-toolchain.toml
-	local channel=$(sed -n 's/^channel = "\(.*\)"$/\1/p' \
-		crates/honk-ebpf/rust-toolchain.toml || die)
-	[[ -n ${channel} ]] || die "eBPF toolchain channel not found"
-	echo -n "${channel}" \
-		> crates/honk-ebpf/target/bpfel-unknown-none/release/honk-ebpf.toolchain || die
+	# build.rs embeds these objects after checking the receipts written here
+	cargo_env sh ci/ebpf-objects.sh build legacy-tc || die "eBPF build failed"
 
 	cargo_src_configure
 }
@@ -112,9 +107,15 @@ src_compile() {
 src_test() {
 	# the geosite routing tests read geosite.dat from the source root
 	ln -s "${BROOT}"/usr/share/v2ray/geosite.dat "${S}"/geosite.dat || die
+	# these expect EACCES from a broadcast send, which needs a default route,
+	# and get ENETUNREACH under network-sandbox
+	local skip=(
+		--skip proxy::wireguard::socket::tests::denied_outer_run_reports_only_to_the_observer_and_later_runs_still_send
+		--skip socket_error::tests::direct_udp_reports_the_denied_send_destination
+	)
 	# cargo test rebuilds honk-core with the default features, which would
 	# replace the binary src_install takes from the target directory
-	cargo_src_test --target-dir "${WORKDIR}"/test-target
+	cargo_src_test --target-dir "${WORKDIR}"/test-target -- "${skip[@]}"
 }
 
 src_install() {
