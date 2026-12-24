@@ -20,6 +20,7 @@ if [ -n "$status" ]; then
     case $section in
         pkgcheck) echo '## Pull request pkgcheck report' ;;
         elog) echo '## emerge elog' ;;
+        tatt) echo '## tatt' ;;
     esac > "$body_file"
     echo >> "$body_file"
     echo "*Status*: ${status}" >> "$body_file"

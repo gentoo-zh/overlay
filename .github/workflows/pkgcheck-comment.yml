@@ -2,7 +2,7 @@ name: pkgcheck-comment
 on:
   workflow_run:
     # pr-rules also reruns on a description edit, which pkgcheck does not
-    workflows: [pkgcheck, pr-rules, emerge-on-pr]
+    workflows: [pkgcheck, pr-rules, emerge-on-pr, tatt]
     types: [requested, completed]
 
 # A run's requested and completed events share a group, so they are handled
@@ -52,6 +52,8 @@ jobs:
         echo "available=$available" >> "$GITHUB_OUTPUT"
         elog=$(jq 'any(.[] | .artifacts[]; .name | startswith("elog-"))' <<< "$artifacts")
         echo "elog=$elog" >> "$GITHUB_OUTPUT"
+        tatt=$(jq 'any(.[] | .artifacts[]; .name | startswith("tatt-report-"))' <<< "$artifacts")
+        echo "tatt=$tatt" >> "$GITHUB_OUTPUT"
 
     - name: download the report
       if: steps.report.outputs.available == 'true'
@@ -96,9 +98,35 @@ jobs:
           scripts/comment-status.sh elog ":x: no package was emerged, see the [run](${RUN_URL})"
         fi
 
+    - name: download the tatt report
+      if: steps.report.outputs.tatt == 'true'
+      uses: actions/download-artifact@v8
+      with:
+        pattern: tatt-report-*
+        path: tatt
+        run-id: ${{ github.event.workflow_run.id }}
+        github-token: ${{ secrets.GITHUB_TOKEN }}
+
+    - name: post the tatt report
+      if: steps.report.outputs.tatt == 'true'
+      run: scripts/tatt-comment.sh tatt
+
+    # a successful run without a report had no tatt targets
+    - name: post a missing tatt report
+      if: steps.report.outputs.tatt == 'false' && github.event.workflow_run.name == 'tatt'
+      env:
+        CONCLUSION: ${{ github.event.workflow_run.conclusion }}
+      run: |
+        case $CONCLUSION in
+          success) scripts/comment-status.sh tatt ;;
+          failure) scripts/comment-status.sh tatt ":x: the run left no report, see the [run](${RUN_URL})" ;;
+        esac
+
     # the pkgcheck and pr-rules runs of the same commit already post this
     - name: explain why a pull request breaks the pull request rules
-      if: github.event.action == 'completed' && github.event.workflow_run.name != 'emerge-on-pr'
+      if: >-
+        github.event.action == 'completed' &&
+        github.event.workflow_run.name != 'emerge-on-pr' && github.event.workflow_run.name != 'tatt'
       run: |
         pulls=$(gh api "repos/$GITHUB_REPOSITORY/pulls?state=open&per_page=100" --paginate --slurp)
         pr=$(jq -r --arg sha "$HEAD_SHA" 'first(.[][] | select(.head.sha == $sha) | .number) // empty' <<< "$pulls")

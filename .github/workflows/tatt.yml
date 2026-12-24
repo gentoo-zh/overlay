@@ -91,10 +91,13 @@ jobs:
         mkdir -p /etc/portage/package.accept_keywords
         echo "$ATOM $KEYWORD" > /etc/portage/package.accept_keywords/ci
 
+    # step.log holds the output of the last step that ran, for the report
     - name: setup tatt and cpu flags
+      shell: bash
       run: |
+        mkdir -p /report
         FEATURES="getbinpkg" emerge --oneshot --quiet --autounmask=y --autounmask-write=y --autounmask-continue=y \
-            app-portage/tatt app-portage/cpuid2cpuflags
+            app-portage/tatt app-portage/cpuid2cpuflags 2>&1 | tee /report/step.log
         if scripts/needs-cpu-flags.sh "$ATOM"; then
           echo "$ATOM $(cpuid2cpuflags)" > /etc/portage/package.use/cpu-flags
         fi
@@ -103,30 +106,72 @@ jobs:
         cat > ~/.tatt << EOF
         arch=amd64
         usecombis=4
+        buildlogdir=/report/logs
         emergeopts="--autounmask=y --autounmask-write=y --autounmask-continue=y"
         ignoreprefix=$(scripts/tatt-targets.sh --ignore-prefixes)
         EOF
 
     - name: emerge --onlydeps
+      id: deps
+      shell: bash
       # a binpkg of the target would drop its build-time deps here, and tatt builds it from the ebuild
       run: |
         package=$(portageq pquery --no-filters -n "$ATOM")
-        FEATURES="getbinpkg" emerge --onlydeps --usepkg-exclude "$package" --jobs 2 --quiet --autounmask=y --autounmask-write=y --autounmask-continue=y "$ATOM"
+        FEATURES="getbinpkg" emerge --onlydeps --usepkg-exclude "$package" --jobs 2 --quiet --autounmask=y --autounmask-write=y --autounmask-continue=y "$ATOM" 2>&1 | tee /report/step.log
 
     - name: run tatt
+      id: tatt
+      shell: bash
       run: |
-        mkdir -p /report
         cd /report
-        tatt -u "$ATOM"
+        tatt -u "$ATOM" 2>&1 | tee step.log
         # tatt's emerge writes to /dev/tty, which a container has only under a pseudo-terminal
-        script -qec "bash ./*-useflags.sh" /dev/null
+        script -qec "bash ./*-useflags.sh" step.log
 
     - name: report
-      if: always()
+      if: ${{ !cancelled() }}
+      shell: bash
+      env:
+        DEPS: ${{ steps.deps.outcome }}
+        TATT: ${{ steps.tatt.outcome }}
       run: |
+        mkdir -p /report tatt-report
+        case $DEPS/$TATT in
+          */success) failed= ;;
+          */failure) failed=tatt ;;
+          failure/*) failed='emerge --onlydeps' ;;
+          *) failed=setup ;;
+        esac
+        echo "$ATOM" > tatt-report/atom
+        echo "$failed" > tatt-report/failed
+        cat /report/*.report > tatt-report/report 2> /dev/null || true
+        if [ -n "$failed" ]; then
+          # tatt saves the build log of each combination that failed to build
+          logs=(/report/logs/*_use_?????)
+          [ -f "${logs[0]}" ] || logs=(/report/step.log)
+          for log in "${logs[@]}"; do
+            [ -f "$log" ] || continue
+            echo ">>> ${log##*/}"
+            sed -e 's/\x1b\[[0-9;?]*[A-Za-z]//g' -e 's/\r$//' "$log" | cat -s | tail -n 40
+          done > tatt-report/output
+        fi
         {
             echo "### tatt $ATOM"
-            echo '```'
-            cat /report/*.report 2> /dev/null || echo "no report"
-            echo '```'
+            echo '``````'
+            cat tatt-report/report tatt-report/output 2> /dev/null | tr '`' "'" || true
+            echo '``````'
         } >> "$GITHUB_STEP_SUMMARY"
+
+    - name: upload report
+      if: ${{ !cancelled() }}
+      uses: actions/upload-artifact@v7
+      with:
+        name: tatt-report-${{ strategy.job-index }}
+        path: tatt-report/
+
+    - name: upload logs
+      if: ${{ failure() }}
+      uses: actions/upload-artifact@v7
+      with:
+        name: tatt-logs-${{ strategy.job-index }}
+        path: /report/
