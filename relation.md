@@ -1,6 +1,6 @@
 - Reponame: **`gentoo-zh`**
 
-(The last generation time: 2026-12-25 01:15:31 CST)
+(The last generation time: 2026-12-25 01:39:07 CST)
 
 ### Packages
 
@@ -109,7 +109,7 @@
  app-emulation/winetricks-zh                           | 20240105.1         |            | https://github.com/hillwoodroc/winetricks-zh/                              | windows applications setup wizard for Chinese wine users
                                                        | 99999999           |            |                                                                            |
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
- app-i18n/akaza                                        | 2026.1223.0        |            | https://github.com/akaza-im/akaza                                          | Yet another Japanese IME for IBus
+ app-i18n/akaza                                        | 2026.1223.0-r1     |            | https://github.com/akaza-im/akaza                                          | Yet another Japanese IME for IBus and Fcitx 5
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  app-i18n/dvp                                          | 1.2.1-r1           |            | https://www.kaufmann.no/roland/dvorak/index.html                           | The kbd keymap for Programmer Dvorak
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
