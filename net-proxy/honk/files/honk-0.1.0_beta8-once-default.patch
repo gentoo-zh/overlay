@@ -1,0 +1,31 @@
+std::sync::Once implements Default only since Rust 1.100
+
+--- a/crates/honk-outbound/src/proxy/shadowsocks/gro.rs
++++ b/crates/honk-outbound/src/proxy/shadowsocks/gro.rs
+@@ -4,7 +4,7 @@
+ use honk_io::udp::{BackendKind, Buffer, MAX_RECEIVE};
+ use parking_lot::Mutex;
+ use std::sync::atomic::{AtomicBool, Ordering};
+-use std::sync::{Once, OnceLock};
++use std::sync::OnceLock;
+ use std::task::Poll;
+ use tokio::net::UdpSocket;
+ 
+@@ -12,7 +12,7 @@
+ pub(super) struct Receiver {
+     queue: OnceLock<Option<Mutex<Queue>>>,
+     full: AtomicBool,
+-    tuned: Once,
++    tuned: OnceLock<()>,
+ }
+ 
+ // Linux doubles SO_RCVBUF requests. Bound the effective target to 1/1024
+@@ -47,7 +47,7 @@
+ 
+ impl Receiver {
+     pub(super) fn promote(&self, socket: &UdpSocket) {
+-        self.tuned.call_once(|| {
++        self.tuned.get_or_init(|| {
+             let _ = tune(socket);
+         });
+     }

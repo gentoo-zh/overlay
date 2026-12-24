@@ -6,8 +6,7 @@ EAPI=8
 # crates/honk-ebpf has its own Cargo.lock; the workspace crates are in the
 # gentoo-deps crate tarball
 CRATES="
-	anyhow@1.0.104
-	assert_matches@1.5.0
+	anyhow@1.0.105
 	autocfg@1.5.1
 	aya-build@0.2.1
 	aya-ebpf-bindings@0.3.0
@@ -18,40 +17,26 @@ CRATES="
 	aya-log-ebpf-macros@0.3.0
 	aya-log-ebpf@0.3.0
 	aya-log-parser@0.3.0
-	aya-obj@0.6.0
-	aya@0.16.0
-	bitflags@2.13.2
-	bytes@1.12.1
 	camino@1.2.6
 	cargo-platform@0.3.3
 	cargo_metadata@0.23.1
-	cfg-if@1.0.5
-	crc32fast@1.5.3
 	darling@0.23.0
 	darling_core@0.23.0
 	darling_macro@0.23.0
-	equivalent@1.0.3
-	foldhash@0.2.0
-	hashbrown@0.17.1
 	ident_case@1.0.1
-	indexmap@2.14.2
 	itoa@1.0.18
 	libc@0.2.191
-	log@0.4.34
 	memchr@2.8.3
 	network-types@0.2.0
 	num-derive@0.4.2
 	num-traits@0.2.19
 	num_enum@0.7.6
 	num_enum_derive@0.7.6
-	object@0.40.0
-	once_cell@1.21.4
 	pastey@0.2.3
 	proc-macro2@1.0.107
 	quote@1.0.47
 	rustc_version@0.4.1
 	rustversion@1.0.23
-	scopeguard@1.2.0
 	semver@1.0.28
 	serde@1.0.229
 	serde_core@1.0.229
@@ -71,22 +56,21 @@ CRATES="
 
 declare -A GIT_CRATES=(
 	[boring-sys]='https://github.com/Glassyiris/boring-sys;3beb573b65ecaa69b7eefe3c2fecd074b97facd2;boring-sys-%commit%'
-	[quinn-proto]='https://github.com/Glassyiris/quinn;d98acc02b8c26417a84180a366e1eb5b22af2b24;quinn-%commit%/quinn-proto'
-	[quinn-udp]='https://github.com/Glassyiris/quinn;d98acc02b8c26417a84180a366e1eb5b22af2b24;quinn-%commit%/quinn-udp'
-	[quinn]='https://github.com/Glassyiris/quinn;d98acc02b8c26417a84180a366e1eb5b22af2b24;quinn-%commit%/quinn'
+	[quiche]='https://github.com/Glassyiris/quiche;05fae977205705b3cab8269ffb90aa726eaf3935;quiche-%commit%/quiche'
 )
 
-LLVM_COMPAT=( {22..23} )
-RUST_MIN_VER="1.98.0"
+LLVM_COMPAT=( 23 )
+RUST_MIN_VER="1.99.1"
 RUST_REQ_USE="llvm_targets_BPF(+),rust_sysroots_bpf(-)"
 RUST_NEEDS_LLVM=1
 
-inherit cargo linux-info llvm-r2 optfeature systemd
+inherit cargo eapi9-ver linux-info llvm-r2 optfeature systemd
 
 MY_VERSION="${PV/_alpha/-alpha.}"
 MY_VERSION="${MY_VERSION/_beta/-beta.}"
 MY_VERSION="${MY_VERSION/_rc/-rc.}"
 MY_TAG="v${MY_VERSION}"
+MY_COMMIT="a0d602b353ab565babcc724d18dbaa9d49783c53"
 
 DESCRIPTION="Transparent proxy based on eBPF, inspired by dae and sing-box"
 HOMEPAGE="https://github.com/daeuniverse/honk"
@@ -101,7 +85,7 @@ S="${WORKDIR}/${PN}-${MY_VERSION}"
 LICENSE="GPL-3 public-domain"
 # Dependent crate licenses
 LICENSE+="
-	Apache-2.0 BSD CDLA-Permissive-2.0 ISC MIT MIT-0 Unicode-3.0 ZLIB
+	Apache-2.0 BSD BSD-2 CDLA-Permissive-2.0 ISC MIT MIT-0 Unicode-3.0 ZLIB
 "
 SLOT="0"
 KEYWORDS="~amd64"
@@ -125,6 +109,11 @@ BDEPEND="
 		llvm-core/clang:${LLVM_SLOT}
 	')
 "
+
+PATCHES=(
+	"${FILESDIR}"/honk-0.1.0_beta8-once-default.patch
+	"${FILESDIR}"/honk-0.1.0_beta8-system-toolchain.patch
+)
 
 MINKV="6.12"
 
@@ -163,18 +152,8 @@ src_prepare() {
 src_configure() {
 	# aya-ebpf enables asm_experimental_arch on bpf targets
 	local -x RUSTC_BOOTSTRAP=1
-	pushd crates/honk-ebpf >/dev/null || die
-	cargo_env "${CARGO}" build --release --target bpfel-unknown-none \
-		|| die "eBPF build failed"
-	popd >/dev/null || die
-
-	# build.rs rebuilds the object with the pinned nightly unless this marker
-	# names the channel from rust-toolchain.toml
-	local channel=$(sed -n 's/^channel = "\(.*\)"$/\1/p' \
-		crates/honk-ebpf/rust-toolchain.toml || die)
-	[[ -n ${channel} ]] || die "eBPF toolchain channel not found"
-	echo -n "${channel}" \
-		> crates/honk-ebpf/target/bpfel-unknown-none/release/honk-ebpf.toolchain || die
+	# build.rs embeds these objects after checking the receipts written here
+	cargo_env sh ci/ebpf-objects.sh build legacy-tc || die "eBPF build failed"
 
 	cargo_src_configure
 }
@@ -189,6 +168,8 @@ src_compile() {
 	# build.rs reads the version from GITHUB_REF, then git describe, which
 	# finds no repository in the tarball
 	local -x GITHUB_REF="refs/tags/${MY_TAG}"
+	# datapath.tun refuses to start without the commit, which the tarball lacks
+	local -x HONK_SOURCE_SHA="${MY_COMMIT}"
 
 	local features=(
 		ebpf rprx
@@ -203,9 +184,15 @@ src_compile() {
 src_test() {
 	# the geosite routing tests read geosite.dat from the source root
 	ln -s "${BROOT}"/usr/share/v2ray/geosite.dat "${S}"/geosite.dat || die
+	# these expect EACCES from a broadcast send, which needs a default route,
+	# and get ENETUNREACH under network-sandbox
+	local skip=(
+		--skip proxy::wireguard::socket::tests::denied_outer_run_reports_only_to_the_observer_and_later_runs_still_send
+		--skip socket_error::tests::direct_udp_reports_the_denied_send_destination
+	)
 	# cargo test rebuilds honk-core with the default features, which would
 	# replace the binary src_install takes from the target directory
-	cargo_src_test --target-dir "${WORKDIR}"/test-target
+	cargo_src_test --target-dir "${WORKDIR}"/test-target -- "${skip[@]}"
 }
 
 src_install() {
@@ -225,6 +212,13 @@ src_install() {
 }
 
 pkg_postinst() {
+	if ver_replacing -lt 0.1.0_beta8; then
+		ewarn "This version migrates /var/lib/honk/state/honk.db to a format that older"
+		ewarn "versions refuse to start with, so back it up before starting honk-core."
+		ewarn "UDP in URLTest, Fallback and Score groups now follows the group's TCP"
+		ewarn "choice; set tcp_udp_affinity: false in a group for the old behavior."
+	fi
+
 	if use native-api; then
 		optfeature \
 			"the web UI, served by setting experimental.native_api.ui to /usr/share/doona" \
