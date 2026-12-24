@@ -1,6 +1,6 @@
 - Reponame: **`gentoo-zh`**
 
-(The last generation time: 2026-12-24 15:37:34 CST)
+(The last generation time: 2026-12-24 15:49:28 CST)
 
 ### Packages
 
@@ -237,7 +237,7 @@
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  app-misc/rmtrash                                      | 1.15               |            | https://github.com/PhrozenByte/rmtrash                                     | trash-put made compatible to GNUs rm and rmdir
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
- app-misc/spark                                        | 1.0.1              |            | https://zachholman.com/spark/                                              | ▁▂▃▅▂▇ in your shell
+ app-misc/spark                                        | 1.0.2              |            | https://zachholman.com/spark/                                              | ▁▂▃▅▂▇ in your shell
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  app-misc/xdg-ninja                                    | 0.2.0.2_p20260510  |            | https://github.com/b3nj5m1n/xdg-ninja                                      | Check the home directory for files that violate the XDG specification
                                                        | 9999               |            |                                                                            |
