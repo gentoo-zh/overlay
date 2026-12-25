@@ -85,11 +85,8 @@ DEPEND="${RDEPEND} media-libs/freetype"
 BDEPEND="virtual/pkgconfig"
 
 src_test() {
-	# Binds a Unix socket under a temp dir whose path exceeds sun_path when
-	# TMPDIR is as long as portage's.
-	local CARGO_SKIP_TESTS=(
-		workspace::tests::terminal_socket_ignores_stale_legacy_socket_and_attaches_to_live_one
-	)
+	# portage's TMPDIR is too long for a socket path.
+	local -x TMPDIR=/tmp
 	cargo_src_test
 }
 
