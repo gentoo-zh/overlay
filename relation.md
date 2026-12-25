@@ -1,6 +1,6 @@
 - Reponame: **`gentoo-zh`**
 
-(The last generation time: 2026-12-25 15:14:44 CST)
+(The last generation time: 2026-12-25 15:34:43 CST)
 
 ### Packages
 
@@ -371,7 +371,7 @@
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  dev-python/fuo-netease                                | 1.0.8              |            | https://github.com/feeluown/feeluown-netease                               | netease cloud music support for feeluown
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
- dev-python/fuo-qqmusic                                | 1.0.16             |            | https://github.com/feeluown/feeluown-qqmusic                               | qq music support for feeluown
+ dev-python/fuo-qqmusic                                | 1.0.17             |            | https://github.com/feeluown/feeluown-qqmusic                               | qq music support for feeluown
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  dev-python/fuo-ytmusic                                | 0.4.18             |            | https://github.com/feeluown/feeluown-ytmusic                               | youtube music support for feeluown
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
