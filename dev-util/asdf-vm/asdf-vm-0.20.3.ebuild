@@ -18,7 +18,7 @@ SLOT="0"
 KEYWORDS="~amd64 ~arm64"
 RESTRICT="test"
 
-BDEPEND=">=dev-lang/go-1.26.3"
+BDEPEND=">=dev-lang/go-1.26.12"
 
 DOCS=( CHANGELOG.md README.md )
 
