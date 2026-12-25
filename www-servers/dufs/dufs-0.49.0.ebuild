@@ -67,5 +67,10 @@ pkg_postinst() {
 			ewarn "allow-symlink was renamed to external-symlinks. dufs refuses to start"
 			ewarn "with the old key, so update your files in ${EROOT}/etc/${PN}."
 		fi
+		if ver_test "${v}" -lt 0.49.0; then
+			ewarn "tokengen-secret moved under the set: key, and the --tokengen-secret"
+			ewarn "option and DUFS_TOKENGEN_SECRET variable were removed. dufs refuses"
+			ewarn "to start with the old key, so update your files in ${EROOT}/etc/${PN}."
+		fi
 	done
 }
