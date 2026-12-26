@@ -1,6 +1,6 @@
 - Reponame: **`gentoo-zh`**
 
-(The last generation time: 2026-12-25 22:46:46 CST)
+(The last generation time: 2026-12-26 11:01:35 CST)
 
 ### Packages
 
@@ -1092,6 +1092,8 @@
  www-client/brave-bin                                  | 1.101.68           |            | https://brave.com/                                                         | Web browser that blocks ads and trackers by default
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  www-client/brave-origin-bin                           | 1.101.68           |            | https://brave.com/origin/                                                  | Minimalist web browser from the makers of Brave
+-------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
+ www-client/mullvad-browser-bin                        | 16.0.4             |            | https://mullvad.net/browser                                                | Privacy-focused web browser by Mullvad VPN and the Tor Project (binary package)
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  www-client/ungoogled-chromium-bin                     | 159.0.8154.112_p1  |            | https://ungoogled-software.github.io/                                      | Chromium without Google web services, tweaks to enhance privacy and more
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
