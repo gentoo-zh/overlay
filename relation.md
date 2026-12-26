@@ -1,6 +1,6 @@
 - Reponame: **`gentoo-zh`**
 
-(The last generation time: 2026-12-26 16:52:30 CST)
+(The last generation time: 2026-12-26 17:15:09 CST)
 
 ### Packages
 
@@ -755,7 +755,7 @@
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  net-im/64gram-bin                                     | 1.2.16             |            | https://github.com/TDesktop-x64/tdesktop                                   | Unofficial Telegram Desktop client with extra features (binary package)
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
- net-im/agent-wechat                                   | 4.15.0             |            | https://github.com/thisnick/agent-wechat                                   | Native WeChat client, CLI and local hub for scripts and AI agents
+ net-im/agent-wechat                                   | 4.16.0             |            | https://github.com/thisnick/agent-wechat                                   | Native WeChat client, CLI and local hub for scripts and AI agents
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  net-im/ayugram-desktop                                | 7.2.9              |            | https://github.com/AyuGram/AyuGramDesktop                                  | Desktop Telegram client with good customization and Ghost mode
                                                        | 9999               |            |                                                                            |
