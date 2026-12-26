@@ -8,14 +8,14 @@ CRATES="
 
 NODE_SEMVER_COMMIT="35c62d50b64e4a945d578c0b1687f0f5dc8dd209"
 DASHMAP_COMMIT="4401b5c0b2626266dd5d5a9202677bca8b53e57a"
-LIBSQL_COMMIT="ab8a7516c7d32d6fdd0f68d59956c6233f9f11d4"
+LIBSQL_COMMIT="f1163c94b50cb45670496caf9154436bfefa4625"
 declare -A GIT_CRATES=(
 	[node-semver]="https://github.com/pnpm/node-semver-rs;${NODE_SEMVER_COMMIT};node-semver-rs-%commit%"
 	[dashmap]="https://github.com/pnpm/dashmap;${DASHMAP_COMMIT};dashmap-%commit%"
 	[libsql]="https://github.com/pnpm/libsql;${LIBSQL_COMMIT};libsql-%commit%/libsql"
 )
 
-RUST_MIN_VER="1.98.0"
+RUST_MIN_VER="1.99.0"
 
 inherit cargo wrapper
 
