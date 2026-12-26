@@ -12,12 +12,12 @@ SRC_URI="
 	https://github.com/gentoo-zh-drafts/tsshd/releases/download/v${PV}/${P}-vendor.tar.xz
 "
 
-LICENSE="Apache-2.0 BSD BSD-2 ISC MIT"
+LICENSE="Apache-2.0 BSD BSD-2 ISC LGPL-3-with-linking-exception MIT"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64"
 
 # Upstream requires Go 1.26.0 or newer.
-BDEPEND=">=dev-lang/go-1.26.0:="
+BDEPEND=">=dev-lang/go-1.26.2:="
 
 src_prepare() {
 	rm -r examples || die
