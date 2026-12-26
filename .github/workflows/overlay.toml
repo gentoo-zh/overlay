@@ -3320,6 +3320,13 @@ prefix = "1:"
 github_account = "Zakkaus"
 autobump = true
 
+["www-client/mullvad-browser-bin"]
+source = "github"
+github = "mullvad/mullvad-browser"
+use_latest_release = true
+github_account = "Zakkaus"
+autobump = true
+
 ["www-client/ungoogled-chromium-bin"]
 source = "github"
 github = "ungoogled-software/ungoogled-chromium-portablelinux"
