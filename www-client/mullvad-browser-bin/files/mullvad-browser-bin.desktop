@@ -1,0 +1,17 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Mullvad Browser
+GenericName=Web Browser
+GenericName[zh_CN]=网页浏览器
+GenericName[zh_TW]=網頁瀏覽器
+Comment=Privacy-focused web browser designed to minimize tracking and fingerprinting
+Comment[zh_CN]=注重隐私，减少跟踪和指纹识别的网页浏览器
+Comment[zh_TW]=注重隱私，減少追蹤與指紋辨識的網頁瀏覽器
+Exec=mullvad-browser-bin %u
+Icon=mullvad-browser-bin
+Terminal=false
+Categories=Network;WebBrowser;
+MimeType=text/html;text/xml;application/xhtml+xml;x-scheme-handler/http;x-scheme-handler/https;
+StartupNotify=true
+StartupWMClass=Mullvad Browser
