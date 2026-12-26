@@ -67,7 +67,6 @@ src_prepare() {
 	# Electron requires glibc; these musl libraries and foreign prebuilds are never loaded.
 	if use amd64; then
 		rm -r "${modules}"/@koromix/koffi-linux-x64/musl_x64 \
-			"${modules}"/@yuuang/ffi-rs-linux-x64-musl \
 			"${modules}"/node-pty/prebuilds/linux-arm64 || die
 	else
 		rm -r "${modules}"/@koromix/koffi-linux-arm64/musl_arm64 \
