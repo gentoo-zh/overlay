@@ -16,11 +16,11 @@ SRC_URI="
 "
 S="${WORKDIR}/${MY_P}"
 
-LICENSE="MIT Apache-2.0 BSD BSD-2 ISC MPL-2.0 Unlicense"
+LICENSE="MIT Apache-2.0 BSD BSD-2 ISC LGPL-3-with-linking-exception MPL-2.0 Unlicense"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64"
 
-BDEPEND=">=dev-lang/go-1.26.0:="
+BDEPEND=">=dev-lang/go-1.26.2:="
 
 src_compile() {
 	ego build -buildvcs=false -trimpath -o "${T}/${PN}" ./cmd/tssh
