@@ -75,6 +75,7 @@ source = "regex"
 url = "https://app-updates.agilebits.com/check/1/0/CLI2/en/2.0.0/N"
 regex = '"version":"([\d.]+)"'
 github_account = "Zakkaus"
+autobump = true
 
 ["app-admin/chezmoi"]
 source = "github"
@@ -195,6 +196,7 @@ source = "github"
 github = "blackteahamburger/fcitx5-pinyin-sougou-dict"
 use_latest_release = true
 github_account = "blackteahamburger"
+# autobump off: a converter CLI change can produce an empty dictionary without failing (#11218)
 
 ["app-dicts/fcitx-pinyin-zhwiki"]
 source = "archpkg"
@@ -887,6 +889,7 @@ use_latest_release = true
 from_pattern = "^v?([^-]+)(?:-.*)?$"
 to_pattern = "\\1"
 github_account = ["liangyongxiang", "gouwazi"]
+autobump = true
 
 # dead upstream
 #["app-text/groff-utf8"]
@@ -1169,6 +1172,7 @@ source = "github"
 github = "conda/conda-libmamba-solver"
 use_latest_release = true
 github_account = ["OriPoin", "gouwazi"]
+autobump = true
 
 ["dev-python/conda-package-handling"]
 source = "github"
@@ -1252,6 +1256,7 @@ source = "github"
 github = "neomutt/lsp-tree-sitter"
 use_latest_tag = true
 github_account = "Freed-Wu"
+autobump = true
 
 ["dev-python/menuinst"]
 source = "github"
@@ -1520,6 +1525,7 @@ github = "1jehuang/jcode"
 use_latest_release = true
 prefix = "v"
 github_account = "Zakkaus"
+autobump = true
 
 # TODO:
 # https://data.services.jetbrains.com/products/releases?code=TBA&latest=true&type=release
@@ -1641,6 +1647,7 @@ github = "prefix-dev/pixi"
 use_latest_release = true
 prefix = "v"
 github_account = "zakkaus"
+autobump = true
 
 ["dev-util/qoder-bin"]
 source = "regex"
@@ -2319,6 +2326,7 @@ github = "4gray/iptvnator"
 use_latest_release = true
 prefix = "v"
 github_account = "gouwazi"
+# autobump off: the payload layout changes often and 0.21.0 installed cleanly but could not start (#10876)
 
 ["media-video/mpv-handler"]
 source = "github"
@@ -2360,6 +2368,7 @@ github = "code-inflation/cfspeedtest"
 use_latest_release = true
 prefix = "v"
 github_account = "gouwazi"
+autobump = true
 
 ["net-analyzer/dstp"]
 source = "github"
@@ -2506,6 +2515,7 @@ github = "Vencord/Vesktop"
 use_latest_release = true
 prefix = "v"
 github_account = ["zakkaus", "gouwazi"]
+autobump = true
 
 ["net-im/wechat"]
 source = "regex"
@@ -2529,6 +2539,7 @@ github_account = "zakkaus"
 bundle = [
   { id = "crates", repo = "gentoo-zh-drafts/vandelay", workflow = "crates.yml", tag = "v{PV}", inputs = { tag = "v{PV}" } },
 ]
+autobump = true
 
 ["net-misc/aliyundrive-webdav"]
 source = "github"
@@ -2569,6 +2580,7 @@ github_account = "gouwazi"
 source = "regex"
 url = "https://pan.baidu.com/disk/cmsdata?app_id=250528&adCode=1&do=client"
 regex = 'baidunetdisk_([\d.]+)_amd64.deb'
+# autobump off: 8.9.6 installed cleanly but could not start (#15195), so launch each version by hand
 
 ["net-misc/baidupcs-go"]
 source = "github"
@@ -3260,6 +3272,7 @@ source = "github"
 github = "openSUSE/libsolv"
 use_latest_tag = true
 github_account = ["OriPoin", "gouwazi"]
+autobump = true
 
 ["sys-power/tlpui"]
 source = "github"
@@ -3296,6 +3309,7 @@ github_account = "liangyongxiang"
 bundle = [
   { id = "node_modules", repo = "gentoo-zh-drafts/SillyTavern", workflow = "node_modules.yml", tag = "v{PV}", inputs = { version = "{PV}" } },
 ]
+autobump = true
 
 ["www-client/adspower-global"]
 source = "regex"
