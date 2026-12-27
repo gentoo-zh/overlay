@@ -1,6 +1,6 @@
 - Reponame: **`gentoo-zh`**
 
-(The last generation time: 2026-12-27 16:38:16 CST)
+(The last generation time: 2026-12-27 16:41:31 CST)
 
 ### Packages
 
@@ -764,7 +764,7 @@
                                                        | 9.0.0.261201001    |            |                                                                            |
    dev-util/execstack                                  | 0_pre20130503-r1   | BD         | https://people.redhat.com/jakub/prelink/                                   | set the executable stack flag of ELF binaries and libraries
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
- net-im/linuxqq-wayland-fix                            | 0.2.45             |            | https://github.com/SHORiN-KiWATA/linuxqq-wayland-fix                       | Wayland fixes for the Linux QQ client (screen sharing, clipboard, screenshots)
+ net-im/linuxqq-wayland-fix                            | 0.2.46             |            | https://github.com/SHORiN-KiWATA/linuxqq-wayland-fix                       | Wayland fixes for the Linux QQ client (screen sharing, clipboard, screenshots)
                                                        | 9999               |            |                                                                            |
    net-im/tencent-qq                                   | 3.2.35_p261103-r1  | RD         | https://im.qq.com/index/#/linux                                            | The new version of the official linux-qq
                                                        | 3.2.36_p261202-r1  |            |                                                                            |
