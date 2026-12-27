@@ -3052,6 +3052,12 @@ github_account = ["microcai", "gouwazi"]
 # live package only
 #["net-wireless/linux-wifi-hotspot"]
 
+["sci-biology/chimerax-bin"]
+source = "regex"
+url = "https://www.rbvi.ucsf.edu/chimerax/data/release-info/production.json"
+regex = 'ucsf-chimerax_([\d.]+)ubuntu24\.04_amd64\.deb'
+github_account = "zakkaus"
+
 ["sci-biology/fastani"]
 source = "github"
 github = "ParBLiSS/FastANI"

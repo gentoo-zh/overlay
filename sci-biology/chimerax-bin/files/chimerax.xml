@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">
+	<mime-type type="application/x-chimerax-code">
+		<comment>ChimeraX command script</comment>
+		<glob pattern="*.cxc" weight="90"/>
+	</mime-type>
+	<mime-type type="application/x-chimerax-session">
+		<comment>ChimeraX session</comment>
+		<glob pattern="*.cxs" weight="90"/>
+	</mime-type>
+	<mime-type type="chemical/x-mmcif">
+		<comment>Molecular structure</comment>
+		<glob pattern="*.cif"/>
+		<glob pattern="*.mmcif"/>
+	</mime-type>
+</mime-info>
