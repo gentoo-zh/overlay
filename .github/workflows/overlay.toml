@@ -2454,7 +2454,6 @@ use_latest_release = true
 prefix = "v"
 github_account = "vowstar"
 deps = { lang = "rust", workdir = "packages/native-client-rust" }
-autobump = true
 
 ["net-im/ayugram-desktop"]
 source = "github"
