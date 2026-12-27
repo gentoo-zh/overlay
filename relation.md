@@ -1,6 +1,6 @@
 - Reponame: **`gentoo-zh`**
 
-(The last generation time: 2026-12-27 17:25:05 CST)
+(The last generation time: 2026-12-28 03:59:48 CST)
 
 ### Packages
 
@@ -961,6 +961,8 @@
  net-vpn/sstp-server                                   | 0.7.2              |            | https://github.com/sorz/sstp-server/                                       | A Secure Socket Tunneling Protocol (SSTP) server implemented in Python
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  net-wireless/linux-wifi-hotspot                       | 9999               |            | https://github.com/lakinduakash/linux-wifi-hotspot                         | Linux Wifi Hotspot
+-------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
+ sci-biology/chimerax-bin                              | 1.13               |            | https://www.rbvi.ucsf.edu/chimerax/                                        | Molecular visualization program from UCSF, successor to Chimera
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  sci-biology/fastani                                   | 1.34_p20260914-r1  |            | https://github.com/ParBLiSS/FastANI                                        | Fast Whole-Genome Similarity (ANI) Estimation
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
