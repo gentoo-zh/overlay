@@ -1,6 +1,6 @@
 - Reponame: **`gentoo-zh`**
 
-(The last generation time: 2026-12-27 16:44:44 CST)
+(The last generation time: 2026-12-27 17:06:03 CST)
 
 ### Packages
 
@@ -109,7 +109,7 @@
  app-emulation/winetricks-zh                           | 20240105.1         |            | https://github.com/hillwoodroc/winetricks-zh/                              | windows applications setup wizard for Chinese wine users
                                                        | 99999999           |            |                                                                            |
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
- app-i18n/akaza                                        | 2026.1225.0        |            | https://github.com/akaza-im/akaza                                          | Yet another Japanese IME for IBus and Fcitx 5
+ app-i18n/akaza                                        | 2026.1226.1        |            | https://github.com/akaza-im/akaza                                          | Yet another Japanese IME for IBus and Fcitx 5
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  app-i18n/dvp                                          | 1.2.1-r1           |            | https://www.kaufmann.no/roland/dvorak/index.html                           | The kbd keymap for Programmer Dvorak
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
@@ -756,7 +756,7 @@
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  net-im/64gram-bin                                     | 1.2.16             |            | https://github.com/TDesktop-x64/tdesktop                                   | Unofficial Telegram Desktop client with extra features (binary package)
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
- net-im/agent-wechat                                   | 4.16.0             |            | https://github.com/thisnick/agent-wechat                                   | Native WeChat client, CLI and local hub for scripts and AI agents
+ net-im/agent-wechat                                   | 4.18.0             |            | https://github.com/thisnick/agent-wechat                                   | Native WeChat client, CLI and local hub for scripts and AI agents
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  net-im/ayugram-desktop                                | 7.2.9              |            | https://github.com/AyuGram/AyuGramDesktop                                  | Desktop Telegram client with good customization and Ghost mode
                                                        | 9999               |            |                                                                            |
