@@ -1,6 +1,6 @@
 - Reponame: **`gentoo-zh`**
 
-(The last generation time: 2026-12-28 22:01:34 CST)
+(The last generation time: 2026-12-28 22:43:07 CST)
 
 ### Packages
 
@@ -76,7 +76,7 @@
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  app-editors/marktext-bin                              | 0.24.0             |            | https://github.com/marktext/marktext                                       | A simple and elegant markdown editor, available for Linux, macOS and Windows
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
- app-editors/neomacs                                   | 0.0.23-r1          |            | https://github.com/eval-exec/neomacs                                       | GPU-powered Emacs fork rewriting Emacs internals in Rust
+ app-editors/neomacs                                   | 0.0.23-r2          |            | https://github.com/eval-exec/neomacs                                       | GPU-powered Emacs fork rewriting Emacs internals in Rust
                                                        | 9999               |            |                                                                            |
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  app-editors/neovim-bin                                | 9999               |            | https://neovim.io                                                          | Vim-fork focused on extensibility and agility
