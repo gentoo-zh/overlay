@@ -5,23 +5,23 @@ EAPI=8
 
 RUST_MIN_VER="1.99.0"
 
-BIM_DRAWING_CRATES="https://github.com/OpenAEC-Foundation/open-bim-drawing;cb665e445b9680ceb3a2797db1d65fef353b955a;open-bim-drawing-%commit%/crates"
-ICED_COMMIT="752dd451f7e8ebbc87049ae2d926bff9728f9f5a"
+BIM_DRAWING_CRATES="https://github.com/OpenAEC-Foundation/open-bim-drawing;841851f55eeaba3d8bb0aa11f55c00ba58e85189;open-bim-drawing-%commit%/crates"
+ICED_COMMIT="e307adfb5d29cee660d9af3535a939a72dfe612e"
 SOLIDCORE_CRATES="https://github.com/tangency-labs/solidcore;8d13606427d8f54d4acb41d01ad6aee88579283a;solidcore-%commit%/crates"
-WINIT_GIT="https://github.com/HakanSeven12/winit;e33d7a0c17b4be3eda5bb4a2b8232054bbc75ce8"
+WINIT_GIT="https://github.com/HakanSeven12/winit;1f77a4b7e54d870417b386a1cad51bef56535c75"
 
 declare -A GIT_CRATES=(
-	[acadrust]="https://github.com/hakanaktt/acadrust;c5af96adb99b52a05f39b1aed813fc1a46a2b38a"
+	[acadrust]="https://github.com/hakanaktt/acadrust;487994898f5a89fea33dc9148ddea12d6dd681e4"
 	[bim-drawing]="${BIM_DRAWING_CRATES}/bim-drawing"
 	[bim-drawing-ifc]="${BIM_DRAWING_CRATES}/bim-drawing-ifc"
 	[cad-mesh]="${SOLIDCORE_CRATES}/cad-mesh"
 	[cad-nurbs]="${SOLIDCORE_CRATES}/cad-nurbs"
 	[cad-values]="${SOLIDCORE_CRATES}/cad-values"
-	[cryoglyph]="https://github.com/iced-rs/cryoglyph;53ba3e879539d19ed8162942126a977ec896cc3b"
 	[dpi]="${WINIT_GIT};winit-%commit%/dpi"
+	[ecw2tiff]="https://github.com/itamarwe/ecw2tiff;20aab5cb82c010cf23fbdd37fece1a4c97bd3b9b"
 	[iced_aw]="https://github.com/HakanSeven12/iced_aw;cf24e6498265ed6a5f91a8c5b0c92734c0c4c925"
-	[ifccad]="https://github.com/OpenAEC-Foundation/ifccad;09cbd01eda99254665c714afe252366483751b2d"
-	[opencaddocument]="https://github.com/HakanSeven12/opencaddocument;d3f38625c2c33f0af751a4c9bf0a58aee2540676"
+	[ifccad]="https://github.com/OpenAEC-Foundation/ifccad;1124e6561df2e009a5534b88179df75d51fb00c9"
+	[opencaddocument]="https://github.com/HakanSeven12/opencaddocument;1f567f0d2d0f875c38209176cda6eebb756a6fc1"
 	[opencadgraph]="https://github.com/HakanSeven12/opencadgraph;5e4dc20c50d1280bed312598fb757ecf71513b54"
 	[solidcore]="${SOLIDCORE_CRATES}/solidcore"
 	[solidcore-blend]="${SOLIDCORE_CRATES}/solidcore-blend"
@@ -53,7 +53,7 @@ LICENSE="GPL-3+"
 # Bundled components, fonts and AppStream metadata
 LICENSE+="
 	0BSD Apache-2.0 BlueOak-1.0.0 Boost-1.0 BSD BSD-2 CC0-1.0 CDLA-Permissive-2.0
-	GPL-2+ GPL-3 ISC LGPL-2.1+ MIT MIT-0 MPL-2.0 OFL-1.1 public-domain
+	GPL-2+ GPL-3 IJG ISC LGPL-2.1+ MIT MIT-0 MPL-2.0 OFL-1.1 public-domain
 	Unicode-3.0 UoI-NCSA ZLIB
 "
 SLOT="0"
@@ -63,6 +63,7 @@ IUSE="cups spell test"
 RESTRICT="bindist mirror !test? ( test )"
 
 DEPEND="
+	app-arch/zstd:=
 	dev-libs/wayland
 	media-libs/fontconfig
 	media-libs/freetype:2
@@ -112,6 +113,7 @@ src_prepare() {
 }
 
 src_configure() {
+	export ZSTD_SYS_USE_PKG_CONFIG=1
 	cargo_src_configure --frozen
 }
 
