@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>me@puqns67.icu</email>
+		<name>Puqns67</name>
+	</maintainer>
+	<upstream>
+		<remote-id type="github">flutter/flutter</remote-id>
+	</upstream>
+	<use>
+		<flag name="system-dart">Use the system Dart SDK instead of the bundled one</flag>
+	</use>
+</pkgmetadata>
