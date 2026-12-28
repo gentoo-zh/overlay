@@ -1,0 +1,46 @@
+diff --git a/bin/internal/shared.sh b/bin/internal/shared.sh
+index 986964d1..64865a3b 100644
+--- a/bin/internal/shared.sh
++++ b/bin/internal/shared.sh
+@@ -226,41 +226,8 @@ function shared::execute() {
+     >&2 echo "📎"
+   fi
+ 
+-  # Test if Git is available on the Host
+-  if ! hash git 2>/dev/null; then
+-    >&2 echo "Error: Unable to find git in your PATH."
+-    exit 1
+-  fi
+-  # Test if the flutter directory is a git clone (otherwise git rev-parse HEAD
+-  # would fail)
+-  if [[ ! -e "$FLUTTER_ROOT/.git" ]]; then
+-    >&2 echo "Error: The Flutter directory is not a clone of the GitHub project."
+-    >&2 echo "       The flutter tool requires Git in order to operate properly;"
+-    >&2 echo "       to install Flutter, see the instructions at:"
+-    >&2 echo "       https://docs.flutter.dev/get-started"
+-    exit 1
+-  fi
+-
+   BIN_NAME="$(basename "$PROG_NAME")"
+ 
+-  # File descriptor 7 is prepared here so that we can use it with
+-  # flock(1) in _lock() (see above).
+-  #
+-  # We use number 7 because it's a luckier number than 3; luck is
+-  # important when making locks work reliably. Also because that way
+-  # if anyone is redirecting other file descriptors there's less
+-  # chance of a conflict.
+-  #
+-  # In any case, the file we redirect into this file descriptor is
+-  # this very source file you are reading right now, because that's
+-  # the only file we can truly guarantee exists, since we're running
+-  # it. We don't use PROG_NAME because otherwise if you run `dart` and
+-  # `flutter` simultaneously they'll end up using different lock files
+-  # and will corrupt each others' downloads.
+-  #
+-  # SHARED_NAME itself is prepared by the caller script.
+-  upgrade_flutter 7< "$SHARED_NAME"
+-
+   case "$BIN_NAME" in
+     flutter-dev)
+       # FLUTTER_TOOL_ARGS aren't quoted below, because it is meant to be
