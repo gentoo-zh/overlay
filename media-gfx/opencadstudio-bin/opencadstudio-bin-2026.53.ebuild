@@ -23,7 +23,7 @@ SRC_URI="
 PLUGIN_ID="opencad.lisp_and_ide"
 S="${WORKDIR}/squashfs-root"
 
-LICENSE="Apache-2.0 BSD BSD-2 CC0-1.0 GPL-2+ GPL-3 GPL-3+ ISC MIT MPL-2.0
+LICENSE="Apache-2.0 BSD BSD-2 CC0-1.0 GPL-2+ GPL-3 GPL-3+ IJG ISC MIT MPL-2.0
 	Unicode-3.0 ZLIB public-domain"
 SLOT="0"
 KEYWORDS="-* ~amd64 ~arm64"
