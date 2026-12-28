@@ -16,7 +16,7 @@ LICENSE="GPL-3+"
 # Bundled components, fonts and AppStream metadata
 LICENSE+="
 	0BSD Apache-2.0 BlueOak-1.0.0 BSD BSD-2 CC0-1.0 CDLA-Permissive-2.0
-	GPL-2+ GPL-3 ISC LGPL-2.1+ MIT MIT-0 MPL-2.0 OFL-1.1 public-domain
+	GPL-2+ GPL-3 IJG ISC LGPL-2.1+ MIT MIT-0 MPL-2.0 OFL-1.1 public-domain
 	Unicode-3.0 ZLIB
 "
 SLOT="0"
@@ -25,6 +25,7 @@ IUSE="cups spell test"
 RESTRICT="bindist mirror !test? ( test )"
 
 DEPEND="
+	app-arch/zstd:=
 	dev-libs/wayland
 	media-libs/fontconfig
 	media-libs/freetype:2
@@ -61,6 +62,7 @@ src_unpack() {
 }
 
 src_configure() {
+	export ZSTD_SYS_USE_PKG_CONFIG=1
 	cargo_src_configure --frozen
 }
 
