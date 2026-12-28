@@ -79,11 +79,6 @@ src_prepare() {
 	# openssl-0.10.82 no longer depends on once_cell
 	sed -i -e '/^name = "openssl"$/,/^]/{/"once_cell",/d}' src-tauri/Cargo.lock || die
 
-	# Enable tauri/custom-protocol so tauri-build picks production mode
-	# (no devUrl). Without it, the binary loads http://localhost:3000.
-	sed -i 's/^default = \[\]/default = ["tauri\/custom-protocol"]/' \
-		src-tauri/Cargo.toml || die
-
 	# Pre-built frontend tarball ships as top-level dist/; move into ${S}.
 	mv "${WORKDIR}"/dist "${S}"/dist || die
 }
@@ -91,7 +86,10 @@ src_prepare() {
 src_compile() {
 	local -x CARGO_TARGET_DIR="${WORKDIR}/target"
 	cd src-tauri || die
-	cargo_env cargo build --release --frozen --locked || die
+	# Without tauri/custom-protocol tauri-build picks development mode and
+	# the binary loads http://localhost:3000.
+	cargo_env cargo build --release --frozen --locked \
+		--features tauri/custom-protocol || die
 }
 
 src_install() {
@@ -99,7 +97,6 @@ src_install() {
 
 	dobin "$(cargo_target_dir)/${PN}"
 	newicon -s 32 src-tauri/icons/32x32.png com.ccswitch.desktop.png
-	newicon -s 64 src-tauri/icons/64x64.png com.ccswitch.desktop.png
 	newicon -s 128 src-tauri/icons/128x128.png com.ccswitch.desktop.png
 	newicon -s 256 src-tauri/icons/128x128@2x.png com.ccswitch.desktop.png
 	domenu flatpak/com.ccswitch.desktop.desktop
