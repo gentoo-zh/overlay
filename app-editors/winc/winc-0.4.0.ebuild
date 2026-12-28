@@ -4,7 +4,7 @@
 EAPI=8
 
 CRATES=""
-RUST_MIN_VER="1.89.0"
+RUST_MIN_VER="1.91.0"
 
 inherit cargo desktop optfeature toolchain-funcs xdg
 
@@ -19,7 +19,7 @@ SRC_URI="
 "
 S="${WORKDIR}/Winc-${PV}"
 
-LICENSE="Apache-2.0"
+LICENSE="GPL-3+"
 # Dependent crate licenses
 LICENSE+="
 	Apache-2.0 BSD-2 BSD Boost-1.0 CC0-1.0 ISC MIT Unicode-3.0 ZLIB
