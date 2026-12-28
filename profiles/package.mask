@@ -17,3 +17,9 @@ virtual/dist-kernel
 # Upstream replaced Windsurf with Devin and the old deb URLs are gone.
 # Removal on 2027-01-04.
 app-editors/windsurf
+
+# Zakk <zakk@gentoozh.org> (2026-12-29)
+# WeChat restricted many accounts that used this unofficial client on
+# 2026-12-27, some of which had logged in once and sent no messages.
+# https://github.com/thisnick/agent-wechat/issues/1610
+net-im/agent-wechat
