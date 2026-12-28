@@ -17,6 +17,7 @@ IUSE="+netease +qqmusic +ytmusic +bilibili +cookies qt6 webengine"
 RESTRICT="test" # TODO
 
 RDEPEND="
+	dev-python/dbus-python[${PYTHON_USEDEP}]
 	dev-python/janus[${PYTHON_USEDEP}]
 	dev-python/requests[${PYTHON_USEDEP}]
 	dev-python/qasync[${PYTHON_USEDEP}]
