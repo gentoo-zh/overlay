@@ -19,7 +19,6 @@
 		<flag name="jit">Enable just-in-time compilation support</flag>
 		<flag name="opengl">Install the EGL loader and prefer the GL backend if Vulkan is disabled (requires gui)</flag>
 		<flag name="terminal">Enable the embedded terminal emulator feature</flag>
-		<flag name="tree-sitter">Enable Tree-sitter parsing support (always built)</flag>
 		<flag name="video">Enable GStreamer-backed inline video when gui is enabled</flag>
 		<flag name="vulkan">Install the Vulkan loader and prefer Vulkan if OpenGL is disabled (requires gui)</flag>
 		<flag name="wayland">Install Wayland client support for the graphical launcher</flag>
