@@ -2336,9 +2336,10 @@ prefix = "v"
 github_account = ["st0nie", "gouwazi"]
 
 ["media-video/piliplus-bin"]
-source = "aur"
-aur = "piliplus-bin"
-strip_release = true
+source = "github"
+github = "bggRGjQaUbCoE/PiliPlus"
+use_max_release = true
+include_regex = "^\\d+(\\.\\d+)+$"
 github_account = ["xysgh"]
 autobump = true
 autobump_my_pv_url = "https://api.github.com/repos/bggRGjQaUbCoE/PiliPlus/releases/tags/${PV}"
