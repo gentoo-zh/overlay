@@ -1,6 +1,6 @@
 - Reponame: **`gentoo-zh`**
 
-(The last generation time: 2026-12-28 16:38:01 CST)
+(The last generation time: 2026-12-28 17:16:07 CST)
 
 ### Packages
 
@@ -673,7 +673,7 @@
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  media-sound/euphonica                                 | 0.99.8-r2          |            | https://github.com/htkhiem/euphonica                                       | An MPD client with delusions of grandeur, made with Rust, GTK and Libadwaita
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
- media-sound/feeluown                                  | 5.1.3              |            | https://github.com/feeluown/FeelUOwn                                       | A user-friendly and hackable music player
+ media-sound/feeluown                                  | 5.2                |            | https://github.com/feeluown/FeelUOwn                                       | A user-friendly and hackable music player
    dev-python/fluent-runtime                           | 0.4.0              | RD         | https://github.com/projectfluent/python-fluent                             | Localization library for expressive translations
      dev-python/fluent-syntax                          | 0.19.0             | RD         | https://github.com/projectfluent/python-fluent                             | Parser and serializer for Fluent localization files
    dev-python/janus                                    | 2.1.1              | RD         | https://github.com/aio-libs/janus                                          | Mixed sync-async queue to interoperate between asyncio tasks and classic threads
@@ -765,7 +765,7 @@
                                                        | 9.0.0.261201001    |            |                                                                            |
    dev-util/execstack                                  | 0_pre20130503-r1   | BD         | https://people.redhat.com/jakub/prelink/                                   | set the executable stack flag of ELF binaries and libraries
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
- net-im/linuxqq-wayland-fix                            | 0.2.46             |            | https://github.com/SHORiN-KiWATA/linuxqq-wayland-fix                       | Wayland fixes for the Linux QQ client (screen sharing, clipboard, screenshots)
+ net-im/linuxqq-wayland-fix                            | 0.2.47             |            | https://github.com/SHORiN-KiWATA/linuxqq-wayland-fix                       | Wayland fixes for the Linux QQ client (screen sharing, clipboard, screenshots)
                                                        | 9999               |            |                                                                            |
    net-im/tencent-qq                                   | 3.2.35_p261103-r1  | RD         | https://im.qq.com/index/#/linux                                            | The new version of the official linux-qq
                                                        | 3.2.36_p261202-r1  |            |                                                                            |
