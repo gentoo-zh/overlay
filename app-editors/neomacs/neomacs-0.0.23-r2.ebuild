@@ -35,7 +35,7 @@ else
 	)
 fi
 
-inherit cargo desktop toolchain-funcs xdg-utils
+inherit alternatives cargo desktop toolchain-funcs xdg-utils
 
 DESCRIPTION="GPU-powered Emacs fork rewriting Emacs internals in Rust"
 HOMEPAGE="https://github.com/eval-exec/neomacs"
@@ -57,11 +57,11 @@ LICENSE+="
 
 # Keep the series literal for readers that parse ebuilds without running Bash.
 SLOT="0.0"
-IUSE="gui +jit opengl +ssl +terminal +tree-sitter +video vulkan wayland X"
-REQUIRED_USE="
-	ssl tree-sitter
-	gui? ( || ( X wayland ) || ( opengl vulkan ) )
-"
+if [[ ${PV} == 9999 ]]; then
+	SLOT+="-vcs"
+fi
+IUSE="gui +jit opengl +terminal +video vulkan wayland X"
+REQUIRED_USE="gui? ( || ( X wayland ) || ( opengl vulkan ) )"
 
 RESTRICT="test"
 
@@ -99,7 +99,7 @@ BDEPEND="
 	virtual/pkgconfig
 "
 
-QA_FLAGS_IGNORED="usr/bin/neomacsclient usr/libexec/${PN}/${PN}"
+QA_FLAGS_IGNORED="usr/bin/neomacsclient-${SLOT} usr/libexec/${PN}/${SLOT}/${PN}"
 DOCS=( README.md )
 
 src_unpack() {
@@ -170,8 +170,9 @@ src_compile() {
 
 src_install() {
 	local target_dir=$(cargo_target_dir)
-	local libexec_dir="/usr/libexec/${PN}"
-	local runtime_dir="/usr/share/${PN}"
+	local launcher=${PN}-${SLOT}
+	local libexec_dir="/usr/libexec/${PN}/${SLOT}"
+	local runtime_dir="/usr/share/${PN}/${SLOT}"
 
 	exeinto "${libexec_dir}"
 	doexe "${target_dir}/neomacs"
@@ -196,34 +197,16 @@ src_install() {
 		display_arg='set -- -nw "$@"'
 	fi
 
-	# Load Gentoo site-lisp only when installed. Prepend -l before -L so the
-	# aggregate sees every directory and runs before the caller's arguments.
-	cat > "${T}/${PN}" <<-EOF || die
+	# A launcher started from another slot must not inherit its Lisp tree.
+	cat > "${T}/${launcher}" <<-EOF || die
 		#!/bin/sh
-		export NEOMACS_RUNTIME_ROOT="\${NEOMACS_RUNTIME_ROOT:-${EPREFIX}${runtime_dir}}"
-		_site_lisp="${EPREFIX}/usr/share/emacs/site-lisp"
-		_no_site_lisp=0 _no_site_file=0
-		for _a in "\$@"; do
-			case "\$_a" in
-				-Q|--quick) _no_site_file=1 ;;
-				--no-site-lisp) _no_site_lisp=1 ;;
-				--no-site-file|-nl) _no_site_file=1 ;;
-			esac
-		done
-		if [ \$_no_site_lisp -eq 0 ] && [ -d "\$_site_lisp" ]; then
-			if [ \$_no_site_file -eq 0 ] && [ -f "\$_site_lisp/site-gentoo.el" ]; then
-				set -- -l site-gentoo "\$@"
-			fi
-			for _d in "\$_site_lisp"/*/; do
-				[ -d "\$_d" ] && set -- -L "\${_d%/}" "\$@"
-			done
-			set -- -L "\$_site_lisp" "\$@"
-		fi
+		export NEOMACS_RUNTIME_ROOT="${EPREFIX}${runtime_dir}"
 		${gpu_backend}
 		${display_arg}
 		exec "${EPREFIX}${libexec_dir}/neomacs" "\$@"
 	EOF
-	dobin "${T}/${PN}" "${target_dir}/neomacsclient"
+	dobin "${T}/${launcher}"
+	newbin "${target_dir}/neomacsclient" "neomacsclient-${SLOT}"
 
 	# Preserve byte-compilation order: a newer .el makes the loader warn on .elc.
 	insinto "${runtime_dir}"
@@ -231,27 +214,40 @@ src_install() {
 	doins -r etc info lisp
 
 	if use gui; then
-		domenu crates/neomacs-display-runtime/assets/neomacs.desktop
-		newicon -s scalable crates/neomacs-display-runtime/assets/window-icon.svg "${PN}.svg"
+		local assets=crates/neomacs-display-runtime/assets
+		sed -e "/^Name=/s/$/ ${SLOT}/" \
+			-e "s/^Exec=neomacs /Exec=${launcher} /" \
+			-e "s/^Icon=neomacs$/Icon=${launcher}/" \
+			"${assets}/neomacs.desktop" > "${T}/${launcher}.desktop" || die
+		domenu "${T}/${launcher}.desktop"
+		newicon -s scalable "${assets}/window-icon.svg" "${launcher}.svg"
 	fi
 
 	einstalldocs
 	dodoc -r docs
 }
 
-neomacs_update_caches() {
+neomacs_update_links_and_caches() {
+	# Like eselect emacs update ifunset, preserve a working default.
+	local bin
+	for bin in neomacs neomacsclient; do
+		[[ -e ${EROOT}/usr/bin/${bin} ]] || alternatives_auto_makesym "/usr/bin/${bin}" "${bin}-[0-9]*"
+	done
+
 	if use gui; then
 		xdg_desktop_database_update
-		xdg_icon_cache_update
+		if [[ -d ${EROOT}/usr/share/icons/hicolor ]]; then
+			xdg_icon_cache_update
+		fi
 	fi
 }
 
 pkg_postrm() {
-	neomacs_update_caches
+	neomacs_update_links_and_caches
 }
 
 pkg_postinst() {
-	neomacs_update_caches
+	neomacs_update_links_and_caches
 	elog "Neomacs is experimental and not a drop-in GNU Emacs substitute."
 	if use gui && use video; then
 		elog "Install GStreamer plugin packages as needed for media formats."

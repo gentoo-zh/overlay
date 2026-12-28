@@ -1,1 +1,2 @@
 slotmove app-editors/neomacs 0 0.0
+slotmove ~app-editors/neomacs-9999 0.0 0.0-vcs
