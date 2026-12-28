@@ -260,8 +260,14 @@ prefix = "v"
 github_account = ["Schroedingersdoraemon", "gouwazi"]
 autobump = true
 
-# live package only
-#["app-editors/neomacs"]
+# autobump off: the pinned commit and Cargo inputs change with each release
+["app-editors/neomacs"]
+source = "github"
+github = "eval-exec/neomacs"
+use_latest_release = true
+prefix = "v"
+github_account = "xz-dev"
+deps = { lang = "rust", workdir = "crates/neomacs" }
 
 # live package only
 #["app-editors/neovim-bin"]
