@@ -30,6 +30,7 @@ REQUIRED_USE="|| ( fcitx5 ibus )"
 DEPEND="
 	dev-libs/glib:2
 	gui-libs/gtk:4
+	sys-apps/dbus
 	x11-libs/cairo
 	x11-libs/gdk-pixbuf:2
 	x11-libs/pango
