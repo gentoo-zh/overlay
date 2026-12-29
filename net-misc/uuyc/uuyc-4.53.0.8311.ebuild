@@ -11,12 +11,12 @@ SRC_URI="https://a56.gdl.netease.com/nrd-${PN}_${PV}-1_amd64.deb"
 S="${WORKDIR}"
 
 # bundled: Qt 5, OpenSSL 1.1, abseil, Crashpad, curl, fmt, fuse3, GCC runtime,
-# ICU, libjpeg-turbo, minizip, zlib, pipewire, protobuf, sentry, spdlog,
+# libjpeg-turbo, minizip, zlib, pipewire, protobuf, sentry, spdlog,
 # libtiff, tmux
 LICENSE="
 	uuyc
-	Apache-2.0 BSD curl GPL-2 GPL-3 gcc-runtime-library-exception-3.1 icu IJG ISC
-	LGPL-2.1 LGPL-3 libtiff MIT openssl Unicode-DFS-2015 ZLIB
+	Apache-2.0 BSD curl GPL-2 GPL-3 gcc-runtime-library-exception-3.1 IJG ISC
+	LGPL-2.1 LGPL-3 libtiff MIT openssl ZLIB
 "
 SLOT="0"
 KEYWORDS="-* ~amd64"
@@ -41,9 +41,8 @@ RDEPEND="
 	sys-libs/pam
 	x11-libs/cairo
 	x11-libs/libdrm
-	x11-libs/libICE
-	x11-libs/libSM
 	x11-libs/libX11
+	x11-libs/libXau
 	x11-libs/libxcb
 	x11-libs/libXext
 	x11-libs/libXfixes
@@ -61,7 +60,6 @@ RDEPEND="
 BDEPEND="media-gfx/icoutils"
 
 QA_PREBUILT="opt/uuyc/*"
-REQUIRES_EXCLUDE="libjpeg.so.8"
 
 src_prepare() {
 	default
