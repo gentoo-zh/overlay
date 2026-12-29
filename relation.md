@@ -1,6 +1,6 @@
 - Reponame: **`gentoo-zh`**
 
-(The last generation time: 2026-12-29 18:32:25 CST)
+(The last generation time: 2026-12-29 18:33:23 CST)
 
 ### Packages
 
@@ -934,7 +934,7 @@
  net-proxy/shadowsocks-rust                            | 1.25.0             |            | https://github.com/shadowsocks/shadowsocks-rust                            | shadowsocks is a fast tunnel proxy that helps you bypass firewalls
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  net-proxy/sing-box                                    | 1.13.21            |            | https://sing-box.sagernet.org/                                             | The universal proxy platform
-                                                       | 1.14.11            |            |                                                                            |
+                                                       | 1.14.12            |            |                                                                            |
                                                        | 1.15.0_beta4       |            |                                                                            |
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  net-proxy/sing-box-windows-bin                        | 2.5.0              |            | https://github.com/xinggaoya/sing-box-windows                              | Modern sing-box desktop client
@@ -996,7 +996,7 @@
    acct-group/aptly                                    | 0                  | RD         |                                                                            | A swiss army knife for Debian repository management
    acct-user/aptly                                     | 0                  | RD         |                                                                            | A swiss army knife for Debian repository management
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
- sys-apps/bootvine                                     | 0.5.0              |            | https://codeberg.org/wvhulle/bootvine                                      | Boot and shutdown progress for systemd or OpenRC, as a dependency tree
+ sys-apps/bootvine                                     | 0.6.0              |            | https://codeberg.org/wvhulle/bootvine                                      | Boot and shutdown progress for systemd or OpenRC, as a dependency tree
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  sys-apps/isd                                          | 0.6.3              |            | https://github.com/kainctl/isd                                             | Interactive TUI for systemd units
    dev-python/pfzy                                     | 0.3.4              | RD         | https://github.com/kazhala/pfzy                                            | Python port of the fzy fuzzy string matching algorithm
