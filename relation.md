@@ -1,6 +1,6 @@
 - Reponame: **`gentoo-zh`**
 
-(The last generation time: 2026-12-29 18:53:06 CST)
+(The last generation time: 2026-12-29 19:25:58 CST)
 
 ### Packages
 
@@ -338,7 +338,8 @@
  dev-java/oraclejdk-bin                                | 8.391              |            | https://www.oracle.com/java/                                               | Oracle's Java SE Development Kit
                                                        | 21.0.1-r1          |            |                                                                            |
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
- dev-lang/dart                                         | 3.14.5             |  D, BD, RD | https://dart.dev                                                           | The Dart SDK
+ dev-lang/dart                                         | 3.14.4             |  D, BD, RD | https://dart.dev                                                           | The Dart SDK
+                                                       | 3.14.5             |            |                                                                            |
    dev-lang/dart-bootstrap                             | 3.14.0             | BD         | https://dart.dev                                                           | Binary bootstrap package for dev-lang/dart
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  dev-lang/koka-bin                                     | 3.2.9-r1           |            | https://github.com/koka-lang/koka                                          | A Functional Language with Effect Types and Handlers
@@ -433,6 +434,9 @@
                                                        | 0.4.0_rc1          |            |                                                                            |
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  dev-util/deepseek-harness-desktop-bin                 | 0.4.0_rc1          |            | https://www.deepseek.com/harness/                                          | Official desktop application of DeepSeek Harness (binary package)
+-------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
+ dev-util/flutter-bin                                  | 3.50.4             |            | https://flutter.dev/                                                       | Build natively compiled apps for mobile, web, and desktop from a single codebase
+   acct-group/flutter                                  | 0                  | BD, RD     |                                                                            | Group for flutter
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  dev-util/fvm                                          | 4.4.1              |            | https://github.com/btwld/fvm                                               | Flutter Version Management
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
