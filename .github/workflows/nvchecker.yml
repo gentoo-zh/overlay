@@ -96,7 +96,7 @@ jobs:
         echo "::group::nvcmp"
         # Tree oldver needs --sort portage: PEP440 misreads _p/_rc and reports downgrades as updates.
         nvcmp=$(nvcmp --file overlay.toml --json --newer --sort portage \
-          | jq -c 'map({name, newver, oldver})')
+          | jq -c 'map(select(.oldver) | {name, newver, oldver})')
         echo "nvcmp=${nvcmp}" >> "$GITHUB_OUTPUT"
         echo "::endgroup::"
 
