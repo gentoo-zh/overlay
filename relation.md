@@ -1,6 +1,6 @@
 - Reponame: **`gentoo-zh`**
 
-(The last generation time: 2026-12-29 18:41:48 CST)
+(The last generation time: 2026-12-29 18:45:55 CST)
 
 ### Packages
 
@@ -770,8 +770,8 @@
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  net-im/linuxqq-wayland-fix                            | 0.2.47             |            | https://github.com/SHORiN-KiWATA/linuxqq-wayland-fix                       | Wayland fixes for the Linux QQ client (screen sharing, clipboard, screenshots)
                                                        | 9999               |            |                                                                            |
-   net-im/tencent-qq                                   | 3.2.35_p261103-r1  | RD         | https://im.qq.com/index/#/linux                                            | The new version of the official linux-qq
-                                                       | 3.2.36_p261202-r1  |            |                                                                            |
+   net-im/tencent-qq                                   | 3.2.36_p261202-r1  | RD         | https://im.qq.com/index/#/linux                                            | The new version of the official linux-qq
+                                                       | 3.2.36_p261216     |            |                                                                            |
      virtual/loong-ow-compat                           | 0                  | RD         |                                                                            | Virtual for LoongArch old-world compatibility
        app-emulation/liblol                            | 0.1.10             | RD         | https://liblol.aosc.io                                                     | LoongArch old-world ABI compatibility layer from AOSC OS
                                                        | 0.1.12             |            |                                                                            |
