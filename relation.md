@@ -1,6 +1,6 @@
 - Reponame: **`gentoo-zh`**
 
-(The last generation time: 2026-12-28 22:43:07 CST)
+(The last generation time: 2026-12-29 11:03:37 CST)
 
 ### Packages
 
@@ -1132,7 +1132,7 @@
  x11-terms/blackbox-terminal                           | 0.15.2-r1          |            | https://gitlab.gnome.org/raggesilver/blackbox                              | A beautiful GTK 4 terminal
    dev-libs/libpqmarble                                | 2.0.0_p20250109-r1 |  D, RD     | https://gitlab.gnome.org/raggesilver/marble                                | Utility library for GNOME apps
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
- x11-terms/sumie                                       | 0.1.8              |            | https://github.com/Zakkaus/sumie                                           | GPU terminal emulator built on libghostty-vt
+ x11-terms/sumie                                       | 0.1.9              |            | https://github.com/Zakkaus/sumie                                           | GPU terminal emulator built on libghostty-vt
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  x11-terms/termius                                     | 10.4.1             |            | https://termius.com/download/linux                                         | Desktop SSH Client
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
