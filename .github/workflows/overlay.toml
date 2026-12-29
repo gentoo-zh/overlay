@@ -1461,6 +1461,14 @@ bundle = [
 ]
 bundle_pv = [["_alpha", "-alpha."], ["_beta", "-beta."], ["_rc", "-rc."]]
 
+["dev-util/deepseek-harness-desktop-bin"]
+source = "regex"
+url = "https://download.deepseek.com/dsh-desk/feeds/linux-x64/stable-linux.yml"
+regex = 'version: ([\w.-]+)'
+from_pattern = '^(.+)-(alpha|beta|rc)\.(\d+)$'
+to_pattern = '\1_\2\3'
+github_account = "Zakkaus"
+
 # shipped inside the prelink tarball, upstream dead
 #["dev-util/execstack"]
 
