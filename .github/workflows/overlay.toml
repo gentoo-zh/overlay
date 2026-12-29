@@ -67,7 +67,7 @@ pkg = "1password"
 mirror = "https://downloads.1password.com/linux/debian/amd64"
 suite = "stable"
 # strip_release = true
-github_account = ["yangmame", "gouwazi"]
+github_account = ["yangmame"]
 autobump = true
 
 ["app-admin/1password-cli"]
@@ -98,7 +98,7 @@ mirror = "https://apt.enpass.io"
 suite = "stable"
 repo = "main"
 pkg = "enpass"
-github_account = ["aieu", "gouwazi"]
+github_account = ["aieu"]
 
 ["app-admin/proton-authenticator-bin"]
 source = "regex"
@@ -124,7 +124,6 @@ autobump = true
 source = "npm"
 npm = "@yc-software/qm"
 autobump = true
-github_account = "gouwazi"
 
 ["app-admin/rbw"]
 source = "github"
@@ -157,7 +156,6 @@ github_account = "liangyongxiang"
 source = "github"
 github = "igo95862/bubblejail"
 use_latest_release = true
-github_account = "gouwazi"
 autobump = true
 
 ["app-crypt/archlinux-keyring"]
@@ -257,7 +255,7 @@ source = "github"
 github = "marktext/marktext"
 use_latest_release = true
 prefix = "v"
-github_account = ["Schroedingersdoraemon", "gouwazi"]
+github_account = ["Schroedingersdoraemon"]
 autobump = true
 
 # autobump off: the pinned commit and Cargo inputs change with each release
@@ -276,7 +274,7 @@ deps = { lang = "rust", workdir = "crates/neomacs" }
 source = "regex"
 url = "https://typora.io/#linu://typora.io/releases/stable.html"
 regex = 'typora_([\d.]+)_amd64.deb'
-github_account = ["CHN-beta", "gouwazi"]
+github_account = ["CHN-beta"]
 
 ["app-editors/void-editor"]
 source = "github"
@@ -347,7 +345,6 @@ source = "github"
 github = "winboat-org/winboat"
 use_latest_release = true
 prefix = "v"
-github_account = "gouwazi"
 autobump = true
 
 ["app-emulation/winetricks-zh"]
@@ -399,7 +396,7 @@ source = "github"
 github = "fcitx/fcitx5-cskk"
 use_latest_release = true
 prefix = "v"
-github_account = ["yamader", "gouwazi"]
+github_account = ["yamader"]
 
 # live package only
 #["app-i18n/fcitx-fbterm"]
@@ -417,7 +414,6 @@ github_account = ["yamader", "gouwazi"]
 source = "github"
 github = "7ka-Hiira/hazkey"
 use_latest_release = true
-github_account = "gouwazi"
 
 ["app-i18n/fcitx-kkc"]
 source = "github"
@@ -521,7 +517,7 @@ github_account = "zakkaus"
 source = "github"
 github = "fcitx/libime-jyutping"
 use_latest_tag = true
-github_account = ["liuyujielol", "gouwazi"]
+github_account = ["liuyujielol"]
 
 ["app-i18n/libkkc"]
 source = "github"
@@ -543,7 +539,7 @@ source = "debianpkg"
 debianpkg = "lunar"
 from_pattern = "^(\\d+\\.\\d+)-(\\d+)$"
 to_pattern = "\\1_p\\2"
-github_account = ["liangyongxiang", "gouwazi"]
+github_account = ["liangyongxiang"]
 
 # live package only
 #["app-i18n/rime-data"]
@@ -575,7 +571,6 @@ autobump = true
 source = "regex"
 url = "https://www.scootersoftware.com/kb/linux_install"
 regex = 'bcompare-([\d.]+).x86_64.tar.gz'
-github_account = "gouwazi"
 autobump = true
 
 # live package only
@@ -597,7 +592,7 @@ source = "github"
 github = "farion1231/cc-switch"
 use_latest_release = true
 prefix = "v"
-github_account = ["liangyongxiang", "gouwazi"]
+github_account = ["liangyongxiang"]
 autobump = true
 
 ["app-misc/cc-switch-cli"]
@@ -655,7 +650,6 @@ github = "charmbracelet/crush"
 use_latest_release = true
 prefix = "v"
 autobump = true
-github_account = "gouwazi"
 
 ["app-misc/fast-resume"]
 source = "github"
@@ -677,7 +671,7 @@ source = "github"
 github = "thezbyg/gpick"
 use_latest_tag = true
 prefix = "v"
-github_account = ["ArchFeh", "gouwazi"]
+github_account = ["ArchFeh"]
 
 ["app-misc/joshuto"]
 source = "github"
@@ -752,7 +746,6 @@ prefix = "v"
 source = "httpheader"
 url = "https://www.xmind.app/zen/download/linux_deb/"
 regex = 'Xmind-for-Linux-amd64bit-(.+)-.*.deb'
-github_account = "gouwazi"
 
 ["app-misc/yazi"]
 source = "github"
@@ -787,13 +780,12 @@ source = "jq"
 url = "https://www.feishu.cn/api/downloads"
 filter = '.versions.Linux_deb_x64.version_number'
 prefix = "Linux-x64-deb@V"
-github_account = "gouwazi"
 
 ["app-office/freeoffice"]
 source = "regex"
 url = "https://www.freeoffice.com/de/support/installation/linux"
 regex = 'softmaker-freeoffice-[\d.]{4}-([\d.]+)-amd64.tgz'
-github_account = ["zozx", "gouwazi"]
+github_account = ["zozx"]
 
 ["app-office/notesnook-bin"]
 source = "github"
@@ -824,13 +816,13 @@ autobump = true
 source = "regex"
 url = "https://linux.wps.cn/wpslinuxlog"
 regex = 'wps-office_([\d.]+)\.'
-github_account = ["Universebenzene", "gouwazi", "zakkaus"]
+github_account = ["Universebenzene", "zakkaus"]
 
 ["app-office/wps-office365"]
 source = "regex"
 url = "https://linux.wps.cn/wpslinuxlog"
 regex = 'wps-office_([\d.]+)\.'
-github_account = ["Universebenzene", "gouwazi", "zakkaus"]
+github_account = ["Universebenzene", "zakkaus"]
 
 # The edu channel has no version-log page like linux.wps.cn/wpslinuxlog; piggyback
 # on the AUR package that already tracks it instead. strip_release drops AUR's
@@ -864,7 +856,7 @@ source = "github"
 github = "romkatv/gitstatus"
 use_latest_release = true
 prefix = "v"
-github_account = ["OriPoin", "gouwazi"]
+github_account = ["OriPoin"]
 
 # live package only
 #["app-shells/oh-my-bash"]
@@ -881,7 +873,7 @@ source = "github"
 github = "romkatv/powerlevel10k"
 use_latest_release = true
 prefix = "v"
-github_account = ["OriPoin", "gouwazi"]
+github_account = ["OriPoin"]
 
 # cajviewer.cnki.net only work on China mainland
 # Got 418 status code under GitHub's network
@@ -894,7 +886,7 @@ use_latest_release = true
 # Tags can be either v26.6.1 or older v26.5.2-Release.<hash>.
 from_pattern = "^v?([^-]+)(?:-.*)?$"
 to_pattern = "\\1"
-github_account = ["liangyongxiang", "gouwazi"]
+github_account = ["liangyongxiang"]
 autobump = true
 
 # dead upstream
@@ -912,7 +904,7 @@ source = "github"
 github = "studyzy/imewlconverter"
 use_latest_release = true
 prefix = "v"
-github_account = ["blackteahamburger", "gouwazi"]
+github_account = ["blackteahamburger"]
 
 ["app-text/lektra"]
 source = "github"
@@ -924,7 +916,7 @@ prefix = "v"
 source = "github"
 github = "eclipse-lemminx/lemminx"
 use_latest_tag = true
-github_account = ["blackteahamburger", "gouwazi"]
+github_account = ["blackteahamburger"]
 autobump = true
 
 ["app-text/readest-bin"]
@@ -974,7 +966,7 @@ source = "github"
 github = "Neargye/nameof"
 use_latest_release = true
 prefix = "v"
-github_account = ["CHN-beta", "gouwazi"]
+github_account = ["CHN-beta"]
 autobump = true
 
 ["dev-cpp/reproc"]
@@ -982,14 +974,14 @@ source = "github"
 github = "DaanDeMeyer/reproc"
 use_latest_release = true
 prefix = "v"
-github_account = ["OriPoin", "gouwazi"]
+github_account = ["OriPoin"]
 
 ["dev-cpp/tgbot-cpp"]
 source = "github"
 github = "reo7sp/tgbot-cpp"
 use_latest_release = true
 prefix = "v"
-github_account = ["CHN-beta", "gouwazi"]
+github_account = ["CHN-beta"]
 
 ["dev-db/pgroonga"]
 source = "github"
@@ -1025,7 +1017,7 @@ mirror = "https://hub.unity3d.com/linux/repos/deb"
 suite = "stable"
 repo = "main"
 pkg = "unityhub"
-github_account = ["xiaoxi654", "gouwazi"]
+github_account = ["xiaoxi654"]
 autobump = true
 
 ["dev-go/gotests"]
@@ -1077,7 +1069,6 @@ github = "koka-lang/koka"
 use_latest_release = true
 prefix = "v"
 autobump = true
-github_account = "gouwazi"
 
 # packaged from a pinned commit, no tag to compare
 #["dev-libs/libpqmarble"]
@@ -1093,7 +1084,7 @@ source = "github"
 github = "yetist/lunar-date"
 use_latest_release = true
 prefix = "v"
-github_account = ["microcai", "gouwazi"]
+github_account = ["microcai"]
 autobump = true
 
 ["dev-libs/v2ray-domain-list-community"]
@@ -1144,7 +1135,7 @@ source = "github"
 github = "archspec/archspec"
 use_latest_release = true
 prefix = "v"
-github_account = ["OriPoin", "gouwazi"]
+github_account = ["OriPoin"]
 autobump = true
 
 ["dev-python/asyncpg"]
@@ -1170,35 +1161,34 @@ github_account = "locez"
 source = "github"
 github = "conda/conda"
 use_latest_release = true
-github_account = ["OriPoin", "gouwazi"]
+github_account = ["OriPoin"]
 autobump = true
 
 ["dev-python/conda-libmamba-solver"]
 source = "github"
 github = "conda/conda-libmamba-solver"
 use_latest_release = true
-github_account = ["OriPoin", "gouwazi"]
+github_account = ["OriPoin"]
 autobump = true
 
 ["dev-python/conda-package-handling"]
 source = "github"
 github = "conda/conda-package-handling"
 use_latest_release = true
-github_account = ["OriPoin", "gouwazi"]
+github_account = ["OriPoin"]
 
 ["dev-python/conda-package-streaming"]
 source = "github"
 github = "conda/conda-package-streaming"
 use_latest_release = true
 prefix = "v"
-github_account = ["OriPoin", "gouwazi"]
+github_account = ["OriPoin"]
 
 ["dev-python/daff"]
 source = "github"
 github = "paulfitz/daff"
 use_latest_release = true
 prefix = "v"
-github_account = "gouwazi"
 
 ["dev-python/darkdetect"]
 source = "pypi"
@@ -1208,12 +1198,12 @@ github_account = "microcai"
 ["dev-python/edalize"]
 source = "pypi"
 pypi = "edalize"
-github_account = ["f3rmata", "gouwazi"]
+github_account = ["f3rmata"]
 
 ["dev-python/feeluown-bilibili"]
 source = "pypi"
 pypi = "feeluown-bilibili"
-github_account = ["wgjak47", "gouwazi"]
+github_account = ["wgjak47"]
 
 ["dev-python/fluent-runtime"]
 source = "pypi"
@@ -1248,7 +1238,7 @@ github_account = "wgjak47"
 ["dev-python/fusesoc"]
 source = "pypi"
 pypi = "fusesoc"
-github_account = ["f3rmata", "gouwazi"]
+github_account = ["f3rmata"]
 
 ["dev-python/janus"]
 source = "github"
@@ -1340,7 +1330,7 @@ github_account = "blackteahamburger"
 ["dev-python/pyqt6-charts"]
 source = "pypi"
 pypi = "PyQt6-Charts"
-github_account = ["blackteahamburger", "gouwazi"]
+github_account = ["blackteahamburger"]
 
 ["dev-python/pyrime"]
 source = "github"
@@ -1418,14 +1408,12 @@ source = "github"
 github = "asdf-vm/asdf"
 use_latest_tag = true
 prefix = "v"
-github_account = "gouwazi"
 
 ["dev-util/binsider"]
 source = "github"
 github = "orhun/binsider"
 use_latest_release = true
 prefix = "v"
-github_account = "gouwazi"
 autobump = true
 
 ["dev-util/pahole-cachyos"]
@@ -1697,7 +1685,7 @@ source = "github"
 github = "royqh1979/RedPanda-CPP"
 use_latest_release = true
 prefix = "v"
-github_account = ["Dawn-Xu-helloworld", "gouwazi"]
+github_account = ["Dawn-Xu-helloworld"]
 
 ["dev-util/t3code-bin"]
 source = "github"
@@ -1740,7 +1728,6 @@ github = "version-fox/vfox"
 use_latest_tag = true
 prefix = "v"
 autobump = true
-github_account = "gouwazi"
 
 ["dev-util/vfox-bin"]
 source = "github"
@@ -1748,7 +1735,6 @@ github = "version-fox/vfox"
 use_latest_tag = true
 prefix = "v"
 autobump = true
-github_account = "gouwazi"
 
 ["dev-util/vimls-go-bin"]
 source = "github"
@@ -2119,7 +2105,7 @@ source = "github"
 github = "bambulab/BambuStudio"
 use_latest_release = true
 prefix = "v"
-github_account = ["vowstar", "gouwazi"]
+github_account = ["vowstar"]
 
 ["media-gfx/opencadstudio"]
 source = "github"
@@ -2208,7 +2194,7 @@ source = "github"
 github = "go-musicfox/go-musicfox"
 use_latest_release = true
 prefix = "v"
-github_account = ["st0nie", "gouwazi"]
+github_account = ["st0nie"]
 autobump = true
 
 ["media-sound/harmonoid"]
@@ -2226,7 +2212,6 @@ source = "github"
 github = "listen1/listen1_desktop"
 use_latest_tag = true
 prefix = "v"
-github_account = "gouwazi"
 
 ["media-sound/lx-music-desktop-bin"]
 source = "github"
@@ -2234,13 +2219,12 @@ github = "lyswhut/lx-music-desktop"
 use_latest_tag = true
 prefix = "v"
 autobump = true
-github_account = "gouwazi"
 
 ["media-sound/netease-cloud-music-gtk"]
 source = "github"
 github = "gmg137/netease-cloud-music-gtk"
 use_latest_release = true
-github_account = ["liuyujielol", "gouwazi"]
+github_account = ["liuyujielol"]
 
 ["media-sound/open-orpheus-bin"]
 source = "github"
@@ -2271,7 +2255,7 @@ use_max_tag = true
 include_regex = "^v\\d+\\.\\d+\\.\\d+$"
 prefix = "v"
 autobump = true
-github_account = ["AmberisMyShiba", "gouwazi"]
+github_account = ["AmberisMyShiba"]
 
 ["media-sound/termusic"]
 source = "github"
@@ -2293,7 +2277,7 @@ source = "github"
 github = "ytmdesktop/ytmdesktop"
 use_latest_release = true
 prefix = "v"
-github_account = ["oatiz", "gouwazi"]
+github_account = ["oatiz"]
 
 # always patch tag: v1.1.0-1 => 1.1.0_p1
 ["media-video/bilibili"]
@@ -2331,7 +2315,6 @@ source = "github"
 github = "4gray/iptvnator"
 use_latest_release = true
 prefix = "v"
-github_account = "gouwazi"
 # autobump off: the payload layout changes often and 0.21.0 installed cleanly but could not start (#10876)
 
 ["media-video/mpv-handler"]
@@ -2339,7 +2322,7 @@ source = "github"
 github = "akiirui/mpv-handler"
 use_latest_release = true
 prefix = "v"
-github_account = ["st0nie", "gouwazi"]
+github_account = ["st0nie"]
 
 ["media-video/piliplus-bin"]
 source = "github"
@@ -2374,7 +2357,6 @@ source = "github"
 github = "code-inflation/cfspeedtest"
 use_latest_release = true
 prefix = "v"
-github_account = "gouwazi"
 autobump = true
 
 ["net-analyzer/dstp"]
@@ -2483,7 +2465,6 @@ source = "httpheader"
 url = "https://www.dingtalk.com/win/d/qd=linux_amd64"
 method = "GET"
 regex = 'com.alibabainc.dingtalk_(.*)_amd64.deb'
-github_account = "gouwazi"
 
 ["net-im/linuxqq-wayland-fix"]
 source = "github"
@@ -2513,28 +2494,26 @@ github_account = "Zakkaus"
 source = "jq"
 url = "https://qq-web.cdn-go.cn/im.qq.com_new/latest/rainbow/pcConfig.json"
 filter = '"\(.Linux.version)_p\(.Linux.updateDate | strptime("%Y-%m-%d") | strftime("%y%m%d"))"'
-github_account = ["Puqns67", "gouwazi"]
+github_account = ["Puqns67"]
 
 ["net-im/vesktop-bin"]
 source = "github"
 github = "Vencord/Vesktop"
 use_latest_release = true
 prefix = "v"
-github_account = ["zakkaus", "gouwazi"]
+github_account = ["zakkaus"]
 autobump = true
 
 ["net-im/wechat"]
 source = "regex"
 url = "https://github.com/peeweep/wechat-linux-watcher/raw/refs/heads/master/wechat-linux-version.txt"
 regex = '(.*)'
-github_account = "gouwazi"
 autobump = true
 
 ["net-im/wemeet"]
 source = "aur"
 aur = "wemeet-bin"
 strip_release = true
-github_account = "gouwazi"
 
 ["net-mail/vandelay"]
 source = "github"
@@ -2552,7 +2531,7 @@ source = "github"
 github = "messense/aliyundrive-webdav"
 use_latest_release = true
 prefix = "v"
-github_account = ["123485k", "gouwazi"]
+github_account = ["123485k"]
 
 ["net-misc/aliyunpan"]
 source = "github"
@@ -2571,14 +2550,12 @@ source = "github"
 github = "qishibo/AnotherRedisDesktopManager"
 use_latest_release = true
 prefix = "v"
-github_account = "gouwazi"
 autobump = true
 
 ["net-misc/apifox"]
 source = "regex"
 url = "https://api.apifox.com/api/v1/configs/client-updates/2/mac/latest-mac.yml"
 regex = 'version: (.*)'
-github_account = "gouwazi"
 # autobump off: Cloudflare blocks the download UA (fetches the CF challenge
 # page instead of the .deb, so the payload looks changed) — needs a manual bump.
 
@@ -2691,7 +2668,7 @@ source = "github"
 github = "localsend/localsend"
 use_latest_release = true
 prefix = "v"
-github_account = ["Nuralii1i", "gouwazi"]
+github_account = ["Nuralii1i"]
 autobump = true
 
 ["net-misc/ntpd-rs"]
@@ -2718,7 +2695,6 @@ source = "gitlab"
 gitlab = "prips/prips"
 use_max_tag = true
 prefix = "release/"
-github_account = "gouwazi"
 
 ["net-misc/proton-drive-cli-bin"]
 source = "jq"
@@ -2758,13 +2734,12 @@ autobump = true
 source = "github"
 github = "rustdesk/rustdesk"
 use_latest_release = true
-github_account = "gouwazi"
 
 ["net-misc/todesk"]
 source = "regex"
 url = "https://www.todesk.com/linux.html"
 regex = 'todesk-v([\d.]+)-amd64\.deb'
-github_account = ["microcai", "gouwazi"]
+github_account = ["microcai"]
 
 ["net-misc/tssh"]
 source = "github"
@@ -2794,7 +2769,6 @@ github = "mountain-loop/yaak"
 use_latest_release = true
 prefix = "v"
 autobump = true
-github_account = "gouwazi"
 
 # live package only
 #["net-p2p/amule-dlp"]
@@ -2824,7 +2798,6 @@ github = "ekzhang/bore"
 use_latest_release = true
 prefix = "v"
 autobump = true
-github_account = "gouwazi"
 
 ["net-proxy/cgproxy"]
 source = "github"
@@ -2844,7 +2817,6 @@ source = "github"
 github = "clash-verge-rev/clash-verge-rev"
 use_latest_release = true
 prefix = "v"
-github_account = "gouwazi"
 bundle = [
   { id = "crates", repo = "gentoo-zh/gentoo-deps", workflow = "generator.yml", tag = "clash-verge-{PV}", inputs = { LANG = "rust", REPO = "clash-verge-rev/clash-verge-rev", TAG = "v{PV}", P = "clash-verge-{PV}" } },
   { id = "web", repo = "gentoo-zh-drafts/tauri-web-dist", workflow = "generator.yml", tag = "{P}", inputs = { REPO = "clash-verge-rev/clash-verge-rev", TAG = "v{PV}", P = "{P}" } },
@@ -2856,7 +2828,6 @@ github = "clash-verge-rev/clash-verge-rev"
 use_latest_release = true
 prefix = "v"
 autobump = true
-github_account = "gouwazi"
 
 ["net-proxy/dae"]
 source = "github"
@@ -2899,7 +2870,7 @@ source = "github"
 github = "HyNetworks/hysteria"
 use_latest_release = true
 prefix = "app/v"
-github_account = ["oatiz", "gouwazi"]
+github_account = ["oatiz"]
 
 ["net-proxy/juicity"]
 source = "github"
@@ -2922,7 +2893,7 @@ use_latest_release = true
 prefix = "v"
 from_pattern = '(.*)-(.*)'
 to_pattern = '\1_p\2'
-github_account = ["blackteahamburger", "gouwazi"]
+github_account = ["blackteahamburger"]
 autobump = true
 
 # TODO: missing KEYWORDS
@@ -2964,7 +2935,6 @@ source = "github"
 github = "xinggaoya/sing-box-windows"
 use_latest_release = true
 prefix = "v"
-github_account = "gouwazi"
 autobump = true
 
 ["net-proxy/smartproxy"]
@@ -3054,7 +3024,7 @@ source = "github"
 github = "sorz/sstp-server"
 use_latest_release = true
 prefix = "v"
-github_account = ["microcai", "gouwazi"]
+github_account = ["microcai"]
 
 # live package only
 #["net-wireless/linux-wifi-hotspot"]
@@ -3096,13 +3066,13 @@ github_account = "123485k"
 source = "regex"
 url = "https://lceda.cn/page/download?src=index"
 regex = 'lceda-linux-x64-([\d.]+).zip'
-github_account = ["123485k", "gouwazi"]
+github_account = ["123485k"]
 
 ["sci-electronics/lceda-pro"]
 source = "regex"
 url = "https://lceda.cn/page/download?src=index"
 regex = 'lceda-pro-linux-x64-([\d.]+).zip'
-github_account = ["123485k", "gouwazi"]
+github_account = ["123485k"]
 # autobump off: upstream host times out from CI too
 
 ["sci-electronics/openfpgaloader"]
@@ -3144,7 +3114,6 @@ source = "github"
 github = "aptly-dev/aptly"
 use_latest_release = true
 prefix = "v"
-github_account = "gouwazi"
 
 ["sys-apps/bootvine"]
 source = "gitea"
@@ -3159,7 +3128,6 @@ source = "github"
 github = "isd-project/isd"
 use_latest_release = true
 prefix = "v"
-github_account = "gouwazi"
 autobump = true
 
 # live package only
@@ -3220,7 +3188,6 @@ source = "github"
 github = "dubeyko/ssdfs-tools"
 use_latest_tag = true
 prefix = "v"
-github_account = "gouwazi"
 autobump = true
 
 # live package only
@@ -3259,7 +3226,7 @@ use_max_tag = true
 include_regex = "v[0-9.]+-lqx[0-9]+"
 from_pattern = "v(.*)-lqx(.*)"
 to_pattern = "\\1"
-github_account = ["zozx", "gouwazi"]
+github_account = ["zozx"]
 
 ["sys-kernel/mkinitcpio"]
 source = "archpkg"
@@ -3283,7 +3250,7 @@ regex = 'patch-([\d.]+)-xanmod\d+\.xz'
 source = "github"
 github = "openSUSE/libsolv"
 use_latest_tag = true
-github_account = ["OriPoin", "gouwazi"]
+github_account = ["OriPoin"]
 autobump = true
 
 ["sys-power/tlpui"]
@@ -3404,7 +3371,7 @@ source = "github"
 github = "cginternals/glbinding"
 use_latest_release = true
 prefix = "v"
-github_account = ["microcai", "gouwazi"]
+github_account = ["microcai"]
 autobump = true
 
 # live package only
@@ -3459,7 +3426,7 @@ host = "gitlab.gnome.org"
 use_max_tag = true
 prefix = "v"
 exclude_regex = ".*alpha.*|.*beta.*|.*rc.*"
-github_account = ["zakkaus", "gouwazi"]
+github_account = ["zakkaus"]
 
 ["x11-terms/sumie"]
 source = "github"
@@ -3483,7 +3450,6 @@ use_max_release = true
 include_regex = "^v\\d+\\.\\d+\\.\\d+$"
 prefix = "v"
 autobump = true
-github_account = "gouwazi"
 
 # live package only; the released versions are in ::gentoo
 #["x11-terms/wezterm"]
@@ -3494,14 +3460,14 @@ github = "wez/wezterm"
 use_latest_release = true
 from_pattern = "(.*)-(.*)-(.*)"
 to_pattern = "\\1"
-github_account = ["oatiz", "gouwazi"]
+github_account = ["oatiz"]
 
 ["x11-themes/bibata-cursor"]
 source = "github"
 github = "ful1e5/Bibata_Cursor"
 use_latest_release = true
 prefix = "v"
-github_account = ["Nuralii1i", "gouwazi"]
+github_account = ["Nuralii1i"]
 
 ["x11-themes/kora-icon-theme"]
 source = "github"
@@ -3516,7 +3482,6 @@ source = "github"
 github = "linuxmint/mint-themes"
 use_max_tag = true
 include_regex = "\\d+\\.\\d+\\.\\d+"
-github_account = "gouwazi"
 autobump = true
 
 ["x11-themes/mint-y-icons"]
@@ -3531,7 +3496,7 @@ source = "github"
 github = "EliverLara/Nordic"
 use_latest_release = true
 prefix = "v"
-github_account = ["hertz-hwang", "gouwazi"]
+github_account = ["hertz-hwang"]
 
 ["x11-themes/nordzy-cursors"]
 source = "github"
@@ -3544,7 +3509,7 @@ github_account = "hertz-hwang"
 source = "github"
 github = "MolassesLover/Nordzy-icon"
 use_latest_release = true
-github_account = ["hertz-hwang", "gouwazi"]
+github_account = ["hertz-hwang"]
 
 # live package only
 #["x11-themes/ori-fcitx5"]
@@ -3553,4 +3518,4 @@ github_account = ["hertz-hwang", "gouwazi"]
 source = "github"
 github = "hyprwm/Hypr"
 use_latest_release = true
-github_account = ["Goldsrc233", "gouwazi"]
+github_account = ["Goldsrc233"]
