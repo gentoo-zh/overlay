@@ -5,11 +5,11 @@ EAPI=8
 
 inherit unpacker xdg
 
-BUILD="54395"
+BUILD="55723"
 
 qq_src_uri() {
 	printf "${1}? ( https://dlqq.akkariin.moe/"
-	printf "https://qqdl.gtimg.cn/qqfile/QQNTV2/9.9.37/release/816b3c79/QQ_${PV/p/}_${2:-$1}_01.deb"
+	printf "https://qqdl.gtimg.cn/qqfile/QQNTV2/9.9.38/release/1f13231a/QQ_${PV/p/}_${2:-$1}_01.deb"
 	printf " -> ${P}_${1}.deb )"
 }
 
@@ -34,18 +34,12 @@ RESTRICT="strip mirror bindist"
 RDEPEND="
 	app-accessibility/at-spi2-core:2
 	app-crypt/libsecret
-	bwrap? (
-		sys-apps/bubblewrap
-		x11-misc/flatpak-xdg-utils
-	)
 	dev-libs/expat
 	dev-libs/glib:2
 	dev-libs/gmp
 	dev-libs/nettle
 	dev-libs/nspr
 	dev-libs/nss
-	gnome? ( dev-libs/gjs )
-	loong? ( virtual/loong-ow-compat )
 	media-libs/alsa-lib
 	media-libs/libglvnd
 	media-libs/libpulse
@@ -53,30 +47,33 @@ RDEPEND="
 	net-libs/gnutls
 	net-print/cups[-openssl]
 	sys-apps/dbus
-	sys-apps/keyutils
-	system-fdk-aac? ( media-libs/fdk-aac )
-	!system-libssh2? ( dev-libs/libgcrypt )
-	system-libssh2? ( net-libs/libssh2 )
-	system-openh264? ( media-libs/openh264 )
-	system-zlib? ( virtual/zlib )
 	virtual/krb5
 	virtual/libudev
 	x11-libs/cairo
 	x11-libs/gtk+:3
 	x11-libs/libX11
+	x11-libs/libXcomposite
+	x11-libs/libXdamage
 	x11-libs/libXext
 	x11-libs/libXfixes
-	x11-libs/libXrandr
-	x11-libs/libnotify
-	x11-libs/libXdamage
-	x11-libs/libXcomposite
 	x11-libs/libXft
-	x11-libs/libXScrnSaver
-	x11-libs/libXtst
+	x11-libs/libXrandr
 	x11-libs/libxcb
 	x11-libs/libxkbcommon
+	x11-libs/libnotify
 	x11-libs/pango
 	x11-misc/xdg-utils
+	bwrap? (
+		sys-apps/bubblewrap
+		x11-misc/flatpak-xdg-utils
+	)
+	gnome? ( dev-libs/gjs )
+	loong? ( virtual/loong-ow-compat )
+	system-fdk-aac? ( media-libs/fdk-aac )
+	system-libssh2? ( net-libs/libssh2 )
+	!system-libssh2? ( dev-libs/libgcrypt )
+	system-openh264? ( media-libs/openh264 )
+	system-zlib? ( virtual/zlib )
 "
 
 QA_PREBUILT="opt/QQ/*"
