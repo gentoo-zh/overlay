@@ -2459,14 +2459,6 @@ use_latest_release = true
 prefix = "v"
 github_account = "zakkaus"
 
-["net-im/agent-wechat"]
-source = "github"
-github = "thisnick/agent-wechat"
-use_latest_release = true
-prefix = "v"
-github_account = "vowstar"
-deps = { lang = "rust", workdir = "packages/native-client-rust" }
-
 ["net-im/ayugram-desktop"]
 source = "github"
 github = "AyuGram/AyuGramDesktop"
