@@ -1,6 +1,6 @@
 - Reponame: **`gentoo-zh`**
 
-(The last generation time: 2026-12-30 18:54:15 CST)
+(The last generation time: 2026-12-30 20:56:03 CST)
 
 ### Packages
 
@@ -573,6 +573,8 @@
  gnome-extra/nautilus-open-any-terminal                | 0.8.3              |            | https://github.com/Stunkymonkey/nautilus-open-any-terminal                 | context-menu entry for opening other terminal in nautilus
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  gnome-extra/resources                                 | 1.10.2-r2          |            | https://github.com/nokyan/resources                                        | Keep an eye on system resources
+-------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
+ gui-apps/babry                                        | 0.9.1              |            | https://github.com/kregonia/babry                                          | Smart boundary-aware screenshot tool for Linux Wayland and X11
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  gui-apps/crystal-dock                                 | 2.16               |            | https://github.com/dangvd/crystal-dock                                     | Cool dock (desktop panel) for Linux desktop
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
