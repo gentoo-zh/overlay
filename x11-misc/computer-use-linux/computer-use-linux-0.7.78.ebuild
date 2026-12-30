@@ -253,16 +253,17 @@ CRATES="
 	xkeysym@0.2.1
 	zbus-lockstep-macros@0.5.2
 	zbus-lockstep@0.5.2
-	zbus@5.15.0
-	zbus_macros@5.15.0
-	zbus_names@4.3.2
+	zbus@5.19.2
+	zbus_macros@5.19.2
+	zbus_names@4.3.5
 	zbus_xml@5.1.1
+	zcheapstr@1.4.0
 	zmij@1.0.21
 	zune-core@0.5.1
 	zune-jpeg@0.5.15
-	zvariant@5.11.0
-	zvariant_derive@5.11.0
-	zvariant_utils@3.3.1
+	zvariant@5.15.2
+	zvariant_derive@5.15.1
+	zvariant_utils@4.2.1
 "
 
 # Cargo.toml rust-version, set by the kbvm dependency
