@@ -297,7 +297,7 @@ GIT_SOURCES=(
 	# Pinned by Telegram/build/prepare/prepare.py
 	# tg_owt is built here and linked statically: a newer media-libs/tg_owt
 	# would break the other packages bound to it with :=
-	"tg_owt=desktop-app/tg_owt/b0f60203a4348eb4062346a18276170a499f9234"
+	"tg_owt=desktop-app/tg_owt/6ead2b16525ec47a88c5fabce5169c5267577df7"
 	"tinylid=dkaraush/tinylid/dc720ee2289ff0cbf5959a888294be1b928ac072"
 	"tlottie=dkaraush/tlottie/92df98dc209bc39b1e567ec74a8c86a0af5239de"
 	"tmarkdown=desktop-app/tmarkdown/dd7cf4866be733acc1e22becc257143f4720c198"
