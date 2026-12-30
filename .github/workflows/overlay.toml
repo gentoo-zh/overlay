@@ -1872,6 +1872,12 @@ autobump = true
 # no tracking entry yet
 #["gnome-extra/resources"]
 
+["gui-apps/babry"]
+source = "github"
+github = "kregonia/babry"
+prefix = "v"
+use_latest_release = true
+
 ["gui-apps/crystal-dock"]
 source = "github"
 github = "dangvd/crystal-dock"
