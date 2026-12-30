@@ -35,4 +35,4 @@ if [[ -z ${WAYLAND_DISPLAY:-} && -z ${DISPLAY:-} ]]; then
 	exit 1
 fi
 
-exec "@EPREFIX@/opt/Typeless/typeless"
+exec "@EPREFIX@/opt/Typeless/typeless" --ozone-platform=x11

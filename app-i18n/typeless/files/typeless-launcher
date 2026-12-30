@@ -14,7 +14,8 @@ if systemctl is-active --quiet "$unit"; then
 	already_running=true
 fi
 systemctl --no-ask-password start "$unit"
-if ! "$already_running" && (( $# == 0 )); then
+# The desktop entry always passes the X11 flag; it is not a link to forward.
+if ! "$already_running" && [[ -z ${*#--ozone-platform=x11} ]]; then
 	exit 0
 fi
 
