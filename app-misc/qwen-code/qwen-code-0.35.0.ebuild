@@ -36,20 +36,12 @@ RDEPEND="
 src_unpack() {
 	unpack ${P}.tgz
 
-	# The native tools moved to a per-platform package; the CLI falls back
-	# to vendor/ in its own directory when that package is absent.
+	# The native tools and the OpenTUI assets are in a per-platform package;
+	# the CLI also looks for both in its own directory.
 	local arch=x64
 	use arm64 && arch=arm64
 	tar -xzf "${DISTDIR}/${P}-native-linux-${arch}.tgz" -C "${S}" \
-		--strip-components=1 package/vendor || die
-}
-
-src_prepare() {
-	default
-
-	local other=arm64
-	use arm64 && other=x64
-	rm -r opentui-assets/@opentui/core-{darwin-*,linux-${other}} || die
+		--strip-components=1 package/{vendor,opentui-assets} || die
 }
 
 src_install() {
