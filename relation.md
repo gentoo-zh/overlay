@@ -1,6 +1,6 @@
 - Reponame: **`gentoo-zh`**
 
-(The last generation time: 2026-12-30 14:21:30 CST)
+(The last generation time: 2026-12-30 14:54:59 CST)
 
 ### Packages
 
@@ -751,7 +751,7 @@
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  net-analyzer/realitlscanner                           | 0.2.3              |            | https://github.com/XTLS/RealiTLScanner                                     | A TLS server scanner for Reality
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
- net-analyzer/sslx-bin                                 | 0.3.1              |            | https://github.com/glincker/sslx                                           | Inspect, grade, and manage certificates and TLS from the terminal
+ net-analyzer/sslx-bin                                 | 0.6.0              |            | https://github.com/glincker/sslx                                           | Inspect, grade, and manage certificates and TLS from the terminal
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  net-dns/ddns-go                                       | 6.18.5             |            | https://github.com/jeessy2/ddns-go                                         | Automatically obtain your public IP address and set to your domain name service
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
@@ -831,7 +831,7 @@
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  net-misc/eve-ng-integration                           | 0.6.0              |            | https://github.com/SmartFinn/eve-ng-integration                            | Integrates EVE-NG (aka UNetLab) with Linux desktop
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
- net-misc/flyctl-bin                                   | 0.5.43             |            | https://github.com/superfly/flyctl                                         | Command line tools for fly.io services
+ net-misc/flyctl-bin                                   | 0.5.44             |            | https://github.com/superfly/flyctl                                         | Command line tools for fly.io services
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  net-misc/geo                                          | 1.1                |            | https://github.com/MetaCubeX/geo/                                          | An easy way to manage all your Geo resources
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
@@ -1093,7 +1093,7 @@
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  virtual/v2ray-geoip                                   | 0                  |            |                                                                            | Virtual for v2ray-geoip
    dev-libs/v2ray-geoip                                | 202612050636       | RD         | https://github.com/v2fly/geoip                                             | GeoIP for V2Ray
-   dev-libs/v2ray-geoip-bin                            | 202612050636       | RD         | https://github.com/v2fly/geoip                                             | GeoIP for V2Ray
+   dev-libs/v2ray-geoip-bin                            | 202612300344       | RD         | https://github.com/v2fly/geoip                                             | GeoIP for V2Ray
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  www-apps/sillytavern                                  | 1.20.2             |            | https://docs.sillytavern.app/                                              | LLM frontend for power users: text generation, image generation and TTS
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
