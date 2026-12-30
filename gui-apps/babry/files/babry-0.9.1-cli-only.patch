@@ -1,0 +1,95 @@
+--- a/src/ipc/cli.rs
++++ b/src/ipc/cli.rs
+@@ -213,7 +213,7 @@
+ }
+ 
+ pub fn usage() -> &'static str {
+-    "用法:\n  babry                    CV 智能区域截图\n  babry --gui              打开图形截图工作台\n  babry --settings         直接打开图形设置页\n  babry --region           CV 智能区域截图\n  babry --smart            CV 智能区域截图\n  babry --screen           全屏截图后进入编辑\n  babry --nudge move|expand|shrink left|right|up|down [PX]\n                           移动选区、扩展或收回指定边，默认 1 物理像素\n  babry --pin PATH         将图片作为屏幕贴图显示\n  babry --pin-clipboard    将剪贴板中的图片或文本作为屏幕贴图显示\n  babry --edit PATH        在编辑器中打开并标注已有图片\n  babry --debug-selection IMAGE DIR\n                           输出 CV 候选图和评分 JSON\n  babry --output NAME      在指定显示器截图、编辑或贴图\n  babry --list-outputs     列出显示器及逻辑尺寸、位置、缩放\n  babry --list-themes      以 JSON 列出已发现的主题包\n  babry --daemon           常驻后台，现有截图命令自动通过 IPC 唤起\n  babry --daemon-status    查询当前会话的后台状态\n  babry --stop-daemon      退出当前会话的后台\n  babry --install-desktop  生成或刷新系统应用快捷方式 (.desktop) 和图标\n  babry --standalone       跳过后台，单次截图后退出（可与 --screen/--output 组合）\n  babry --save-dir PATH    覆盖当前截图或编辑的保存目录\n  babry --version          显示版本\n  babry --help             显示帮助"
++    "用法:\n  babry                    CV 智能区域截图\n  babry --region           CV 智能区域截图\n  babry --smart            CV 智能区域截图\n  babry --screen           全屏截图后进入编辑\n  babry --nudge move|expand|shrink left|right|up|down [PX]\n                           移动选区、扩展或收回指定边，默认 1 物理像素\n  babry --pin PATH         将图片作为屏幕贴图显示\n  babry --pin-clipboard    将剪贴板中的图片或文本作为屏幕贴图显示\n  babry --edit PATH        在编辑器中打开并标注已有图片\n  babry --debug-selection IMAGE DIR\n                           输出 CV 候选图和评分 JSON\n  babry --output NAME      在指定显示器截图、编辑或贴图\n  babry --list-outputs     列出显示器及逻辑尺寸、位置、缩放\n  babry --list-themes      以 JSON 列出已发现的主题包\n  babry --daemon           常驻后台，现有截图命令自动通过 IPC 唤起\n  babry --daemon-status    查询当前会话的后台状态\n  babry --stop-daemon      退出当前会话的后台\n  babry --install-desktop  生成或刷新系统应用快捷方式 (.desktop) 和图标\n  babry --standalone       跳过后台，单次截图后退出（可与 --screen/--output 组合）\n  babry --save-dir PATH    覆盖当前截图或编辑的保存目录\n  babry --version          显示版本\n  babry --help             显示帮助"
+ }
+ 
+ #[cfg(test)]
+--- a/src/platform/desktop.rs
++++ b/src/platform/desktop.rs
+@@ -41,14 +41,14 @@
+ GenericName[zh_CN]=截图与标注工具
+ Comment=Smart screenshot, annotation and desktop pinning tool
+ Comment[zh_CN]=智能框选截图、标注与桌面贴图工具
+-Exec=\"{exe}\" --gui
++Exec=\"{exe}\"
+ Icon={APP_ID}
+ Terminal=false
+ Categories=Graphics;Utility;Photography;
+ Keywords=screenshot;capture;annotate;ocr;pin;截图;标注;
+ StartupWMClass={APP_ID}
+ StartupNotify=true
+-Actions=Region;Screen;Settings;Daemon;
++Actions=Region;Screen;Daemon;
+ 
+ [Desktop Action Region]
+ Name=Capture Region
+@@ -59,11 +59,6 @@
+ Name=Capture Screen
+ Name[zh_CN]=全屏截图
+ Exec=\"{exe}\" --screen
+-
+-[Desktop Action Settings]
+-Name=Settings
+-Name[zh_CN]=偏好设置
+-Exec=\"{exe}\" --settings
+ 
+ [Desktop Action Daemon]
+ Name=Start Background Service
+@@ -252,7 +247,7 @@
+ 
+         let content = fs::read_to_string(&created).unwrap();
+         assert!(content.contains("Exec=\""));
+-        assert!(content.contains("babry%%1\" --gui"));
++        assert!(content.contains("babry%%1\""));
+         assert!(content.contains(&format!("Icon={APP_ID}")));
+         assert!(content.contains("[Desktop Action Region]"));
+         assert!(content.contains("[Desktop Action Daemon]"));
+@@ -267,7 +262,7 @@
+         let refreshed = install_into(&data, &new_exe, false).unwrap();
+         assert_eq!(refreshed.as_deref(), Some(created.as_path()));
+         let updated_content = fs::read_to_string(&created).unwrap();
+-        assert!(updated_content.contains("babry-new\" --gui"));
++        assert!(updated_content.contains("babry-new\""));
+     }
+ 
+     #[test]
+--- a/src/main.rs
++++ b/src/main.rs
+@@ -59,29 +59,9 @@
+     f64::from(y).atan2(f64::from(x)) as f32
+ }
+ 
+-/// GUI 是可替换的外挂工作台程序；按 `[gui].theme` 解析后 exec，避免闲置 CLI 父进程。
+-fn open_gui(settings: bool) -> Result<(), String> {
+-    let theme_id = config::resolve_theme_id().unwrap_or_else(|e| {
+-        eprintln!("babry: 读取主题配置失败 ({e})，回退到默认主题");
+-        babry::theme::DEFAULT_THEME_ID.into()
+-    });
+-    let current_exe = std::env::current_exe().map_err(|e| e.to_string())?;
+-    let path = babry::theme::resolve_console_exe(&theme_id)?;
+-    let mut command = Command::new(&path);
+-    if settings {
+-        command.arg("--settings");
+-    }
+-    command
+-        .env("BABRY_EXE", &current_exe)
+-        .env("BABRY_THEME_ID", &theme_id);
+-    if babry::clipboard::x11_session() {
+-        command.env_remove("WAYLAND_DISPLAY");
+-    }
+-    Err(format!(
+-        "无法打开工作台 {}: {}（请一并构建并安装控制台外挂或 babry-gui）",
+-        path.display(),
+-        command.exec()
+-    ))
++/// Gentoo USE=-gui: the GPUI workbench is not built.
++fn open_gui(_settings: bool) -> Result<(), String> {
++    Err("babry: 此构建未包含图形工作台（请启用 Gentoo USE=gui 重新编译）".into())
+ }
+ 
+ fn list_themes_json() -> Result<(), String> {
