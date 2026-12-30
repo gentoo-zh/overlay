@@ -1,0 +1,13 @@
+Gentoo installs the desktop entry and icons via the ebuild; do not
+generate a user-local copy that would shadow the system entry.
+
+--- a/src/platform/desktop.rs
++++ b/src/platform/desktop.rs
+@@ -201,6 +201,7 @@ fn install_into(data_dir: &Path, exec_path: &Path, force: bool) -> Result<Option
+ 
+ /// 在后台或图形工作台启动时确保 `.desktop` 快捷方式和图标已安装（测试环境自动跳过）。
+ pub fn ensure_installed() -> Result<Option<PathBuf>, String> {
++    return Ok(None);
+     let current = env::current_exe().map_err(|e| e.to_string())?;
+     if should_skip_auto_install(&current) {
+         return Ok(None);

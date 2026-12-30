@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person" proxied="yes">
+		<email>nurali258@foxmail.com</email>
+		<name>Nurali Abdukadir</name>
+	</maintainer>
+	<upstream>
+		<maintainer>
+			<email>jiangchenglu2004@gmail.com</email>
+			<name>kregonia</name>
+		</maintainer>
+		<remote-id type="github">kregonia/babry</remote-id>
+	</upstream>
+	<use>
+		<flag name="notify">Pull in x11-libs/libnotify for desktop notifications via notify-send</flag>
+		<flag name="gui">Build the GPUI-based workbench (babry-gui) from the separate ui/console workspace</flag>
+	</use>
+</pkgmetadata>
