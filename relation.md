@@ -1,6 +1,6 @@
 - Reponame: **`gentoo-zh`**
 
-(The last generation time: 2026-12-30 15:10:17 CST)
+(The last generation time: 2026-12-30 15:11:25 CST)
 
 ### Packages
 
@@ -26,7 +26,7 @@
  app-admin/1password-cli                               | 2.44.0             |            | https://www.1password.dev/cli                                              | Command line interface for the 1Password password manager
    acct-group/onepassword-cli                          | 0-r1               | BD, RD     |                                                                            | Command line interface for the 1Password password manager
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
- app-admin/chezmoi                                     | 2.75.0             |            | https://www.chezmoi.io                                                     | Manage your dotfiles across multiple diverse machines, securely
+ app-admin/chezmoi                                     | 2.75.1             |            | https://www.chezmoi.io                                                     | Manage your dotfiles across multiple diverse machines, securely
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  app-admin/chezmoi-bin                                 | 2.75.1             |            | https://www.chezmoi.io                                                     | Manage your dotfiles across multiple diverse machines, securely
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
@@ -329,7 +329,7 @@
  dev-games/unityhub                                    | 3.22.6             |            | https://docs.unity.com/en-us/hub                                           | The official unity tool for manager Unity Engines and projects
                                                        | 4.0.4              |            |                                                                            |
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
- dev-go/gotests                                        | 1.10.1             |            | https://github.com/cweill/gotests                                          | Automatically generate Go test boilerplate from your source code
+ dev-go/gotests                                        | 1.10.2             |            | https://github.com/cweill/gotests                                          | Automatically generate Go test boilerplate from your source code
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  dev-go/staticcheck                                    | 2026.2.2           |            | https://staticcheck.dev                                                    | Go static analysis, detecting bugs, performance issues, and much more
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
@@ -431,7 +431,7 @@
  dev-util/codex-bin                                    | 0.180.0            |            | https://github.com/openai/codex                                            | Codex CLI - OpenAI's AI-powered coding agent
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  dev-util/deepseek-harness                             | 0.3.0_rc5          |            | https://github.com/deepseek-ai/deepseek-harness                            | DeepSeek Harness: an agent harness by DeepSeek AI (dsh CLI)
-                                                       | 0.4.0_rc1          |            |                                                                            |
+                                                       | 0.4.0_rc2          |            |                                                                            |
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  dev-util/deepseek-harness-desktop-bin                 | 0.4.0_rc2          |            | https://www.deepseek.com/harness/                                          | Official desktop application of DeepSeek Harness (binary package)
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
@@ -1092,7 +1092,7 @@
    dev-libs/v2ray-domain-list-community-bin            | 20261230035147     | RD         | https://github.com/v2fly/domain-list-community                             | Community managed domain list for V2Ray
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  virtual/v2ray-geoip                                   | 0                  |            |                                                                            | Virtual for v2ray-geoip
-   dev-libs/v2ray-geoip                                | 202612050636       | RD         | https://github.com/v2fly/geoip                                             | GeoIP for V2Ray
+   dev-libs/v2ray-geoip                                | 202612300344       | RD         | https://github.com/v2fly/geoip                                             | GeoIP for V2Ray
    dev-libs/v2ray-geoip-bin                            | 202612300344       | RD         | https://github.com/v2fly/geoip                                             | GeoIP for V2Ray
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  www-apps/sillytavern                                  | 1.20.2             |            | https://docs.sillytavern.app/                                              | LLM frontend for power users: text generation, image generation and TTS
