@@ -1,6 +1,6 @@
 - Reponame: **`gentoo-zh`**
 
-(The last generation time: 2026-12-30 14:58:57 CST)
+(The last generation time: 2026-12-30 15:01:00 CST)
 
 ### Packages
 
@@ -178,7 +178,7 @@
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  app-i18n/rime-ice                                     | 9999               |            | https://github.com/iDvel/rime-ice                                          | Rime ICE - A long-term maintained simplified Chinese Rime schema
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
- app-i18n/typeless                                     | 2.5.0              |            | https://www.typeless.com/                                                  | AI voice dictation for desktop applications
+ app-i18n/typeless                                     | 2.10.0             |            | https://www.typeless.com/                                                  | AI voice dictation for desktop applications
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  app-i18n/zh-autoconvert                               | 0.3.16_p12         |            | https://packages.debian.org/stable/source/zh-autoconvert                   | Chinese HZ/GB/BIG5/UNI/UTF7/UTF8 encodings auto-converter
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
@@ -204,7 +204,7 @@
  app-misc/cherry-studio-bin                            | 1.9.13             |            | https://github.com/CherryHQ/cherry-studio                                  | Cherry Studio is a desktop client that supports for multiple LLM providers
                                                        | 2.2.12             |            |                                                                            |
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
- app-misc/claude-desktop                               | 20.10192.0         |            | https://claude.com/download                                                | Desktop application for Claude.ai
+ app-misc/claude-desktop                               | 20.10192.1         |            | https://claude.com/download                                                | Desktop application for Claude.ai
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  app-misc/codex-auth                                   | 0.4.1              |            | https://github.com/Loongphy/codex-auth                                     | Command-line tool for switching Codex accounts
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
@@ -433,7 +433,7 @@
  dev-util/deepseek-harness                             | 0.3.0_rc5          |            | https://github.com/deepseek-ai/deepseek-harness                            | DeepSeek Harness: an agent harness by DeepSeek AI (dsh CLI)
                                                        | 0.4.0_rc1          |            |                                                                            |
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
- dev-util/deepseek-harness-desktop-bin                 | 0.4.0_rc1          |            | https://www.deepseek.com/harness/                                          | Official desktop application of DeepSeek Harness (binary package)
+ dev-util/deepseek-harness-desktop-bin                 | 0.4.0_rc2          |            | https://www.deepseek.com/harness/                                          | Official desktop application of DeepSeek Harness (binary package)
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  dev-util/flutter-bin                                  | 3.50.4             |            | https://flutter.dev/                                                       | Build natively compiled apps for mobile, web, and desktop from a single codebase
    acct-group/flutter                                  | 0                  | BD, RD     |                                                                            | Group for flutter
@@ -466,7 +466,7 @@
  dev-util/obs-build                                    | 20261221           |            | https://github.com/openSUSE/obs-build                                      | OBS build script
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  dev-util/oh-my-pi-bin                                 | 18.22.2            |            | https://omp.sh                                                             | AI coding agent for the terminal
-                                                       | 19.8.16            |            |                                                                            |
+                                                       | 19.9.0             |            |                                                                            |
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  dev-util/openchamber-bin                              | 2.12.1             |            | https://github.com/openchamber/openchamber                                 | Desktop workspace for running and reviewing OpenCode AI coding agents
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
