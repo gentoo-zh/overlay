@@ -37,7 +37,6 @@ RDEPEND="
 	virtual/udev
 	x11-libs/cairo
 	x11-libs/gtk+:3
-	x11-libs/libdrm
 	x11-libs/libnotify
 	x11-libs/libX11
 	x11-libs/libXcomposite
@@ -69,7 +68,9 @@ QA_PREBUILT="
 	${typeless_dir}/libffmpeg.so
 	${typeless_dir}/libvk_swiftshader.so
 	${typeless_dir}/libvulkan.so.1
+	${typeless_dir}/resources/app.asar.unpacked/node_modules/better-sqlite3/bin/linux-x64-148/better-sqlite3.node
 	${typeless_dir}/resources/app.asar.unpacked/node_modules/better-sqlite3/build/Release/better_sqlite3.node
+	${typeless_dir}/resources/app.asar.unpacked/node_modules/better-sqlite3/build/Release/test_extension.node
 	${typeless_dir}/resources/app.asar.unpacked/node_modules/koffi/build/koffi/linux_x64/koffi.node
 	${typeless_dir}/resources/lib/context-helper/build/linux/x64/libContextHelper.so
 	${typeless_dir}/resources/lib/context-helper/build/linux/x64/libtypeless-runtime.so
