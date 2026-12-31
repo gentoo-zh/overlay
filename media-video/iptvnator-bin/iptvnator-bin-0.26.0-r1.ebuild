@@ -68,6 +68,9 @@ src_install() {
 	fperms +x /opt/IPTVnator/iptvnator.bin
 	fperms +x /opt/IPTVnator/chrome-sandbox
 	fperms +x /opt/IPTVnator/chrome_crashpad_handler
+	# only the amd64 package ships it
+	use amd64 && fperms +x \
+		/opt/IPTVnator/resources/app.asar.unpacked/electron-backend/native/iptvnator_mpv_helper
 
 	domenu "${S}"/usr/share/applications/iptvnator.desktop
 
