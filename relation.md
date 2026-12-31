@@ -1,6 +1,6 @@
 - Reponame: **`gentoo-zh`**
 
-(The last generation time: 2026-12-31 17:37:37 CST)
+(The last generation time: 2026-12-31 17:38:42 CST)
 
 ### Packages
 
@@ -623,7 +623,7 @@
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  media-fonts/lxgw-zhenkai                              | 0.828              |            | https://github.com/lxgw/LxgwZhenKai                                        | LXGW ZhenKai, a bold Kai font derived from LXGW WenKai (Slab GB edition)
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
- media-fonts/maple-mono                                | 7.9                |            | https://github.com/subframe7536/maple-font                                 | Maple Mono: an open-source monospace font with ligatures and CJK support
+ media-fonts/maple-mono                                | 8.0                |            | https://github.com/subframe7536/maple-font                                 | Maple Mono: an open-source monospace font with ligatures and CJK support
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  media-fonts/misans                                    | 4.003-r1           |            | https://hyperos.mi.com/font                                                | MiSans 是由小米主导,联合汉仪发布的可免费使用的字体
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
