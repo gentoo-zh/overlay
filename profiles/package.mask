@@ -2,6 +2,12 @@
 # Distributed under the terms of the GNU General Public License v2
 
 # Zakk <zakk@gentoozh.org> (2026-12-31)
+# Upstream is archived and will not fix a critical vulnerability in this
+# version: https://github.com/esengine/DeepSeek-Reasonix/security/advisories/GHSA-m46m-j2rc-6ff4
+# Removal on 2027-01-30.
+dev-util/reasonix-desktop-bin
+
+# Zakk <zakk@gentoozh.org> (2026-12-31)
 # Several stored XSS vulnerabilities, fixed in 3.9.2, which has no stable
 # release yet.
 # https://github.com/siyuan-note/siyuan/security/advisories
