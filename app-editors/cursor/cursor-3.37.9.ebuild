@@ -7,7 +7,7 @@ CHROMIUM_LANGS="de en-GB es es-419 fr hu it ja ko nl pt-BR pt-PT ru sv tr zh-CN 
 
 inherit chromium-2 desktop optfeature pax-utils shell-completion unpacker xdg
 
-MY_COMMIT="be9b735cfbfa6dbd3e7a13d4dc8ec8b7f98e3d6e"
+MY_COMMIT="7dd8d6c50e5b31703f6680c0f888041fe403ee92"
 
 DESCRIPTION="Cursor App - AI-first coding environment"
 HOMEPAGE="https://cursor.com/"
