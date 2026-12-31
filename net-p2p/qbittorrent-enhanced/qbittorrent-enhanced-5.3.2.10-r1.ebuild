@@ -23,6 +23,7 @@ REQUIRED_USE="dbus? ( gui )
 "
 
 RDEPEND="
+	!net-p2p/qbittorrent
 	>=dev-libs/boost-1.65.0-r1:=
 	dev-libs/openssl:=
 	net-libs/libtorrent-rasterbar:=
