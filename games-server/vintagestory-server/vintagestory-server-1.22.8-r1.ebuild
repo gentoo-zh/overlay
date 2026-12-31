@@ -1,8 +1,8 @@
-# Copyright 2024-2025 Gentoo Authors
+# Copyright 2024-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
-DOTNET_PKG_COMPAT=8.0
+DOTNET_PKG_COMPAT=10.0
 inherit dotnet-pkg-base systemd
 
 MY_PV="${PV/_rc/-rc.}"
@@ -23,6 +23,7 @@ RDEPEND="
 	acct-user/vintagestory
 	app-misc/dtach
 	net-misc/curl
+	sys-libs/glibc
 	virtual/dotnet-sdk:${DOTNET_PKG_COMPAT}
 "
 BDEPEND="
@@ -43,7 +44,7 @@ src_prepare() {
 	rm "${S}/server.sh" || die
 
 	envsubst < "${FILESDIR}/vintagestory-server.service" > "${S}/vintagestory-server-${PV}@.service" || die
-	envsubst < "${FILESDIR}/vintagestory-server.initd" > "${S}/vintagestory-server-${PV}.initd" || die
+	envsubst '${PV}' < "${FILESDIR}/vintagestory-server.initd" > "${S}/vintagestory-server-${PV}.initd" || die
 
 	default
 }

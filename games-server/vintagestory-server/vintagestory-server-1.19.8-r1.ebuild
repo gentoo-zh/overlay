@@ -42,7 +42,7 @@ src_prepare() {
 	rm "${S}/server.sh" || die
 
 	envsubst < "${FILESDIR}/vintagestory-server.service" > "${S}/vintagestory-server-${PV}@.service" || die
-	envsubst < "${FILESDIR}/vintagestory-server.initd" > "${S}/vintagestory-server-${PV}.initd" || die
+	envsubst '${PV}' < "${FILESDIR}/vintagestory-server.initd" > "${S}/vintagestory-server-${PV}.initd" || die
 
 	default
 }
