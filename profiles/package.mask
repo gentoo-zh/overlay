@@ -2,6 +2,12 @@
 # Distributed under the terms of the GNU General Public License v2
 
 # Zakk <zakk@gentoozh.org> (2026-12-31)
+# The last release is from June 2025. Upstream dropped this VS Code based
+# editor and now develops a different program under the same name.
+# Open an issue if you want the new one packaged. Removal on 2027-01-30.
+app-editors/void-editor
+
+# Zakk <zakk@gentoozh.org> (2026-12-31)
 # Upstream is archived and will not fix a critical vulnerability in this
 # version: https://github.com/esengine/DeepSeek-Reasonix/security/advisories/GHSA-m46m-j2rc-6ff4
 # Removal on 2027-01-30.
