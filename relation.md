@@ -1,6 +1,6 @@
 - Reponame: **`gentoo-zh`**
 
-(The last generation time: 2026-12-31 19:19:24 CST)
+(The last generation time: 2026-12-31 19:20:51 CST)
 
 ### Packages
 
@@ -1012,7 +1012,7 @@
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  sys-apps/pacman-mirrorlist                            | 20260610           |            | https://archlinux.org/mirrorlist/                                          | Repository list for Archlinux's binary package manager
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
- sys-apps/pnpm                                         | 11.25.0            |            | https://pnpm.io                                                            | Fast, disk space efficient package manager
+ sys-apps/pnpm                                         | 11.29.2            |            | https://pnpm.io                                                            | Fast, disk space efficient package manager
                                                        | 12.31.0            |            |                                                                            |
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  sys-apps/pnpm-bin                                     | 12.31.0            |            | https://pnpm.io                                                            | Fast, disk space efficient package manager
