@@ -26,6 +26,7 @@ QA_PREBUILT="
 "
 
 RDEPEND="
+	!dev-vcs/sourcegit
 	dev-libs/icu
 	dev-libs/openssl
 	dev-vcs/git
