@@ -25,12 +25,22 @@ QA_PREBUILT="
 	/opt/sourcegit/sourcegit
 "
 
-DEPEND="
+RDEPEND="
+	dev-libs/icu
+	dev-libs/openssl
 	dev-vcs/git
 	media-libs/fontconfig
+	x11-libs/libICE
+	x11-libs/libSM
+	x11-libs/libX11
+	x11-libs/libXcursor
+	x11-libs/libXext
+	x11-libs/libXfixes
+	x11-libs/libXi
+	x11-libs/libXrandr
+	x11-misc/xdg-utils
 "
 
-RDEPEND="${DEPEND}"
 src_install(){
 	insinto /opt/sourcegit
 	doins -r "${S}"/opt/sourcegit/*
