@@ -53,3 +53,9 @@ net-proxy/cgproxy
 # they cannot be installed together. Use dev-libs/date instead.
 # Removal on 2027-01-30.
 dev-cpp/date
+
+# Zakk <zakk@gentoozh.org> (2026-12-31)
+# Only deepin-wine used it, which was removed in March 2026. Use
+# dev-libs/udis86[abi_x86_32] instead, which installs the same files.
+# Removal on 2027-01-30.
+app-emulation/deepin-udis86
