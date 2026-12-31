@@ -10,6 +10,8 @@ directory="/var/lib/s-ui"
 pidfile="/run/${RC_SVCNAME}.pid"
 
 export SUI_DB_FOLDER="${SUI_DB_FOLDER:-/var/lib/s-ui}"
+# without a database it starts with the login admin/admin on all addresses
+required_files="${SUI_DB_FOLDER}/s-ui.db"
 
 depend() {
 	need net
