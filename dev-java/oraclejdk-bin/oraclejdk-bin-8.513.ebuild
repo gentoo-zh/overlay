@@ -9,7 +9,7 @@ MY_PV=${PV/./u}
 
 DESCRIPTION="Oracle's Java SE Development Kit"
 HOMEPAGE="https://www.oracle.com/java/technologies/java-se-glance.html"
-SRC_URI="https://cfdownload.adobe.com/pub/adobe/coldfusion/java/java8/java8u391/jdk/jdk-${MY_PV}-linux-x64.tar.gz -> ${P}.tar.gz"
+SRC_URI="https://cfdownload.adobe.com/pub/adobe/coldfusion/java/java8/java${MY_PV}/jdk/jdk-${MY_PV}-linux-x64.tar.gz -> ${P}.tar.gz"
 S="${WORKDIR}/jdk1.8.0_${PV/8./}"
 LICENSE="OTN"
 SLOT=$(ver_cut 1)
@@ -33,12 +33,14 @@ RDEPEND="
 		x11-libs/libXtst
 	)
 	javafx? (
+		app-accessibility/at-spi2-core:2
 		media-libs/freetype:2
 		dev-libs/glib:2
 		dev-libs/libxml2:2
 		dev-libs/libxslt
 		media-libs/freetype:2
 		x11-libs/cairo
+		x11-libs/gdk-pixbuf:2
 		x11-libs/gtk+:2
 		x11-libs/gtk+:3
 		x11-libs/libX11
