@@ -34,7 +34,7 @@ KEYWORDS="~amd64 ~arm64 ~riscv"
 # In upstream versions, `naive` is enabled by default, but in Gentoo's downstream versions, it is disabled by default.
 IUSE="
 	+quic grpc +dhcp +wireguard +utls +acme +clash-api v2ray-api
-	+gvisor tor +tailscale +ccm +ocm naive +cloudflared
+	+gvisor tor +tailscale +ccm +ocm naive
 "
 REQUIRED_USE="tailscale? ( gvisor )"
 
@@ -59,7 +59,6 @@ src_compile() {
 	use ccm && mytags+="with_ccm,"
 	use ocm && mytags+="with_ocm,"
 	use naive && mytags+="with_purego,with_naive_outbound,"
-	use cloudflared && mytags+="with_cloudflared,"
 
 	ego build -tags "${mytags%,}" \
 		-ldflags "-X 'github.com/sagernet/sing-box/constant.Version=${PV}'" \
