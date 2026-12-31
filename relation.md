@@ -1,6 +1,6 @@
 - Reponame: **`gentoo-zh`**
 
-(The last generation time: 2026-12-31 19:20:51 CST)
+(The last generation time: 2026-12-31 19:38:23 CST)
 
 ### Packages
 
@@ -997,7 +997,7 @@
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  sec-keys/openpgp-keys-gentoozh                        | 20260726           |            | https://distfiles.gentoozh.org/                                            | OpenPGP keys used to sign gentoo-zh binary packages
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
- sys-apps/aptly                                        | 1.6.3              |            | https://github.com/aptly-dev/aptly                                         | A swiss army knife for Debian repository management
+ sys-apps/aptly                                        | 1.6.3-r1           |            | https://github.com/aptly-dev/aptly                                         | A swiss army knife for Debian repository management
    acct-group/aptly                                    | 0                  | RD         |                                                                            | A swiss army knife for Debian repository management
    acct-user/aptly                                     | 0                  | RD         |                                                                            | A swiss army knife for Debian repository management
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
