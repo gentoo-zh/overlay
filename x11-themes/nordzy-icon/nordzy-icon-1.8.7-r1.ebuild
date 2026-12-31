@@ -16,6 +16,6 @@ SLOT="0"
 KEYWORDS="~amd64 ~arm64 ~x86"
 
 src_install() {
-	insinto /usr/share/icons/Nordzy
-	doins -r ./
+	insinto /usr/share/icons
+	doins -r Nordzy
 }
