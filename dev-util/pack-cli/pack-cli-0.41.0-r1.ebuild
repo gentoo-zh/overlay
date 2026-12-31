@@ -20,12 +20,14 @@ SLOT="0"
 KEYWORDS="~amd64 ~arm ~arm64 ~x86"
 
 RDEPEND="
+	!app-arch/pack
+	!dev-util/pack-cli-bin
+	!media-libs/allegro:0
 	|| (
 		app-containers/docker-cli
 		app-containers/podman
 	)
 "
-RDEPEND+=" !dev-util/pack-cli-bin"
 BDEPEND=">=dev-lang/go-1.27.5"
 
 src_compile() {
