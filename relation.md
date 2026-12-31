@@ -1,6 +1,6 @@
 - Reponame: **`gentoo-zh`**
 
-(The last generation time: 2026-12-31 20:30:40 CST)
+(The last generation time: 2026-12-31 21:06:22 CST)
 
 ### Packages
 
@@ -337,8 +337,8 @@
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  dev-java/google-java-format                           | 2.0.0              |            | https://github.com/google/google-java-format                               | Reformats Java source code to comply with Google Java Style
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
- dev-java/oraclejdk-bin                                | 8.391              |            | https://www.oracle.com/java/                                               | Oracle's Java SE Development Kit
-                                                       | 21.0.1-r1          |            |                                                                            |
+ dev-java/oraclejdk-bin                                | 8.513              |            | https://www.oracle.com/java/                                               | Oracle's Java SE Development Kit
+                                                       | 21.0.12.1          |            |                                                                            |
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  dev-lang/dart                                         | 3.14.4             |  D, BD, RD | https://dart.dev                                                           | The Dart SDK
                                                        | 3.14.5             |            |                                                                            |
