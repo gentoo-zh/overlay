@@ -1,6 +1,6 @@
 - Reponame: **`gentoo-zh`**
 
-(The last generation time: 2026-12-31 18:54:37 CST)
+(The last generation time: 2026-12-31 19:19:24 CST)
 
 ### Packages
 
@@ -822,8 +822,7 @@
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  net-misc/biliup-bin                                   | 1.5.1              |            | https://github.com/biliup/biliup                                           | Command line tool to record streams and upload videos to bilibili
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
- net-misc/bruno-bin                                    | 3.5.3-r1           |            | https://www.usebruno.com/                                                  | Opensource IDE For Exploring and Testing Api's
-                                                       | 4.4.0              |            |                                                                            |
+ net-misc/bruno-bin                                    | 4.4.0              |            | https://www.usebruno.com/                                                  | Opensource IDE For Exploring and Testing Api's
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  net-misc/cloudreve                                    | 4.20.0             |            | https://cloudreve.org                                                      | Self-hosted file management system with multi-cloud support
    acct-group/cloudreve                                | 0                  |  D, RD     |                                                                            | cloudreve program group
