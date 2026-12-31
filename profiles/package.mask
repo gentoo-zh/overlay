@@ -1,6 +1,12 @@
 # Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
+# Zakk <zakk@gentoozh.org> (2026-12-31)
+# Several stored XSS vulnerabilities, fixed in 3.9.2, which has no stable
+# release yet.
+# https://github.com/siyuan-note/siyuan/security/advisories
+<app-office/siyuan-bin-3.9.2
+
 # Zakk <zakk@gentoozh.org> (2026-08-12)
 # This legacy release is no longer updated. arm64 and loong users should use
 # app-office/wps-office365-edu, which supports offline use.
