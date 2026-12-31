@@ -7,7 +7,7 @@ inherit desktop pax-utils xdg
 
 DESCRIPTION="A complete, free Microsoft Office-compatible alternative office suite"
 HOMEPAGE="https://www.freeoffice.com/de/"
-BASE_URI="https://www.softmaker.net/down/softmaker-freeoffice-2024-${PV}"
+BASE_URI="https://www.softmaker.net/down/softmaker-freeoffice-2026-${PV}"
 SRC_URI="${BASE_URI}-amd64.tgz"
 
 S="${WORKDIR}"
@@ -15,7 +15,7 @@ S="${WORKDIR}"
 LICENSE="SoftMaker"
 SLOT="0"
 KEYWORDS="~amd64"
-LANGUAGES="ar bg da de el en-GB en-US es et fi fr hu id it ja kk ko lt lv nl pl pt pt-BR ro ru sl sv tr uk zh"
+LANGUAGES="ar bg da de el en-GB es et fi fr hu id it ja kk ko lt lv nl pl pt pt-BR ro ru sl sv tr uk zh"
 for lang in ${LANGUAGES}; do
 	IUSE+="l10n_${lang%:*} "
 done
@@ -34,6 +34,7 @@ RDEPEND="
 	media-libs/libglvnd
 	media-libs/mesa
 	net-misc/curl
+	virtual/zlib
 	x11-libs/libX11
 	x11-libs/libXext
 	x11-libs/libXmu
@@ -84,8 +85,6 @@ for lang in ${LANGUAGES}; do
 				suffix="dk";;
 			el)
 				suffix="gr";;
-			en-US)
-				suffix="us";;
 			en-GB)
 				suffix="uk";;
 			et)
@@ -121,8 +120,6 @@ for lang in ${LANGUAGES}; do
 				doc="dk";;
 			el)
 				doc="gr";;
-			en-US)
-				doc="us";;
 			en-GB)
 				doc="uk";;
 			et)
@@ -158,12 +155,10 @@ src_install(){
 	cd "${ED}/usr/lib64/${PN}"
 
 	unpack ${A}
-	xz -d "freeoffice2024.tar.lzma" || die
-	tar x -f "freeoffice2024.tar" \
-		&& rm "freeoffice2024.tar" || die
+	xz -d "freeoffice2026.tar.lzma" || die
+	tar x --no-same-owner -f "freeoffice2026.tar" \
+		&& rm "freeoffice2026.tar" || die
 	rm "installfreeoffice"
-	# 1238 bundles libdecor and its plugins, which no program in the package loads
-	rm libdecor-{cairo,gtk,main}.so || die
 
 	chrpath --delete "textmaker"
 	chrpath --delete "planmaker"
@@ -185,7 +180,7 @@ src_install(){
 	done
 
 	insinto /usr/share/mime/packages
-	doins mime/softmaker-freeoffice24.xml
+	doins mime/softmaker-freeoffice26.xml
 
 	pax-mark -m "${ED}"/usr/lib64/${PN}/planmaker
 	pax-mark -m "${ED}"/usr/lib64/${PN}/presentations
