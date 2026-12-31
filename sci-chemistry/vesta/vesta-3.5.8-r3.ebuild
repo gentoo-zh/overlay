@@ -44,8 +44,8 @@ src_install() {
 
 	insinto /opt/VESTA
 	doins -r *
-	fperms +x /opt/VESTA/VESTA
-	fperms +x /opt/VESTA/VESTA-gui
+	fperms +x /opt/VESTA/{VESTA,VESTA-core,VESTA-gui,madel,RIETAN.sh,STRUCTURE_TIDY.sh}
+	fperms +x /opt/VESTA/STRUCTURE_TIDY/structure_tidy
 
 	domenu "${FILESDIR}/VESTA.desktop"
 
