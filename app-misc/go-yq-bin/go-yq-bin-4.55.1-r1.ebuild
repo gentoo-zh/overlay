@@ -18,7 +18,10 @@ LICENSE="MIT"
 SLOT="0"
 KEYWORDS="-* ~amd64 ~arm64"
 
-RDEPEND="!app-misc/yq"
+RDEPEND="
+	!app-misc/yq
+	!app-misc/yq-go[yq-symlink]
+"
 
 QA_PREBUILT="*"
 
