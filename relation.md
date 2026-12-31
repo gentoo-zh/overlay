@@ -1,6 +1,6 @@
 - Reponame: **`gentoo-zh`**
 
-(The last generation time: 2026-12-31 20:23:31 CST)
+(The last generation time: 2026-12-31 20:30:40 CST)
 
 ### Packages
 
@@ -723,7 +723,7 @@
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  media-video/implay                                    | 1.5.1-r1           |            | https://tsl0922.github.io/ImPlay/                                          | A Cross-Platform Desktop Media Player
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
- media-video/iptvnator-bin                             | 0.26.0             |            | https://4gray.github.io/iptvnator/                                         | Cross-platform IPTV player application with multiple features
+ media-video/iptvnator-bin                             | 0.26.0-r1          |            | https://4gray.github.io/iptvnator/                                         | Cross-platform IPTV player application with multiple features
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  media-video/mpv-handler                               | 0.4.3              |            | https://github.com/akiirui/mpv-handler                                     | Play website videos and songs with mpv & yt-dlp
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
@@ -976,7 +976,7 @@
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  sci-biology/skani                                     | 0.4.0              |            | https://github.com/bluenote-1577/skani                                     | Fast, robust ANI and aligned fraction for metagenomic genomes and contigs
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
- sci-chemistry/vesta                                   | 3.5.8-r2           |            | https://jp-minerals.org/vesta/                                             | Visualization for Electronic and STructural Analysis
+ sci-chemistry/vesta                                   | 3.5.8-r3           |            | https://jp-minerals.org/vesta/                                             | Visualization for Electronic and STructural Analysis
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  sci-electronics/circuitjs1-bin                        | 5.0.5              |            | https://www.falstad.com/circuit/                                           | Electronic Circuit Simulator in the Browser
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
