@@ -20,12 +20,14 @@ KEYWORDS="~amd64 ~arm64"
 QA_PRESTRIPPED="usr/bin/pack"
 
 RDEPEND="
+	!app-arch/pack
+	!dev-util/pack-cli
+	!media-libs/allegro:0
 	|| (
 		app-containers/docker-cli
 		app-containers/podman
 	)
 "
-RDEPEND+=" !dev-util/pack-cli"
 
 src_install() {
 	dobin pack
