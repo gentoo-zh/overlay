@@ -1,6 +1,6 @@
 - Reponame: **`gentoo-zh`**
 
-(The last generation time: 2026-12-31 18:45:40 CST)
+(The last generation time: 2026-12-31 18:54:37 CST)
 
 ### Packages
 
@@ -259,8 +259,8 @@
  app-office/bytedance-feishu                           | 7.72.23-r1         |            | https://www.feishu.cn/download                                             | 飞书（Feishu） 飞书整合即时消息、日历、音视频会议、云文档、工作台等功能于一体，成就团队和个人，更高效、更愉悦。
                                                        | 8.4.23             |            |                                                                            |
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
- app-office/freeoffice                                 | 1238               |            | https://www.freeoffice.com/de/                                             | A complete, free Microsoft Office-compatible alternative office suite
-                                                       | 1509               |            |                                                                            |
+ app-office/freeoffice                                 | 1238-r1            |            | https://www.freeoffice.com/de/                                             | A complete, free Microsoft Office-compatible alternative office suite
+                                                       | 1509-r1            |            |                                                                            |
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  app-office/notesnook-bin                              | 3.4.15             |            | https://notesnook.com/                                                     | End-to-end encrypted note taking alternative to Evernote
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
