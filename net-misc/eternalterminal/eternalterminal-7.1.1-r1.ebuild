@@ -23,6 +23,9 @@ REQUIRED_USE="elibc_musl? ( unwind )"
 RESTRICT="!test? ( test )"
 
 RDEPEND="
+	!app-office/wps-office
+	!app-office/wps-office365
+	!app-office/wps-office365-edu
 	dev-cpp/abseil-cpp:=
 	dev-cpp/cpp-httplib:0=[ssl,-mbedtls]
 	icu? ( dev-libs/icu:= )
