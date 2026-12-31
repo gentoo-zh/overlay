@@ -9,14 +9,8 @@ DESCRIPTION="Maple Mono: an open-source monospace font with ligatures and CJK su
 HOMEPAGE="https://github.com/subframe7536/maple-font"
 SRC_URI="
 	cjk? (
-		nerdfont? (
-			https://github.com/subframe7536/maple-font/releases/download/v${PV}/MapleMono-NF-CN.zip
-				-> ${P}-nf-cn.zip
-		)
-		!nerdfont? (
-			https://github.com/subframe7536/maple-font/releases/download/v${PV}/MapleMono-CN.zip
-				-> ${P}-cn.zip
-		)
+		https://github.com/subframe7536/maple-font/releases/download/v${PV}/MapleMono-NF-CN.zip
+			-> ${P}-nf-cn.zip
 	)
 	!cjk? (
 		nerdfont? (
@@ -35,6 +29,8 @@ LICENSE="OFL-1.1"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64 ~loong ~riscv ~x86"
 IUSE="+cjk +nerdfont"
+# upstream publishes the CJK fonts only with Nerd Font glyphs
+REQUIRED_USE="cjk? ( nerdfont )"
 
 FONT_SUFFIX="ttf"
 
