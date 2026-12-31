@@ -59,3 +59,9 @@ dev-cpp/date
 # dev-libs/udis86[abi_x86_32] instead, which installs the same files.
 # Removal on 2027-01-30.
 app-emulation/deepin-udis86
+
+# Zakk <zakk@gentoozh.org> (2027-01-01)
+# Duplicate of dev-util/tea in ::gentoo. Both install /usr/bin/tea, so they
+# cannot be installed together. Use dev-util/tea instead.
+# Removal on 2027-01-31.
+dev-util/gitea-cli
