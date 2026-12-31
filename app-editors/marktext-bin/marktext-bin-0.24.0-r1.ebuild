@@ -60,6 +60,7 @@ QA_PREBUILT="
 	opt/MarkText/libvulkan.so.1
 	opt/MarkText/marktext
 	opt/MarkText/resources/app.asar.unpacked/node_modules/*
+	opt/MarkText/resources/app.asar.unpacked/node_modules/@vscode/ripgrep-linux-*/bin/rg
 "
 
 src_prepare(){
