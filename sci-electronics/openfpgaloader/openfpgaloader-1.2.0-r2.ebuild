@@ -14,16 +14,16 @@ S="${WORKDIR}/${MY_PN}-${PV}"
 LICENSE="Apache-2.0"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64"
-IUSE="+cmsisdap +gpio remote static"
+IUSE="+cmsisdap +gpio remote"
 
 DEPEND="
-	dev-libs/libgpiod
-	dev-libs/libusb
+	dev-libs/libgpiod:=
+	dev-libs/libusb:1
 	sys-libs/libcap
-	dev-embedded/libftdi
+	dev-embedded/libftdi:1
 	cmsisdap? ( dev-libs/hidapi )
 	virtual/libudev:=
-	virtual/zlib
+	virtual/zlib:=
 "
 RDEPEND="${DEPEND}"
 BDEPEND="virtual/pkgconfig"
@@ -40,7 +40,6 @@ src_configure() {
 		-DENABLE_CMSISDAP=$(usex cmsisdap)
 		-DENABLE_LIBGPIOD=$(usex gpio)
 		-DENABLE_REMOTEBITBANG=$(usex remote)
-		-DBUILD_STATIC=$(usex static)
 	)
 	cmake_src_configure
 }
