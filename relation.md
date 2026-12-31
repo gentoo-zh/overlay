@@ -1,6 +1,6 @@
 - Reponame: **`gentoo-zh`**
 
-(The last generation time: 2026-12-31 19:38:23 CST)
+(The last generation time: 2026-12-31 20:23:31 CST)
 
 ### Packages
 
@@ -74,7 +74,7 @@
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  app-editors/kiro                                      | 1.3.11-r1          |            | https://kiro.dev/                                                          | Amazon's agent-first AI IDE with spec-driven development
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
- app-editors/marktext-bin                              | 0.24.0             |            | https://github.com/marktext/marktext                                       | A simple and elegant markdown editor, available for Linux, macOS and Windows
+ app-editors/marktext-bin                              | 0.24.0-r1          |            | https://github.com/marktext/marktext                                       | A simple and elegant markdown editor, available for Linux, macOS and Windows
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  app-editors/neomacs                                   | 0.0.23-r2          |            | https://github.com/eval-exec/neomacs                                       | GPU-powered Emacs fork rewriting Emacs internals in Rust
                                                        | 9999               |            |                                                                            |
