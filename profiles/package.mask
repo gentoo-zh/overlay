@@ -23,3 +23,9 @@ virtual/dist-kernel
 # Upstream replaced Windsurf with Devin and the old deb URLs are gone.
 # Removal on 2027-01-04.
 app-editors/windsurf
+
+# Zakk <zakk@gentoozh.org> (2026-12-31)
+# Any local user can run commands as root while cgproxy.service is active,
+# because cgproxyd accepts requests from everyone on its socket.
+# The last release is from 2022. Removal on 2027-01-30.
+net-proxy/cgproxy
