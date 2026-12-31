@@ -1,6 +1,6 @@
 - Reponame: **`gentoo-zh`**
 
-(The last generation time: 2026-12-31 22:55:04 CST)
+(The last generation time: 2026-12-31 23:08:19 CST)
 
 ### Packages
 
@@ -434,7 +434,7 @@
  dev-util/codex-bin                                    | 0.180.0            |            | https://github.com/openai/codex                                            | Codex CLI - OpenAI's AI-powered coding agent
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  dev-util/deepseek-harness                             | 0.3.0_rc5          |            | https://github.com/deepseek-ai/deepseek-harness                            | DeepSeek Harness: an agent harness by DeepSeek AI (dsh CLI)
-                                                       | 0.4.0_rc2          |            |                                                                            |
+                                                       | 0.4.0_rc2-r1       |            |                                                                            |
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  dev-util/deepseek-harness-desktop-bin                 | 0.4.0_rc2          |            | https://www.deepseek.com/harness/                                          | Official desktop application of DeepSeek Harness (binary package)
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
@@ -483,9 +483,9 @@
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  dev-util/osc                                          | 1.28.0             |            | https://github.com/openSUSE/osc                                            | The Command Line Interface to work with an Open Build Service
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
- dev-util/pack-cli                                     | 0.41.0             |            | https://buildpacks.io                                                      | CLI for building apps using Cloud Native Buildpacks
+ dev-util/pack-cli                                     | 0.41.0-r1          |            | https://buildpacks.io                                                      | CLI for building apps using Cloud Native Buildpacks
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
- dev-util/pack-cli-bin                                 | 0.41.0             |            | https://buildpacks.io                                                      | CLI for building apps using Cloud Native Buildpacks
+ dev-util/pack-cli-bin                                 | 0.41.0-r1          |            | https://buildpacks.io                                                      | CLI for building apps using Cloud Native Buildpacks
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  dev-util/pi-coding-agent-bin                          | 0.99.2             |            | https://github.com/earendil-works/pi                                       | A terminal-based coding agent with multi-model support
                                                        | 1.12.0             |            |                                                                            |
@@ -829,7 +829,7 @@
    acct-group/cloudreve                                | 0                  |  D, RD     |                                                                            | cloudreve program group
    acct-user/cloudreve                                 | 0                  |  D, BD, RD |                                                                            | cloudreve program user
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
- net-misc/eternalterminal                              | 7.1.1              |            | https://eternalterminal.dev/                                               | Re-connectable secure remote shell
+ net-misc/eternalterminal                              | 7.1.1-r1           |            | https://eternalterminal.dev/                                               | Re-connectable secure remote shell
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  net-misc/eve-ng-integration                           | 0.6.0              |            | https://github.com/SmartFinn/eve-ng-integration                            | Integrates EVE-NG (aka UNetLab) with Linux desktop
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
@@ -891,7 +891,7 @@
    acct-user/n2n                                       | 0                  |  D, RD     |                                                                            | A Layer Two Peer-to-Peer VPN
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  net-p2p/qbittorrent-enhanced                          | 4.6.7.10-r1        |            | https://github.com/c0re100/qBittorrent-Enhanced-Edition                    | qBittorrent Enhanced, based on qBittorrent
-                                                       | 5.3.2.10           |            |                                                                            |
+                                                       | 5.3.2.10-r1        |            |                                                                            |
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  net-print/epson-inkjet-printer_201207w                | 1.0.0-r3           |            | https://openprinting.github.io/foomatic/driver/epson-201207w               | Epson printer driver (L110, L210, L300, L350, L355, L550, L555)
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
