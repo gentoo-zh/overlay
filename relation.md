@@ -1,6 +1,6 @@
 - Reponame: **`gentoo-zh`**
 
-(The last generation time: 2026-12-31 17:55:45 CST)
+(The last generation time: 2026-12-31 18:43:44 CST)
 
 ### Packages
 
@@ -1163,7 +1163,7 @@
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  x11-themes/nordzy-cursors                             | 2.4.0              |            | https://github.com/guillaumeboehm/Nordzy-cursors                           | Cursor theme using the Nord color palette and based on Vimix and cz-Viator
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
- x11-themes/nordzy-icon                                | 1.8.7              |            | https://github.com/MolassesLover/Nordzy-icon                               | A free and open source icon theme for Linux desktops
+ x11-themes/nordzy-icon                                | 1.8.7-r1           |            | https://github.com/MolassesLover/Nordzy-icon                               | A free and open source icon theme for Linux desktops
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  x11-themes/ori-fcitx5                                 | 9999               |            | https://github.com/Reverier-Xu/Ori-fcitx5                                  | Ori theme for Fcitx5
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
