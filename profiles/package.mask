@@ -41,3 +41,9 @@ net-proxy/cgproxy
 # CVE-2023-2316 and CVE-2023-2317. This is the last free version, so it
 # stays in the tree. Unmask it only to open files you trust.
 =app-editors/typora-0.11.18
+
+# Zakk <zakk@gentoozh.org> (2026-12-31)
+# Duplicate of dev-libs/date in ::gentoo. Both install the same headers, so
+# they cannot be installed together. Use dev-libs/date instead.
+# Removal on 2027-01-30.
+dev-cpp/date
