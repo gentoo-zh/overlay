@@ -6,7 +6,9 @@ Documentation=https://www.aptly.info/doc/api/
 
 [Service]
 Type=simple
-ExecStart=/usr/bin/aptly api serve -no-lock -listen=127.0.0.1:8081
+User=aptly
+Group=aptly
+ExecStart=/usr/bin/aptly api serve -config=/etc/aptly/aptly.conf -no-lock -listen=127.0.0.1:8081
 
 [Install]
 WantedBy=multi-user.target
