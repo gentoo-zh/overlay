@@ -31,7 +31,7 @@ src_install() {
 	dobin trojan-go-fork
 	dosym -r /usr/bin/trojan-go-fork /usr/bin/trojan-go
 
-	insinto /etc/trojan-go
+	insinto /etc/trojan-go-fork
 	doins example/*.json
 
 	systemd_dounit example/*.service
