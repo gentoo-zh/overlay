@@ -1,6 +1,6 @@
 - Reponame: **`gentoo-zh`**
 
-(The last generation time: 2026-12-31 18:44:35 CST)
+(The last generation time: 2026-12-31 18:45:40 CST)
 
 ### Packages
 
@@ -557,10 +557,10 @@
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  games-misc/oh-my-git-bin                              | 0.6.5              |            | https://ohmygit.org/                                                       | An interactive Git learning game!
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
- games-server/vintagestory-server                      | 1.19.8             |            | https://www.vintagestory.at/                                               | Dedicated game server for Vintage Story
-                                                       | 1.20.12            |            |                                                                            |
-                                                       | 1.21.0             |            |                                                                            |
-                                                       | 1.22.8             |            |                                                                            |
+ games-server/vintagestory-server                      | 1.19.8-r1          |            | https://www.vintagestory.at/                                               | Dedicated game server for Vintage Story
+                                                       | 1.20.12-r1         |            |                                                                            |
+                                                       | 1.21.0-r1          |            |                                                                            |
+                                                       | 1.22.8-r1          |            |                                                                            |
    acct-group/vintagestory                             | 0                  | RD         |                                                                            | User group for Vintage Story Server
    acct-user/vintagestory                              | 0                  | RD         |                                                                            | User for Vintage Story Server
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
