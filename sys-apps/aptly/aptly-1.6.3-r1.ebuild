@@ -53,3 +53,12 @@ src_install() {
 	insinto /etc/aptly
 	doins "${FILESDIR}"/aptly.conf
 }
+
+pkg_postinst() {
+	if [[ -d ${EROOT}/.aptly ]]; then
+		elog "The systemd services now run as the user aptly. Stop them, then move"
+		elog "/.aptly/* to /var/lib/aptly and change the owner to aptly. Settings from"
+		elog "/.aptly.conf belong in /etc/aptly/aptly.conf, and signing keys in the"
+		elog "keyring of the user aptly."
+	fi
+}
