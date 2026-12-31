@@ -1056,6 +1056,8 @@ use_latest_release = true
 prefix = "bun-v"
 autobump = true
 
+# autobump off: CI cannot resolve its circular build dependency
+# keep the version that dev-util/flutter-bin depends on
 ["dev-lang/dart"]
 source = "apt"
 pkg = "dart"
@@ -1478,12 +1480,20 @@ github_account = "Zakkaus"
 # shipped inside the prelink tarball, upstream dead
 #["dev-util/execstack"]
 
+# autobump off: every release needs its matching dev-lang/dart version
+# keep the previous version
+["dev-util/flutter-bin"]
+source = "jq"
+url = "https://storage.googleapis.com/flutter_infra_release/releases/releases_linux.json"
+filter = '.current_release.stable as $h | [.releases[] | select(.hash == $h) | .version][0]'
+github_account = "Puqns67"
+
 ["dev-util/fvm"]
 source = "github"
 github = "leoafarias/fvm"
 use_latest_release = true
 deps = "dart"
-autobump = true
+autobump = 2
 
 ["dev-util/gemini-cli"]
 source = "regex"
