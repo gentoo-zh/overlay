@@ -54,6 +54,7 @@ QA_PREBUILT="
 "
 
 RDEPEND="
+	!app-shells/dsh
 	virtual/zlib:0/1
 	|| (
 		>=net-libs/nodejs-26.13.1
