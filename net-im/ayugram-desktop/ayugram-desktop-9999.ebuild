@@ -1,4 +1,4 @@
-# Copyright 2020-2026 Gentoo Authors
+# Copyright 2020-2027 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
@@ -181,6 +181,7 @@ CRATES="
 	serde@1.0.229
 	serde_core@1.0.229
 	serde_derive@1.0.229
+	serde_json@1.0.151
 	serde_json@1.0.157
 	serde_spanned@1.1.1
 	serde_spanned@1.1.3
@@ -300,12 +301,13 @@ else
 	KEYWORDS="~amd64"
 fi
 
+# Pinned by the Cargo.lock of the widget helper
+REGRESS_COMMIT="7c02c03a8a8c2fbddb74c167f15c3875247ebb69"
 GIT_SOURCES=(
-	"patches=desktop-app/patches/76c76d462a1942d6fc82d7c41ead032b2719890e"
-	# Match gentoo-zh's Telegram 7.5.3 for the WebRTC and libsrtp security fixes.
+	# Pinned by Telegram/build/prepare/prepare.py
 	# tg_owt is built here and linked statically: a newer media-libs/tg_owt
 	# would break the other packages bound to it with :=
-	"tg_owt=desktop-app/tg_owt/b0f60203a4348eb4062346a18276170a499f9234"
+	"tg_owt=desktop-app/tg_owt/6ead2b16525ec47a88c5fabce5169c5267577df7"
 	"tinylid=dkaraush/tinylid/dc720ee2289ff0cbf5959a888294be1b928ac072"
 	"tlottie=dkaraush/tlottie/92df98dc209bc39b1e567ec74a8c86a0af5239de"
 	"tmarkdown=desktop-app/tmarkdown/dd7cf4866be733acc1e22becc257143f4720c198"
@@ -315,15 +317,18 @@ GIT_SOURCES=(
 	# Submodules of tg_owt, apart from abseil-cpp
 	"tg_owt/src/third_party/libsrtp=cisco/libsrtp/64e5ecf17f546428a3ecd23851489a959a8ba0dd"
 	"tg_owt/src/third_party/sframe/src=cisco/sframe/6a37f061f4eda0c6594c91ecf99b5ff498c8c124"
+
+	# GIT_CRATES would collide with nova-safe's local regress in the widget helper's lock.
+	"cargo_home/gentoo/regress-0.12.0=UnigramDev/regress/${REGRESS_COMMIT}"
 )
 # Submodule of tg_owt
 LIBYUV_COMMIT="1e2e3a35993609da1d89ac170b907719d555f4b3"
 # Pinned by prepare.py, the whole archive is 286 MiB of speech models
-TINYASR_COMMIT="e034289132667fa8e87dd8d474a4dc59d447b2dc"
+TINYASR_COMMIT="bd8e59900de75a18ce1dc0041d6afb703a53c117"
 TINYASR_FILES=(
 	Cargo.toml
 	include/tinyasr.h
-	src/{compat,fbank,ffi,file,kernels,lib,model,no_std_runtime,onnx,par,pool,session,text,vad}.rs
+	src/{compat,fbank,ffi,file,kernels,lib,model,no_std_runtime,onnx,par,pool,session,text,tinypar,vad,zapformer}.rs
 )
 SRC_URI+="
 	https://gitlab.com/chromiumsrc/libyuv/-/archive/${LIBYUV_COMMIT}/libyuv-${LIBYUV_COMMIT}.tar.bz2
@@ -353,7 +358,6 @@ IUSE="dbus enchant +fonts screencast wayland webkit +X"
 CDEPEND="
 	app-arch/lz4:=
 	>=dev-cpp/abseil-cpp-20260107:=
-	dev-cpp/ada:=
 	dev-cpp/cld3:=
 	dev-cpp/toomanycooks
 	dev-libs/glib:2
@@ -433,7 +437,7 @@ BDEPEND="
 PATCHES=(
 	"${FILESDIR}"/tdesktop-5.7.2-cstring.patch
 	"${FILESDIR}"/tdesktop-5.8.3-cstdint.patch
-	"${FILESDIR}"/tdesktop-5.14.3-system-cppgir.patch
+	"${FILESDIR}"/${PN}-7.6.0-system-cppgir.patch
 )
 
 pkg_pretend() {
@@ -466,6 +470,15 @@ src_unpack() {
 	done
 	mv -T "libyuv-${LIBYUV_COMMIT}" tg_owt/src/third_party/libyuv || die
 
+	echo '{"files":{}}' > "${ECARGO_VENDOR}/regress-0.12.0/.cargo-checksum.json" || die
+	cat >> "${ECARGO_HOME}/config.toml" <<-EOF || die
+
+		[source.regress]
+		git = "https://github.com/UnigramDev/regress"
+		rev = "${REGRESS_COMMIT}"
+		replace-with = "gentoo"
+	EOF
+
 	mkdir -p tinyasr/{include,src} || die
 	for x in "${TINYASR_FILES[@]}"; do
 		cp "${DISTDIR}/tinyasr-${TINYASR_COMMIT:0:10}-${x//\//-}" "tinyasr/${x}" || die
@@ -473,7 +486,7 @@ src_unpack() {
 }
 
 src_prepare() {
-	local patches="${WORKDIR}/patches"
+	local patches="${S}/Telegram/ThirdParty/patches"
 
 	pushd "${WORKDIR}/wallet-engine" >/dev/null || die
 	eapply "${patches}/wallet-engine.patch"
