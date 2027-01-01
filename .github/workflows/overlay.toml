@@ -673,6 +673,14 @@ use_latest_tag = true
 prefix = "v"
 github_account = ["ArchFeh"]
 
+["app-misc/grok-bot"]
+source = "regex"
+url = "https://api2.cursor.sh/updates/api/download/stable/linux-x64/sand"
+regex = '"version":"([\d.]+)"'
+github_account = "zakkaus"
+autobump = true
+autobump_my_commit_regex = '"commitSha":"([0-9a-f]{40})"'
+
 ["app-misc/hollywood"]
 source = "github"
 github = "dustinkirkland/hollywood"
