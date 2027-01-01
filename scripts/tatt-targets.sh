@@ -59,7 +59,7 @@ while IFS=$'\t' read -r ebuild previous; do
     package=${ebuild%/*}
     filename=${ebuild##*/}
     atom="=${package%%/*}/${filename%.ebuild}"
-    keywords=$(sed -n "s/^KEYWORDS=[\"']\(.*\)[\"'].*/\1/p" "$ebuild")
+    keywords=$(sed -n "s/^[[:space:]]*KEYWORDS=[\"']\(.*\)[\"'].*/\1/p" "$ebuild")
     if [[ "$ebuild" =~ $live ]]; then
         keyword='**'
     elif [[ " $keywords " == *" ~amd64 "* || " $keywords " == *" amd64 "* ]]; then

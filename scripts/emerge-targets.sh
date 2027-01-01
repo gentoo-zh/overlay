@@ -72,7 +72,7 @@ atoms=$(
         fi
         for ebuild in "${ebuilds[@]}"; do
             [ -f "$ebuild" ] || continue
-            keywords=$(sed -n 's/^KEYWORDS="\(.*\)"/\1/p' "$ebuild")
+            keywords=$(sed -n 's/^[[:space:]]*KEYWORDS="\(.*\)"/\1/p' "$ebuild")
             for keyword in $keywords; do
                 if [[ "$keyword" == arm64 || "$keyword" == "~arm64" ]]; then
                     arm64_packages+=("$atom")
