@@ -18,7 +18,7 @@ else
 		[dpi]='https://github.com/neomacs-deps/winit;a0985aeda26d95824a25a4d41e75affd88cf253d;winit-%commit%/dpi'
 		[freetype-sys]='https://github.com/neomacs-deps/freetype-sys;a4eb0a7cf08d9b503bda7d7261c97f8973d34bf1;freetype-sys-%commit%'
 		[sctk-adwaita]='https://github.com/neomacs-deps/sctk-adwaita;2cf76b09b5c2044305baa493d9929fe8d5a8856c;sctk-adwaita-%commit%'
-		[wgpu-hal]='https://github.com/neomacs-deps/wgpu;c77c2cc6480cb8f2b7f83174ad7404a3e5ba6073;wgpu-%commit%/wgpu-hal'
+		[wgpu-hal]='https://github.com/neomacs-deps/wgpu;7504699f1882d7c359711d4af33e5bce9d0eda7e;wgpu-%commit%/wgpu-hal'
 		[winit-android]='https://github.com/neomacs-deps/winit;a0985aeda26d95824a25a4d41e75affd88cf253d;winit-%commit%/winit-android'
 		[winit-appkit]='https://github.com/neomacs-deps/winit;a0985aeda26d95824a25a4d41e75affd88cf253d;winit-%commit%/winit-appkit'
 		[winit-common]='https://github.com/neomacs-deps/winit;a0985aeda26d95824a25a4d41e75affd88cf253d;winit-%commit%/winit-common'
