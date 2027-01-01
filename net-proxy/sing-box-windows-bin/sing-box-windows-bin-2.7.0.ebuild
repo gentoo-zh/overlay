@@ -1,4 +1,4 @@
-# Copyright 1999-2026 Gentoo Authors
+# Copyright 1999-2027 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
@@ -26,6 +26,7 @@ RDEPEND="
 	dev-libs/glib:2
 	dev-libs/libayatana-appindicator
 	dev-libs/wayland
+	media-libs/gstreamer:1.0
 	net-libs/libsoup:3.0
 	net-libs/webkit-gtk:4.1
 	sys-apps/dbus
@@ -36,11 +37,13 @@ RDEPEND="
 
 QA_PREBUILT="
 	usr/bin/${MY_PN}
+	usr/bin/singbox-tun-helper
+	usr/lib/${MY_PN}/gstreamer-1.0/libgsttauriasset.so
 	usr/lib/${MY_PN}/kernel/linux/amd64/sing-box
 "
 
 src_install() {
-	dobin "usr/bin/${MY_PN}"
+	dobin "usr/bin/${MY_PN}" usr/bin/singbox-tun-helper
 
 	insinto "/usr/lib/${MY_PN}"
 	doins -r "usr/lib/${MY_PN}/."
