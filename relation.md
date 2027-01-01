@@ -1,6 +1,6 @@
 - Reponame: **`gentoo-zh`**
 
-(The last generation time: 2027-01-01 19:59:50 CST)
+(The last generation time: 2027-01-01 20:22:02 CST)
 
 ### Packages
 
@@ -940,8 +940,8 @@
  net-proxy/shadowsocks-rust                            | 1.25.0             |            | https://github.com/shadowsocks/shadowsocks-rust                            | shadowsocks is a fast tunnel proxy that helps you bypass firewalls
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  net-proxy/sing-box                                    | 1.13.21            |            | https://sing-box.sagernet.org/                                             | The universal proxy platform
-                                                       | 1.14.12            |            |                                                                            |
-                                                       | 1.15.0_beta4       |            |                                                                            |
+                                                       | 1.14.13            |            |                                                                            |
+                                                       | 1.15.0_beta8       |            |                                                                            |
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  net-proxy/sing-box-windows-bin                        | 2.5.0              |            | https://github.com/xinggaoya/sing-box-windows                              | Modern sing-box desktop client
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
@@ -993,7 +993,7 @@
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  sci-mathematics/rstudio-desktop-bin                   | 2026.11.0_p203     |            | https://posit.co/products/open-source/rstudio/                             | RStudio IDE for R (open-source desktop edition, prebuilt)
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
- sci-ml/llama-cpp                                      | 1.2.0              |            | https://github.com/ggml-org/llama.cpp                                      | LLM inference in C/C++
+ sci-ml/llama-cpp                                      | 1.3.0              |            | https://github.com/ggml-org/llama.cpp                                      | LLM inference in C/C++
                                                        | 9999               |            |                                                                            |
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  sec-keys/openpgp-keys-gentoozh                        | 20260726           |            | https://distfiles.gentoozh.org/                                            | OpenPGP keys used to sign gentoo-zh binary packages
