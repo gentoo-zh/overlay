@@ -1,6 +1,6 @@
 - Reponame: **`gentoo-zh`**
 
-(The last generation time: 2027-01-01 20:52:21 CST)
+(The last generation time: 2027-01-01 21:09:24 CST)
 
 ### Packages
 
@@ -769,6 +769,7 @@
  net-im/64gram-bin                                     | 1.2.16             |            | https://github.com/TDesktop-x64/tdesktop                                   | Unofficial Telegram Desktop client with extra features (binary package)
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  net-im/ayugram-desktop                                | 7.2.9              |            | https://github.com/AyuGram/AyuGramDesktop                                  | Desktop Telegram client with good customization and Ghost mode
+                                                       | 7.6.0              |            |                                                                            |
                                                        | 9999               |            |                                                                            |
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  net-im/dingtalk                                       | 8.3.1.261008001-r3 |            | https://www.dingtalk.com                                                   | Communication platform that supports video and audio conferencing
