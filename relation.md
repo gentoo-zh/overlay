@@ -1,6 +1,6 @@
 - Reponame: **`gentoo-zh`**
 
-(The last generation time: 2027-01-01 21:09:24 CST)
+(The last generation time: 2027-01-01 21:16:15 CST)
 
 ### Packages
 
@@ -944,7 +944,7 @@
                                                        | 1.14.13            |            |                                                                            |
                                                        | 1.15.0_beta8       |            |                                                                            |
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
- net-proxy/sing-box-windows-bin                        | 2.5.0              |            | https://github.com/xinggaoya/sing-box-windows                              | Modern sing-box desktop client
+ net-proxy/sing-box-windows-bin                        | 2.7.0              |            | https://github.com/xinggaoya/sing-box-windows                              | Modern sing-box desktop client
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  net-proxy/smartproxy                                  | 0.9.5              |            | https://github.com/microcai/smartproxy                                     | A fast, proxy smart selector
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
