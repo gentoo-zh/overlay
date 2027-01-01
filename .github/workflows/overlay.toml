@@ -1518,11 +1518,10 @@ prefix = "v"
 
 ["dev-util/grok-build-bin"]
 source = "regex"
-url = "https://x.ai/cli/stable"
+url = "https://x.ai/cli/unified/latest"
 regex = '^([\d.]+)$'
 github_account = "zakkaus"
 autobump = true
-autobump_static_pins = ["MY_COMMIT"]
 
 ["dev-util/herdr"]
 source = "github"

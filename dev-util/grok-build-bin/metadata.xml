@@ -6,7 +6,7 @@
 		<name>Zakk</name>
 	</maintainer>
 	<upstream>
-		<doc>https://docs.x.ai/build/overview</doc>
+		<doc>https://docs.grok.com/build/overview</doc>
 		<remote-id type="github">xai-org/grok-build</remote-id>
 	</upstream>
 </pkgmetadata>
