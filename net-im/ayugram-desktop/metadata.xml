@@ -11,8 +11,7 @@
 	</use>
 	<upstream>
 		<remote-id type="github">AyuGram/AyuGramDesktop</remote-id>
-		<!-- Bundled patches and WebRTC sources -->
-		<remote-id type="github">desktop-app/patches</remote-id>
+		<!-- Bundled WebRTC sources -->
 		<remote-id type="github">desktop-app/tg_owt</remote-id>
 		<remote-id type="github">cisco/libsrtp</remote-id>
 		<remote-id type="github">cisco/sframe</remote-id>
@@ -24,6 +23,7 @@
 		<remote-id type="github">desktop-app/tmarkdown</remote-id>
 		<remote-id type="github">desktop-app/tmath</remote-id>
 		<remote-id type="github">i582/wallet-engine</remote-id>
+		<remote-id type="github">UnigramDev/regress</remote-id>
 		<bugs-to>https://github.com/AyuGram/AyuGramDesktop/issues</bugs-to>
 		<changelog>https://github.com/AyuGram/AyuGramDesktop/releases</changelog>
 	</upstream>
