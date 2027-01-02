@@ -4,7 +4,7 @@
 EAPI=8
 inherit go-module systemd
 
-MY_COMMIT="9e099131c474a699d2c310bab676d0d717c497f0"
+MY_COMMIT="a9dfca791f2eaa5ea8e7e15b16ceb84d24769241"
 
 DESCRIPTION="A powerful, lightning fast and censorship resistant proxy"
 HOMEPAGE="https://github.com/HyNetworks/hysteria"
