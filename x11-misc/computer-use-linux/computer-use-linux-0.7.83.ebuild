@@ -253,8 +253,8 @@ CRATES="
 	xkeysym@0.2.1
 	zbus-lockstep-macros@0.5.2
 	zbus-lockstep@0.5.2
-	zbus@5.19.2
-	zbus_macros@5.19.2
+	zbus@5.19.3
+	zbus_macros@5.19.3
 	zbus_names@4.3.5
 	zbus_xml@5.1.1
 	zcheapstr@1.4.0
@@ -318,6 +318,8 @@ pkg_postinst() {
 src_test() {
 	# portage's TMPDIR is too long for a socket path.
 	local -x TMPDIR=/tmp
+	# tmux runs pane commands in SHELL, which falls back to portage's nologin.
+	local -x SHELL="${BROOT}/bin/sh"
 
 	local CARGO_SKIP_TESTS=(
 		# depend on timing and fail now and then under load
