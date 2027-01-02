@@ -1,6 +1,6 @@
 - Reponame: **`gentoo-zh`**
 
-(The last generation time: 2027-01-01 21:56:32 CST)
+(The last generation time: 2027-01-02 13:04:40 CST)
 
 ### Packages
 
@@ -299,6 +299,7 @@
  app-text/gzpaste                                      | 0.1.4              |            | https://github.com/gentoo-zh/gzpaste                                       | Command-line client for the paste.gentoozh.org pastebin
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  app-text/imewlconverter                               | 3.7.0              |            | https://github.com/studyzy/imewlconverter                                  | An open source and free input method dictionary conversion program
+                                                       | 4.0.0              |            |                                                                            |
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
  app-text/lektra                                       | 0.8.1              |            | https://github.com/dheerajshenoy/lektra                                    | High-performance PDF reader that prioritizes screen space and control
 -------------------------------------------------------|--------------------|------------|----------------------------------------------------------------------------|--------------------
