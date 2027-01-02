@@ -48,7 +48,7 @@ RDEPEND="
 "
 
 QA_PREBUILT="
-	opt/${PN}/bin/opencode-desktop
+	opt/${PN}/bin/opencode
 	opt/${PN}/share/opencode/opencode-cli
 "
 
@@ -64,19 +64,19 @@ src_prepare() {
 }
 
 src_install() {
-	# The client finds the bundled CLI at ../share/opencode next to its own
-	# binary, so both stay together under /opt.
+	# The client looks for its translations in ../share/<own file name>/i18n
+	# and for the CLI in ../share/opencode, so keep the upstream file name.
 	exeinto /opt/${PN}/bin
-	newexe usr/bin/opencode opencode-desktop
+	doexe usr/bin/opencode
 
 	exeinto /opt/${PN}/share/opencode
 	doexe usr/share/opencode/opencode-cli
 	insinto /opt/${PN}/share/opencode
-	doins usr/share/opencode/opencode-cli.version
+	doins -r usr/share/opencode/{i18n,opencode-cli.version}
 
 	# Updates are managed by Portage.
 	make_wrapper opencode-desktop \
-		"env OPENCODE_DISABLE_AUTOUPDATE=1 ${EPREFIX}/opt/${PN}/bin/opencode-desktop"
+		"env OPENCODE_DISABLE_AUTOUPDATE=1 ${EPREFIX}/opt/${PN}/bin/opencode"
 
 	domenu usr/share/applications/*.desktop
 
