@@ -17,60 +17,60 @@ SRC_URI="
 	arm64? ( ${BASE_URI}/${PN}-linux-aarch64.tar.gz -> ${P}-arm64.tar.gz )
 "
 S="${WORKDIR}"
-LICENSE="PolyForm-Strict-1.0.0"
+# The bundled libmpv statically links FFmpeg, libplacebo, mbedTLS, libxml2,
+# mimalloc and zlib; libdartjni is BSD.
+LICENSE="PolyForm-Strict-1.0.0 Apache-2.0 BSD LGPL-2.1+ LGPL-3+ MIT ZLIB"
 SLOT="0"
 KEYWORDS="-* ~amd64 ~arm64"
 RESTRICT="bindist mirror"
 
 QA_PREBUILT="usr/share/harmonoid/*"
+# libdartjni.so is only loaded for Java interop, which Linux does not use
+REQUIRES_EXCLUDE="libjvm.so"
 
 DEPEND="
 	app-accessibility/at-spi2-core:2
 	dev-libs/glib:2
-	amd64? (
-		media-libs/alsa-lib
-		media-libs/fontconfig
-		media-libs/libpulse
-		x11-libs/libX11
-	)
+	dev-libs/wayland
+	amd64? ( x11-libs/libX11 )
+	media-libs/alsa-lib
+	media-libs/fontconfig
 	media-libs/harfbuzz
 	media-libs/libepoxy
+	media-libs/libpulse
 	x11-libs/cairo
 	x11-libs/gdk-pixbuf:2
 	x11-libs/gtk+:3
 	x11-libs/pango
 "
-RDEPEND="${DEPEND}"
+RDEPEND="
+	${DEPEND}
+	sys-apps/xdg-desktop-portal
+	x11-misc/xdg-user-dirs
+"
 
 src_install() {
 	# The aarch64 tarball ships the x86-64 build of this library, and no
 	# aarch64 object links it.
 	if use arm64; then
-		rm usr/share/harmonoid/lib/libdiscord_partner_sdk.so || die
+		rm usr/share/harmonoid/app/lib/libdiscord_partner_sdk.so || die
 	fi
+
+	# VCS files of the localizations repository
+	rm usr/share/harmonoid/app/data/flutter_assets/assets/localizations/.git{,ignore} || die
+
+	# The launcher prefers builds that the program has downloaded to the home
+	# directory. Start the program itself, so updates stay with Portage.
+	rm usr/bin/harmonoid usr/share/harmonoid/harmonoid || die
 
 	insinto /usr
 	doins -r usr/*
 
-	fperms +x "/usr/share/harmonoid/harmonoid"
+	fperms +x /usr/share/harmonoid/app/harmonoid
+	dosym -r /usr/share/harmonoid/app/harmonoid /usr/bin/harmonoid
 
 	for size in 128 256; do
 		doicon -s $size \
 			usr/share/icons/hicolor/"$size"x"$size"/apps/harmonoid.png
 	done
-}
-
-pkg_postinst() {
-	xdg_pkg_postinst
-
-	if [ "$(uname -m)" = "aarch64" ]; then
-		elog "libflutter_linux_gtk.so from the official arm64 flutter engine"
-		elog "is not linked against fontconfig, which prevents flutter from"
-		elog "finding system CJK fonts, rendering those characters tofu box."
-		elog " "
-		elog "The flutter officials have noticed this and are in progress."
-		elog "( https://github.com/flutter/flutter/pull/180235 )"
-		elog "Rebuilding flutter engine with fontconfig enabled might"
-		elog "tackle the issue temporarily."
-	fi
 }
