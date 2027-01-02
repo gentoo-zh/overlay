@@ -254,7 +254,7 @@ DESCRIPTION="Command-line converter for input method dictionaries"
 HOMEPAGE="https://github.com/studyzy/imewlconverter"
 SRC_URI="
 	https://github.com/studyzy/imewlconverter/archive/v${PV}.tar.gz -> ${P}.tar.gz
-	${CARGO_CRATE_URIS}
+	${CARGO_CRATE_URIS//https:/mirror+https:}
 "
 
 LICENSE="GPLNC-1.0"
